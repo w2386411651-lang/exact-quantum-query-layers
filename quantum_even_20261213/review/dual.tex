@@ -1,0 +1,114 @@
+\section{A second truncation rules out a later change}
+
+\subsection{Two nearby zeros}
+Put $\rho=b_{i+4}/b_{i+1}$. By \eqref{balance} and \eqref{weak},
+\[
+ 1\le u_2+\rho(S_i-u_2)
+ \le \tfrac12+\rho(S_i-\tfrac12)
+ \le \tfrac12+\tfrac35\rho.
+\]
+The last estimate is strict when $\rho>0$, and the first two rule
+out $\rho=0$. Thus $T\ge i+4$ and $\rho>5/6$. The consecutive ratios
+$b_{k+1}/b_k=(T-k)/(T+k+1)$ decrease, so
+\begin{equation}\label{decay}
+ b_{i+3}/b_i>\rho>5/6 .
+\end{equation}
+By the split bound at $h=i$, all pairs through $i+3\le3i$ have
+equal labels. Subtracting the first term on the odd side in
+\eqref{balance} and using $p_k+q_k=1$ gives
+\begin{equation}\label{slack}
+ \sum_{t\ge2,\ t\ {\rm even}} b_{i+t}u_t p_{i+t}
+ +\sum_{t\ge3,\ t\ {\rm odd}} b_{i+t}u_t q_{i+t}
+ =\sum_{t\ge2,\ t\ {\rm even}} b_{i+t}u_t-b_{i+1}
+ < b_{i+1}/10 .
+\end{equation}
+Expansion of the products gives
+\[
+ u_3=\frac{(i+3)(2i+1)^2}{9(i+1)^2(2i+3)}\ge\frac15 .
+\]
+Since $u_2>u_3$, \eqref{decay} and \eqref{slack} force
+$p_{i+2}=q_{i+3}=0$. We have proved
+\[
+        (p_i,p_{i+1},p_{i+2},p_{i+3})=(1,0,0,1).
+\]
+
+\subsection{The contribution at the repeated layer}
+Now use the sum of squares for the other indicator $P$.
+Keep the terms with indices $j\le T-i-2$ and let $P_*$ be
+their sum. At all grid nodes, $0\le P_*\le P$.
+At $|k|\ge i+3$ the omitted weights vanish, so $P_*(k)=P(k)$.
+Every retained weight is positive at $|k|\le i+2$. Consequently,
+with $a=i+1$ and $b=i+2$, the polynomial
+\[
+       D(x)=R_{i-1}(x)(x^2-a^2)(x^2-b^2)
+\]
+has $D^2$ dividing $P_*$. Its roots are exactly the nodes of label
+$B$ in this interval.
+
+Consider the polynomial
+\[
+       J(x)=\frac{x R_i(x)P_*(x)}{D(x)}.
+\]
+It has degree at most $2T-2$ and vanishes on every node of
+$[-i-2,i+2]$ except possibly $\pm i$. At the roots of $D$
+this follows from double vanishing, and the other zeros are roots
+of $R_i$. Interpolation on $[-T,T]$ gives
+$\sum_{k=-T}^T\lambda_k J(k)=0$. Pairing opposite nodes and
+dividing by the positive factor $i/(H(i)(a^2-i^2)(b^2-i^2))$
+and the sign $(-1)^i$ yields
+\begin{equation}\label{estimate}
+ b_i\,\frac{P_*(i)+P_*(-i)}2
+ =\sum_{t=3}^{T-i}(-1)^{t+1}b_{i+t}p_{i+t}v_t,
+\end{equation}
+where
+\[
+ v_t=\frac{i+t}{i}\frac{H(i)}{H(i+t)}
+ \frac{(2i+1)(4i+4)}{(t-1)(2i+t+1)(t-2)(2i+t+2)} .
+\]
+Here we canceled the common factor two from pairing.
+The left side is at most $b_i$. The $t=3$ term on the right has
+$p_{i+3}=1$. We will show that even after subtracting all negative
+terms the right side exceeds $b_i$.
+
+\subsection{Comparison of the two sets of weights}
+For $k\ge i$ the products give
+$H(k)H(k+1)=1/((k-i+1)(k+i))$. Also $H$ is positive and strictly
+decreasing there, by its partial fractions. First,
+\[
+ \frac{H(i)}{H(i+1)}
+ =2\prod_{j=1}^{i-1}\left(1-\frac{1}{(2j+1)^2}\right)
+ >\frac32 ,
+\]
+since $\sum_{j\ge1}(2j+1)^{-2}<\sum_{j\ge1}(4j(j+1))^{-1}=1/4$.
+Thus
+\[
+ v_3=\frac{3(i+3)(i+1)^2}{i(i+2)(2i+5)}
+                  \frac{H(i)}{H(i+1)}>\frac94 .
+\]
+Second, for $t\ge4$, put $k=i+t$. Using
+$1/H(k)^2<(k-i+1)(k+i)$ gives
+\begin{align*}
+ \frac{v_t}{u_t}
+ &=2\left(1+\frac1i\right)^2
+   \frac{k^2-i^2}{(k^2-a^2)(k^2-b^2) H(k)^2}\\
+ &<2\left(1+\frac1i\right)^2
+   \frac{t(t+1)}{(t-1)(t-2)}
+   \frac{(2i+t)^2}{(2i+t+1)(2i+t+2)}.
+\end{align*}
+This is below $8$ for $t\ge6$, using $i\ge7$. At $t=4$ it is
+\[
+ \frac{20}3\left(1+\frac{2}{i(i+3)}\right)
+ \left(1+\frac{i+4}{i(2i+5)}\right)<8 ,
+\]
+where both factors in parentheses decrease from $i=7$ onward.
+This proves the desired bound for every even $t\ge4$.
+
+Finally \eqref{decay}, \eqref{slack} and \eqref{estimate} give
+\[
+ b_i\ \ge\ b_i\frac{P_*(i)+P_*(-i)}2
+ >\frac94\cdot\frac56 b_i-\frac8{10} b_{i+1}
+ \ge\frac{43}{40}b_i .
+\]
+This contradiction excludes every later change of label. Thus the
+initial alternating pattern followed by a constant tail is necessary,
+and Theorem~\ref{main} follows. \hfill$\square$

@@ -1,0 +1,82 @@
+{
+  "bounds": [
+    "438492/444125",
+    "111631/231525"
+  ],
+  "table": [
+    {
+      "distance": 4,
+      "interval": 0,
+      "balanced": 0,
+      "derivatives": 1
+    },
+    {
+      "distance": 5,
+      "interval": 0,
+      "balanced": 0,
+      "derivatives": 3
+    },
+    {
+      "distance": 6,
+      "interval": 0,
+      "balanced": 1,
+      "derivatives": 9
+    },
+    {
+      "distance": 7,
+      "interval": 0,
+      "balanced": 0,
+      "derivatives": 20
+    },
+    {
+      "distance": 8,
+      "interval": 32,
+      "balanced": 0,
+      "derivatives": 7
+    },
+    {
+      "distance": 9,
+      "interval": 60,
+      "balanced": 0,
+      "derivatives": 3
+    },
+    {
+      "distance": 10,
+      "interval": 100,
+      "balanced": 0,
+      "derivatives": 0
+    },
+    {
+      "distance": 11,
+      "interval": 144,
+      "balanced": 0,
+      "derivatives": 0
+    },
+    {
+      "distance": 12,
+      "interval": 205,
+      "balanced": 0,
+      "derivatives": 0
+    },
+    {
+      "distance": 13,
+      "interval": 275,
+      "balanced": 0,
+      "derivatives": 0
+    },
+    {
+      "distance": 14,
+      "interval": 366,
+      "balanced": 0,
+      "derivatives": 0
+    }
+  ],
+  "counts": {
+    "negative_coefficients": 3095,
+    "split": 22,
+    "largest_radius": 7,
+    "central": 62,
+    "late_return": 1
+  },
+  "certificates": 84
+}

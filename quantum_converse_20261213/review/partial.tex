@@ -1,0 +1,35 @@
+\section{An obstruction for partial functions}
+The following observation needs no prescribed number of promised
+weights. Consider the standard bit-query model and promise entire
+Hamming layers.
+\begin{lem}
+If $T\le a<a+1\le n-T$, no algorithm using $T$ queries is exact
+with different outputs on weights $a$ and $a+1$.
+\end{lem}
+\begin{proof}
+The case $T=0$ is immediate. For $T\ge1$ let $p(k)$ be the symmetrized
+probability at weight $a+k$ of the answer at $a+1$. Thus $p(0)=0$
+and $p(1)=1$. The weights in the two sum-of-squares representations
+at weight $s$ are now $\prod_{h=0}^{j-1}(s-h)(n-s-h)$, $j\le T$.
+They are all strictly positive for $T-1<s<n-T+1$, so
+$p'(0)=p'(1)=0$. The interpolation nodes $k=-T,\ldots,T$ are
+legal weights after translation, even if some lie outside the promise.
+At each node $0\le p(k)\le1$.
+
+Use the same $\lambda_k$ as in the converse. Differentiate the
+degree-$2T$ interpolation formula at zero and one to obtain
+\[
+ \sum_{k\ne0,1}\frac{\lambda_k p(k)}k=-\lambda_1,\qquad
+ \sum_{k\ne0,1}\frac{\lambda_k p(k)}{k-1}
+ =\lambda_1\left(\frac1T+\frac1{T+1}\right).
+\]
+Subtracting gives the contradiction
+\[
+ 1+\frac{T}{(T+1)^2}
+ =-\sum_{k\ne0,1}\frac{\lambda_k p(k)}{k(k-1)}
+ \le\sum_{\substack{k\in\mathbb Z\ {\rm odd}\\ k\ne1}}
+         \frac1{k(k-1)}=1.
+\]
+In the last sum pair $-(2j-1)$ and $2j+1$ for each $j\ge1$ and
+telescope. The argument does not use symmetry about the middle weight.
+\end{proof}

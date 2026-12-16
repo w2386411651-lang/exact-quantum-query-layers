@@ -1,0 +1,16 @@
+{
+  "development": {
+    "pairs": 330,
+    "exterior_nodes": 5346,
+    "even_bounds": 2037,
+    "negative_controls": 330,
+    "singletons": 12
+  },
+  "verification": {
+    "pairs": 64,
+    "exterior_nodes": 3968,
+    "even_bounds": 1968,
+    "negative_controls": 64,
+    "singletons": 0
+  }
+}

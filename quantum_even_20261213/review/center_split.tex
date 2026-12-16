@@ -1,0 +1,77 @@
+\subsection{A split at radius one}
+
+We show that the two layers \(x=\pm1\) in centered coordinates
+\(x=k-T\) must have the same label. Suppose they differ. Choose \(Q\)
+from the two indicator polynomials so that \(Q(0)=0\),
+and write \(P=1-Q\). Reflecting the input if necessary, we have
+\[
+ Q(-1)=Q(0)=0,\qquad Q(1)=1.
+\]
+In the sums below \(k\) denotes a centered node. Put
+\(\lambda_k=(-1)^k(T!)^2/((T-k)!(T+k)!)\) and \(b_i=|\lambda_i|\).
+Then \(\lambda_{-k}=\lambda_k\) and \(b_0>b_1>\cdots>b_T>0\).
+Whenever \(Q(t)=Q'(t)=0\) at a node \(t\), differentiating the
+degree-\(2T\) Lagrange interpolation formula gives
+\begin{equation}\label{asym-zero}
+ \sum_{k:\,Q(k)=1}\frac{\lambda_k}{k-t}=0 .
+\end{equation}
+
+At zero all the weights in the sum of squares for \(Q\) are positive.
+Every squared polynomial thus vanishes there, and in particular the
+term of index \(T\), whose squared polynomials are constant, vanishes
+identically. All remaining weights are positive at \(-1\). It follows
+that \(Q'(0)=Q'(-1)=0\). Subtracting \eqref{asym-zero} at these two
+nodes gives
+\[
+ \sum_{k:\,Q(k)=1}\frac{\lambda_k}{k(k+1)}=0.
+\]
+The term at \(1\) is \(-b_1/2\). If \(-2\) is absent or \(Q(-2)=0\),
+the positive terms sum to strictly less than \(b_1/2\), since
+\(b_i<b_1\) for \(i\ge2\) and
+\[
+ \sum_{a=2,4,\ldots}
+ \left(\frac1{a(a+1)}+\frac1{(a+1)(a+2)}\right)
+ =\sum_{a=2,4,\ldots}\left(\frac1a-\frac1{a+2}\right)=\frac12.
+\]
+Hence \(T\ge2\) and \(Q(-2)=1\).
+
+Suppose \(Q(2)=0\). The term of index \(T-1\) in \(Q\) vanishes
+identically, since each polynomial squared there has degree at most
+one and vanishes at \(0,-1\). All remaining weights are positive at
+\(2\), giving \(Q'(2)=0\). Partial fractions and \eqref{asym-zero}
+at \(0,-1,2\) now give
+\[
+ \sum_{k:\,Q(k)=1}\frac{\lambda_k}{k(k+1)(k-2)}=0.
+\]
+The term at \(1\) is \(b_1/2\), while the sum of the absolute values
+of all other terms is smaller, by
+\[
+ \sum_{k\ge3}\frac1{k(k+1)(k-2)}
+ +\sum_{a\ge2}\frac1{a(a-1)(a+2)}
+ <2\sum_{m\ge1}\frac1{m(m+1)(m+2)}=\frac12.
+\]
+Thus \(Q(2)=1\) as well.
+
+Set \(E=\{k:3\le |k|\le T\}\). At radius two, \(P\) vanishes on
+\(Z=\{-2,1,2\}\) and equals one on \(Y=\{-1,0\}\). Applying
+\eqref{cut} to \(P\) with \(p=0\) yields
+\[
+ \sum_{k\in E}\lambda_k P(k) F(k)=0,\qquad
+ F(k)=\frac{k(k+1)}{(k-1)(k^2-4)}.
+\]
+For \(T=2\) this identity holds as an empty sum. By \eqref{asym-zero}
+at \(t=0\), the terms at \(\pm2\) cancel and the one at \(1\) equals
+\(-b_1\). Since \(\sum_{k\in E}\lambda_k/k=0\), we obtain
+\[
+ \sum_{k\in E}\lambda_k P(k)\left(F(k)-\frac1k\right)=b_1.
+\]
+But \(F(k)-1/k=(2k^2+4k-4)/(k(k-1)(k^2-4))>0\) for \(|k|\ge3\).
+Only even nodes can contribute positively. Bounding their weights by
+\(b_1\) and extending the sum to all even pairs gives the upper bound
+\[
+ b_1\sum_{k=4,6,\ldots}\big(F(k)+F(-k)\big)
+ = b_1\sum_{k=4,6,\ldots}
+ \left(\frac{16}{3(k^2-4)}-\frac4{3(k^2-1)}\right)
+ =\frac79 b_1
+\]
+by telescoping. This contradiction rules out a split at radius one.

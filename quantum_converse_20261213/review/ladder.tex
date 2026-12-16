@@ -1,0 +1,147 @@
+\section{Positivity from leading minors}
+\label{sec:ladder}
+
+We pass from the initial pairing weights to all subsequent rounds.
+Throughout this section \(v\) is fixed. We use only the flow
+\eqref{flow}, the support of the weights, and the inequalities
+\(U_{k,h}>0\), \(V_{k,h}\ge 0\), with \(V_{0,h}=0\).
+In particular, we will prove the positivity of \(U_{k,h}-V_{k,h}\)
+as part of the argument.
+
+\begin{thm}\label{thm:ladder}
+Suppose that \(\Delta(d,m)>0\) for every \(1\le d\le v\) and \(m\ge0\).
+Then \(X_{k,h}(t)>0\) for every budget \(t\ge1\), every \(0\le h<t\),
+and every \(0\le k<\min(v,t-h)\).
+\end{thm}
+
+\begin{proof}
+Let \(S\) act on vectors indexed by \(0,\ldots,v-1\) by
+\((Sx)_k=x_{k+1}\), with a zero in the last position, and put
+\(J=I+S^\top\). A superscript in parentheses counts successive
+transformations of the flow. Write \(X^{(0)}_h(t)\) for the column
+with entries \(X_{k,h}(t)\), extended by zeros. Write
+\(U^{(0)}_h,V^{(0)}_h\) for the diagonal matrices of the original
+coefficients. They are independent of the budget, including on the
+active indices of the truncated columns \(t<v\). At every stage set
+\(D^{(r)}_h=U^{(r)}_h-V^{(r)}_h\). A lower index \(k,h\) on a
+diagonal matrix denotes its entry at position \(k\).
+
+\paragraph{Shortening the flow.}
+We maintain a column \(X^{(r)}_h=X^{(r)}_h(t)\) for \(t\ge r+h+1\)
+with the two properties
+\begin{align}
+ X^{(r)}_{k,h}&=0 \quad\text{if } k\ge t-r-h, \label{ladder:support}\\
+ JX^{(r)}_{h+1}&=(U^{(r)}_h+S V^{(r)}_h)X^{(r)}_h
+       \quad\text{if }t\ge r+h+2. \label{ladder:flow}
+\end{align}
+At \(r=0\) these are the support condition and \eqref{flow}.
+For \(t\ge r+h+2\) define the shorter column by
+\begin{equation}
+ JX^{(r+1)}_h=D^{(r)}_h X^{(r)}_h .
+ \label{ladder:shorten}
+\end{equation}
+Since \(V^{(r)}_{0,h}=0\), we have \(JSV^{(r)}_h=SV^{(r)}_h+V^{(r)}_h\).
+Thus \eqref{ladder:flow} and \eqref{ladder:shorten} give
+\[
+ X^{(r+1)}_h=X^{(r)}_{h+1}-S V^{(r)}_h X^{(r)}_h .
+\]
+Both terms have the new support, even at the upper boundary \(k=v-1\).
+
+Wherever \(D^{(r)}_h\) has already been proved positive, put
+\(B^{(r)}_h=V^{(r)}_h(D^{(r)}_h)^{-1}\) and set \(B^{(r)}_{v,h}=0\).
+For \(t\ge r+h+3\) the preceding identities give
+\[
+ JX^{(r+1)}_{h+1}
+   =D^{(r)}_{h+1}X^{(r)}_{h+1}
+   =D^{(r)}_{h+1}(I+S B^{(r)}_h J)X^{(r+1)}_h .
+\]
+This is \eqref{ladder:flow} at the next stage with
+\begin{align}
+ U^{(r+1)}_{k,h}
+   &=D^{(r)}_{k,h+1}(1+B^{(r)}_{k+1,h}), \nonumber\\
+ V^{(r+1)}_{k,h}
+   &=D^{(r)}_{k-1,h+1} B^{(r)}_{k,h} \quad(k\ge1),
+       \qquad V^{(r+1)}_{0,h}=0. \label{ladder:coeff}
+\end{align}
+The only divisions in this step involve \(D^{(r)}_h\).
+
+\paragraph{Order of construction.}
+We prove \(D^{(r)}_{k,h}>0\) and \(V^{(r)}_{k,h}\ge0\) by induction
+on \(\ell=r+h\). Assume the claim on all smaller diagonals.
+On diagonal \(\ell\) compute \eqref{ladder:coeff} in increasing order
+of the new stage \(r+1\), starting from the given stage zero.
+All the \(B\)'s used here lie on the preceding diagonal.
+We temporarily allow signed entries on the current diagonal.
+The entry \(D^{(r)}_{0,h}\) is positive everywhere on it, since this
+holds at stage zero and the first line of \eqref{ladder:coeff}
+multiplies it by \(1+B^{(r)}_{1,h}>0\).
+
+At this point \eqref{ladder:shorten} can be applied for every
+\(r+h\le\ell\), in increasing order of \(r\).
+Indeed, \eqref{ladder:flow} at stage \(r+1\) is needed only for
+\(r+1+h\le\ell\), where its derivation divides only by entries
+on smaller diagonals. This gives \eqref{ladder:support} through
+stage \(\ell+1\) at \(h=0\), without any sign assumption on the
+new diagonal.
+
+\paragraph{The end of a diagonal.}
+For \(0\le r\le\ell+1\) the columns \(X^{(r)}_0(t)\), \(t\ge r+1\),
+are obtained from the corresponding columns of \(M\) by left
+multiplication by
+\[
+ J^{-1}D^{(r-1)}_0\cdots J^{-1}D^{(0)}_0 .
+\]
+This lower triangular matrix has diagonal entries
+\(p^{(r)}_k=\prod_{i=0}^{r-1}D^{(i)}_{k,0}\), with empty products
+equal to one. In the submatrix defining \(\Delta(k+1,r)\), apply
+this row combination only to its last row. Its first \(k\) entries
+vanish by \eqref{ladder:support}. Expansion along that row gives
+\begin{equation}
+ X^{(r)}_{k,0}(r+k+1)
+   =p^{(r)}_k\frac{\Delta(k+1,r)}{\Delta(k,r)},
+       \qquad \Delta(0,r)=1. \label{ladder:pivot}
+\end{equation}
+For \(k=1,\ldots,v-1\) choose the budget \(t=\ell+k+1\).
+Then \(X^{(\ell+1)}_{k,0}(t)=0\). By \eqref{ladder:shorten} and
+\eqref{ladder:pivot},
+\[
+ D^{(\ell)}_{k,0}
+ =\frac{X^{(\ell+1)}_{k-1,0}(t)}{X^{(\ell)}_{k,0}(t)}
+ =\frac{p^{(\ell+1)}_{k-1}\Delta(k,\ell+1)\Delta(k,\ell)}
+        {p^{(\ell)}_k\Delta(k-1,\ell+1)\Delta(k+1,\ell)}>0 .
+\]
+Here \(p^{(\ell)}_k>0\) uses only smaller diagonals.
+The numerator also uses \(D^{(\ell)}_{k-1,0}>0\), already proved
+by increasing \(k\).
+
+\paragraph{Returning along the diagonal.}
+For \(r=\ell-1,\ldots,0\), let \(h=\ell-1-r\). Subtracting the two
+lines of \eqref{ladder:coeff} and rearranging gives
+\[
+ D^{(r)}_{k,h+1}=
+ \frac{D^{(r+1)}_{k,h}+D^{(r)}_{k-1,h+1} B^{(r)}_{k,h}}
+      {1+B^{(r)}_{k+1,h}},
+\]
+where the second term of the numerator is omitted at \(k=0\).
+For each \(r\) take \(k\) in increasing order. The first term is
+strictly positive, the second is nonnegative, and the denominator
+is at least one. This proves positivity throughout the diagonal.
+Equation \eqref{ladder:coeff} now gives nonnegativity of \(V\) there
+as well, completing the induction.
+
+\paragraph{Recovering the weights.}
+Fix \(t\). We start with \(X^{(0)}_{0,0}(t)=\Delta(1,t-1)>0\).
+Whenever \(X^{(0)}_{0,h}(t)>0\), the shortest column at this \(h\)
+has stage \(r_*=t-h-1\). Its only possible nonzero entry is
+\[
+ X^{(r_*)}_{0,h}(t)
+   =X^{(0)}_{0,h}(t)\prod_{r=0}^{r_*-1}D^{(r)}_{0,h}>0 .
+\]
+Descending in \(r\) by
+\(X^{(r)}_h=(D^{(r)}_h)^{-1}JX^{(r+1)}_h\)
+extends the positive initial segment by one position each time
+until it reaches length \(v\). Thus all active entries at stage
+zero and round \(h\) are positive. If \(h<t-1\), the first row of
+\eqref{ladder:flow} gives \(X^{(0)}_{0,h+1}(t)>0\).
+Induction on \(h\) proves the theorem.
+\end{proof}

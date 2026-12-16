@@ -1,0 +1,89 @@
+{
+  "exhaust": {
+    "tails": {
+      "inner": {
+        "total": 1045,
+        "pending": 26,
+        "bound": "438492/444125"
+      },
+      "length": {
+        "total": 59983,
+        "pending": 273,
+        "bound": "193995791/197269020"
+      }
+    },
+    "counts": {
+      "split": 213,
+      "coefficients": 25113,
+      "radius": 9,
+      "inner": 67,
+      "length": 372,
+      "triples": 2
+    },
+    "separators": 652
+  },
+  "branches": {
+    "verified": true,
+    "split_roots": 3,
+    "legal_completions": 6606,
+    "split_certificates": 213,
+    "inner_geometries": 1045,
+    "inner_roots": 26,
+    "inner_certificates": 67,
+    "length_geometries": 59983,
+    "length_roots": 273,
+    "length_certificates": 372,
+    "analytic_triples": 2,
+    "certificates": 652
+  },
+  "interval_check": {
+    "verified": true,
+    "by_inner_holes": {
+      "2": {
+        "geometries": 1045,
+        "strictly_excluded": 1019,
+        "deferred": 26,
+        "universal_from": 15,
+        "odd_tail_bound": "158993920376628192147500370056130248214076142/161385575087224001641313170310808351735575325"
+      },
+      "3": {
+        "geometries": 59983,
+        "strictly_excluded": 59710,
+        "deferred": 273,
+        "universal_from": 24,
+        "odd_tail_bound": "1316005402508168199982754779753873210750415621/1349362016270791162497898134184472549120026164"
+      }
+    }
+  },
+  "recheck": {
+    "verified": true,
+    "start": 13,
+    "cutoff": 32,
+    "certificates": 652,
+    "groups": {
+      "split": 213,
+      "inner": 67,
+      "length": 372
+    },
+    "three_point_prefixes": [
+      "6.1.2.4.3/00",
+      "8.2.4.6.4/0"
+    ],
+    "identical_forms": 652,
+    "identical_negative_coefficients": 25113,
+    "zero_extra_differences": 652,
+    "shared_inputs": [
+      "exhaust.initial",
+      "inner/tails.py",
+      "length/tails.py"
+    ]
+  },
+  "controls": {
+    "four_gap_sizes": 29,
+    "orientations_and_constants": 4,
+    "equations": 1576,
+    "inequalities": 20496,
+    "sandwich_identities": 95,
+    "constructions": 1830
+  }
+}

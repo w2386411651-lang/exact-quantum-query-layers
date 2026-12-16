@@ -1,0 +1,118 @@
+\section{Evaluating the obstruction}
+
+\subsection{The infinite sum}
+For $H_j=\sum_{a=1}^j1/a$ we have the exact formula
+\begin{equation}\label{closed}
+ \sum_{m\ge1}u_{2m}
+ =\frac{16^i(2i+1)}{4i(i+1)\binom{2i}i^2}(H_{2i}-H_i).
+\end{equation}
+Here is a derivation. Set $c_m=4^{-m}\binom{2m}m$.
+Writing out the factors of $R_i$ and using the beta integral yields
+\[
+ 8V_i(i+2m)=c_m\left(\frac1m+\frac1{i+m}\right)
+ \int_0^1 x^{i+m-1}(1-x)^{-1/2}\,dx .
+\]
+All terms are nonnegative. In the integral, use
+\[
+ \sum_{m\ge1}\frac{c_m x^m}m=2\log\frac2{1+\sqrt{1-x}},\qquad
+ \sum_{m\ge1}\frac{c_m x^{i+m}}{i+m}
+ =\int_0^x y^{i-1}\big((1-y)^{-1/2}-1\big)\,dy ,
+\]
+both obtained from the binomial series. In the second integral
+interchange the order and evaluate
+$\int_y^1 dx/(x\sqrt{1-x})=2\operatorname{arctanh}\sqrt{1-y}$.
+With $z=\sqrt{1-x}$ the combined expression is
+\[
+ 8\sum_{m\ge1}V_i(i+2m)
+ =\int_0^1\frac{x^{i-1}}{\sqrt{1-x}}
+ \big(2\log2-(1+z)\log(1+z)-(1-z)\log(1-z)\big)\,dx .
+\]
+After substitution, the integrand in $z$ is even. Extend the integral
+to $[-1,1]$ with factor $1/2$. Then $p=(1+z)/2$ has normalized
+weight proportional to $p^{i-1}(1-p)^{i-1}$ and the bracket is
+$-2(p\log p+(1-p)\log(1-p))$. Differentiating
+$\int_0^1p^a(1-p)^{i-1}dp=(i-1)!/\prod_{j=1}^i(a+j)$ at $a=i$
+gives the mean of the bracket as $2(H_{2i}-H_i)$. The total mass
+is $\sqrt\pi\,\Gamma(i)/\Gamma(i+1/2)$. Dividing by
+$8V_i(i+1)=8(i+1)\Gamma(i+1/2)/((2i+1)\sqrt\pi\,\Gamma(i+1))$
+gives \eqref{closed}.
+
+For $1\le i\le6$ the largest of these six rational numbers is
+$3856646144/3882813165<1$, ruling them out by \eqref{two}.
+By Stirling's formula the right side of \eqref{closed} tends to
+$(\pi/2)\log2>1$. Thus this infinite estimate alone does not
+resolve the problem.
+
+\subsection{Bounding all remaining indices}
+The companion file \texttt{bounds.py} verifies the following inequalities.
+All roundings in the upper bounds are upward.
+\[
+\begin{array}{lll}
+ 1\le i<136
+ &\displaystyle\sum_{2\le t\le136-i,\ t\ {\rm even}} u_t
+ &<0.999632,\\[4pt]
+ 1\le i<2500
+ & S(i,\max\{54\,755,1133i\}) &<0.999999789,\\
+ i\ge2500
+ & S(i,1133i)&<0.999993 .
+\end{array}
+\]
+For a fixed $i$ the sum $S(i,T)$ increases with $T$, since the
+successive factors $b_{i+t}/b_{i+t-1}=(T-i-t+1)/(T+i+t)$ increase
+and the range expands. The first bound rules out $v\le136$, and the
+other two rule out $T\le\max\{54\,755,1133i\}$. Together with
+\eqref{two} these prove Theorem~\ref{converse}.
+
+For reproducibility, the first two checks use the product identities
+\begin{align*}
+ u_2&=\frac{(i+2)(2i+1)}{8(i+1)^2}
+        \prod_{h=1}^i\frac{4h^2}{4h^2-1},\\
+ \frac{u_{t+2}}{u_t}
+ &=\frac{(i+t+2)t(t+1)(2i+t)^2}
+ {(i+t)(t+2)^2(2i+t+1)(2i+t+2)} .
+\end{align*}
+The first check uses exact fractions. For the second, carry the
+product for $u_2$ from one $i$ to the next. For each $i$ use the
+second recurrence including both new factors of $b$ at each step.
+Every division of a positive scaled value is rounded up to a multiple
+of $10^{-24}$. Because $u_t$ decreases, after any included term
+of size at most $w$ the omitted sum is bounded by
+$wq^2/(1-q^2)$ with $q=(T-i-1)/(T+i+2)$.
+
+To cover the infinitely many remaining indices, define
+\[
+ B_t=\frac{\sqrt\pi\,\Gamma((t+1)/2)}{2\Gamma((t+2)/2)},\qquad
+ G(x)=\frac{\sqrt x\,\Gamma(x)}{\Gamma(x+1/2)},\qquad
+ f(s)=\frac{i+s}{(2i+s)^{3/2}} .
+\]
+Expanding the same products gives
+\[
+ u_t=\frac{B_t}{t}\frac{f(t)}{f(1)}
+               \frac{G(i+t/2)}{G(i+1/2)}
+ \le\frac{B_t}{t}\left(1+\frac{t-1}{4i}\right).
+\]
+Indeed $G(x+1)/G(x)=\sqrt{x(x+1)}/(x+1/2)$ increases with $x$,
+and $G(x)\to1$ by Stirling's formula. Taking products of these
+ratios at $x,x+1,\ldots$ shows $G$ decreases. Also
+$f'(s)=(i-s)/(2(2i+s)^{5/2})\le f(0)/(4i)$ for $s\ge0$ and
+$f(1)\ge f(0)$.
+
+Let $C=1133$. In a block $a\le i\le b$, the last upper bound uses
+$i=a$ and each single step of the binomial factors uses $i=b$,
+since $((C-1)i-t+1)/((C+1)i+t)$ increases with $i$ for $t\ge2$.
+For $b=\infty$ take $q=(C-1)/(C+1)$ at each step. Extend $b_k=0$
+beyond the grid. In all finite blocks the grid at $i=b$ covers the
+entire summation through $t=9000$.
+Use $B_{2m}=(\pi/2)c_m$ and $\pi<355/113$ (verified in the script
+by alternating series for Machin's formula). Start with $a=2500$,
+use $b=\lfloor1.02a\rfloor$, and start the next block at $b+1$.
+Once $a\ge250\,000$ the last block extends to infinity. There are
+$234$ blocks. Sum through $t=9000$ and bound the rest by the last
+upper term times $q^2/(1-q^2)$ with $q=(C-1)/(C+1)$, since
+$c_m$ and $(1+(t-1)/(4a))/t$ decrease.
+
+\smallskip\noindent\textbf{Limits of the test.}
+Direct lower bounds give $S(21,54\,756)>1$ and
+$\sum_{2\le t\le137-19,\ t\ {\rm even}}u_t>1$ at $i=19$.
+These are limits of the separate estimates in \eqref{two}.
+Neither example exhibits a Boolean function attaining the lower bound.

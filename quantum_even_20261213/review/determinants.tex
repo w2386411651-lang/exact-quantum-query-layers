@@ -1,0 +1,211 @@
+\section{A Hankel determinant with a product formula}
+We next establish the sign needed in the proof of positivity of
+$\Delta(d,m)$. All Laurent coefficients below are taken at infinity.
+For a finite set $A$ write $D_A(z)=\prod_{a\in A}(z-a)$.
+Let $1\le d\le w$ and $t\ge\max(d,w-1)$, and put $p=(w-1)\bmod 2$.
+Use the following sets of squared nodes
+\begin{align*}
+ C&=\{i^2:0\le i\le w-1,\ i\equiv p\pmod2\},
+ &D&=\{0^2,\ldots,t^2\}\setminus C,\\
+ B&=C\cap\{1^2,\ldots,d^2\},
+ &O&=\{1^2,\ldots,d^2\}\setminus C.
+\end{align*}
+Set $n=|C|-|O|\ge0$ and
+\[
+ \Phi_t(z)=\frac{D_O(z)D_D(z)}{D_C(z)D_B(z)}.
+\]
+\begin{lem}\label{hankel}
+With $\epsilon=(-1)^{t-w+1}$, every nonzero real polynomial $Q$
+of degree below $n$ satisfies
+\[
+ \epsilon [z^{-1}]\Phi_t(z)Q(z)^2>0 .
+\]
+\end{lem}
+\begin{proof}
+Enlarge $C$ to include all nodes of parity $p$ up to $t$, deleting the
+added set $E$ from $D$. Neither $B$ nor $O$ changes. The enlarged
+rational function $\Phi_*$ satisfies
+$\Phi_* (QD_E)^2=\Phi_t Q^2$, and $\deg(QD_E)<N:=n+|E|$.
+It suffices to prove the enlarged case.
+
+Put $\delta=(-1)^{d-w+1}$, $q=(\epsilon+\delta)/2$, $z=s^2$, and
+$H_j(s)=R_j(s)/R_{j+1}(s)$, unrelated to the earlier history vectors.
+Separating positive and negative roots gives
+\[
+ \Phi_*(s^2)=H_t(s)^\epsilon H_d(s)^\delta,\qquad
+ N=(t-d+1+q)/2.
+\]
+Indeed the ratio of the opposite-parity factors to the same-parity
+factors on $0,\ldots,t$ is $s^{2p-1}H_t^\epsilon$.
+On $1,\ldots,d$ it is $s^{1-2p}H_d^\delta$.
+
+\paragraph{Polynomial continuation.}
+Temporarily fix the two signs independently of $t,d$. Define
+\[
+ m_i=[z^{-i-1}]H_t^\epsilon H_d^\delta,\qquad
+ K_l(t,d)=\det[m_{i+j}]_{0\le i,j<l}.
+\]
+The recurrence $R_{t+1}=(s^2-t^2)R_{t-1}$ gives
+$H_t H_{t-1}=1/(s^2-t^2)$. Writing $u=1/z$, formal logarithms give
+\[
+ \log(sH_t)=\sum_{a\ge1}\frac{u^a}{a} L_a(t),\qquad
+ L_a(t)=\sum_{j=1}^t(-1)^{t-j}j^{2a}.
+\]
+This last sum is polynomial in $t$. On polynomials of degree at most
+$2a$, the operator $L(x)\mapsto L(x)+L(x-1)$ is triangular with
+diagonal 2. Its unique preimage of $x^{2a}$ has leading coefficient
+$1/2$ and is invariant under $x\mapsto-x-1$ by uniqueness.
+It vanishes at zero and therefore agrees with the sum.
+
+Consequently $m_i$ is polynomial in $t,d$, invariant under
+$t\mapsto-t-1$, and has degree at most $2(i+1-q)$ in $t$.
+The coefficient of that power is
+$c_{i+1-q}=[u^{i+1-q}](1-u)^{-\epsilon/2}$, by exponentiating
+the leading terms in the logarithm. Every term in the determinant
+has the same degree bound, whence
+\[
+ \deg_t K_l\le 2l(l-q),\qquad
+ [t^{2l(l-q)}]K_l=\kappa_l:=\det[c_{i+j+1-q}]_{0\le i,j<l}.
+\]
+For $\epsilon=1$, $1-q\in\{0,1\}$ and
+$c_j=\pi^{-1}\int_0^1 x^{j-1/2}(1-x)^{-1/2}\,dx$.
+For $\epsilon=-1$, $1-q\in\{1,2\}$ and
+$-c_j=\pi^{-1}\int_0^1 x^{j-3/2}(1-x)^{1/2}\,dx$ for $j\ge1$.
+In either case the signed matrix is the Gram matrix of monomials
+for a strictly positive weight on $(0,1)$. Thus $\epsilon^l\kappa_l>0$.
+
+\paragraph{All roots from rank losses.}
+For integers $a$ with $(-1)^a=-\epsilon\delta$ set
+$r_a=(|a|+q)/2$, a nonnegative integer. We claim
+\begin{equation}\label{product}
+ K_l(t,d)=\kappa_l
+ \prod_{\substack{a\in\mathbb Z,\ (-1)^a=-\epsilon\delta\\ r_a<l}}
+       \big((t-d-a)(t+d+a+1)\big)^{l-r_a}.
+\end{equation}
+First fix any integer $d>2l+2$. For every listed $a$, substitute
+$t=d+a$ and put $b=\min(t,d)$. When the signs agree, $|a|=2j+1$
+and cancellation gives
+\[
+ H_tH_d=\frac{\prod_{i=1}^{j}(z-(b+2i)^2)}
+                   {\prod_{i=0}^{j}(z-(b+2i+1)^2)} .
+\]
+When the signs differ, $|a|=2j$ and
+\[
+ \frac{H_{b+2j}}{H_b}=
+ \prod_{i=1}^{j}\frac{z-(b+2i-1)^2}{z-(b+2i)^2}.
+\]
+Taking the relevant expression or its reciprocal gives exactly
+$r_a$ simple poles. The polynomial part contributes no negative
+powers, so the moments are sums of at most $r_a$ geometric sequences.
+The matrix defining $K_l$ has rank at most $r_a$ at that parameter.
+Constant invertible row operations make at least $l-r_a$ rows vanish
+there. Hence the determinant has a root of multiplicity at least
+$l-r_a$. Reflection supplies another root at $-d-a-1$.
+For the chosen large $d$ all these points are distinct.
+
+The sum of $l-r_a$ over the displayed indices is $l(l-q)$.
+For $q=1$ the values $1,\ldots,l-1$ occur twice, for $q=0$ there is
+also one zero, and for $q=-1$ the values $0,\ldots,l-1$ occur twice.
+Together with reflections this exhausts the degree bound, proving
+\eqref{product}. Both sides are polynomial in $t,d$. Agreement for
+infinitely many $d$ gives the identity for all $d$, including
+parameters where roots coincide.
+
+\paragraph{Strict sign.}
+Return to the prescribed signs. For $1\le l\le N$, every listed
+$|a|\le 2l-2-q\le t-d-1$, with an empty product if the bound is negative.
+Both factors in each pair are positive. Thus every leading principal
+minor of $\epsilon[m_{i+j}]_{0\le i,j<N}$ is positive.
+The matrix is positive definite by Sylvester's criterion.
+Applying it to the coefficient vector of $QD_E$ proves the claim.
+\end{proof}
+
+\section{From the rational form to consecutive minors}
+\begin{lem}\label{minor}
+For fixed $v$, all $\Delta(d,m)$ with $1\le d\le v$ and $m\ge0$
+are strictly positive.
+\end{lem}
+\begin{proof}
+Induct on the largest column index $T=m+d$ for fixed $d,v$.
+At $T=d$ the matrix is upper triangular with positive diagonal
+$M_{t-1,t}=1/P_t(t^2)$ by \eqref{norm}. Suppose $T>d$ and put
+$w=\min(v,T)$. Work in $\poly/(P_w)$ with the basis
+\[
+ A_j(z)=P_j(z)\prod_{r=j+1}^{w-1}(r^2-z),\qquad 0\le j<w.
+\]
+Evaluation at $0^2,\ldots,(w-1)^2$ on the polynomials of degree below
+$w$ gives a triangular matrix with positive diagonal, proving the
+basis claim. Let $\mathcal L$ extract the first $d$ coordinates.
+For $t\le T$, set
+\[
+ F_t=
+ \begin{cases}
+ 1/\prod_{r=w}^{t}(r^2-z), & t\ge w,\\
+ \prod_{r=t+1}^{w-1}(r^2-z), & t<w.
+ \end{cases}
+\]
+The denominators are units in the quotient. By dividing \eqref{norm}
+at budget $t$ by the indicated product or multiplying in the second
+case, $\mathcal L(F_t)$ gives the first $d$ terminal weights, padded
+with zeros if needed. Terms with $j\ge w$ vanish modulo $P_w$.
+These coordinates are obtained from the first $d$ pairing weights
+by a unit lower bidiagonal transformation. Their minors are identical.
+
+\paragraph{Deforming one column window into the next.}
+For $0\le\lambda\le1$ set
+\[
+ Z_\lambda=(T^2-\lambda z)\prod_{r=w}^{T-1}(r^2-z),\qquad
+ \mathcal A_\lambda(g)=\mathcal L(g/Z_\lambda),\quad\deg g<d.
+\]
+This is a continuous family of linear maps between real spaces of
+dimension $d$. At $\lambda=1$ take the ordered input basis
+$g_i=\prod_{r=T-d+i+1}^{T}(r^2-z)$, $1\le i\le d$.
+The outputs are the columns of the current window in terminal weights.
+At $\lambda=0$ replace $T$ by $T-1$ in this basis. The outputs are the
+preceding window divided by $T^2$. The bases have the same degrees
+and leading coefficients, hence the change of basis has determinant 1.
+It remains to show trivial kernel throughout.
+
+\paragraph{The kernel.}
+Use the sets of Lemma~\ref{hankel} for $w,d$ and write
+\[
+ D_\lambda(z)=(T^2-\lambda z)
+      \prod_{\substack{0\le i<T\\i^2\notin C}}(z-i^2).
+\]
+Suppose $\mathcal A_\lambda(g)=0$. Then
+$g=Z_\lambda\sum_{j=d}^{w-1}e_j A_j+P_w A$ for a polynomial $A$.
+Divide by $D_C D_\lambda$. Up to sign each summand from $A_j$ gives
+\[
+ \frac{P_j(z)}{\prod_{i=0}^j(z-i^2)} .
+\]
+This proper fraction has poles only on nodes whose integer roots have
+the parity of $j$, and vanishes at every positive square below $j^2$
+of the other parity. At zero a factor cancels if $j$ is odd.
+
+The terms with $j\equiv w-1\pmod2$ therefore sum to $D_O Q/D_C$,
+where $\deg Q<n=|C|-|O|$. All other terms are regular on $C$ and
+vanish on $B$. This includes the term from $P_w A$ because positive
+nodes of $C$ are double roots of $P_w$, and zero, if present, is simple.
+As $D_\lambda$ has no zeros on $C$, multiplication back gives
+\[
+ D_C D_B\mid g-D_\lambda D_O Q .
+\]
+Since $\deg(D_C D_B)=n+d$ and $\deg g<d$, the first $n$ negative
+Laurent coefficients of $D_\lambda D_O Q/(D_C D_B)$ vanish.
+In particular the coefficient of $z^{-1}$ remains zero upon another
+multiplication by $Q$. Yet
+\[
+ \frac{D_\lambda D_O}{D_C D_B}
+    =(1-\lambda)T^2\Phi_{T-1}-\lambda\Phi_T.
+\]
+Lemma~\ref{hankel} applies to both endpoints, since
+$T-1\ge\max(d,w-1)$. Their signs are opposite, so the two contributions
+to the quadratic form have the same strict sign whenever $Q\ne0$ and
+their respective weights are nonzero. Thus $Q=0$, also immediate
+when $n=0$. Divisibility gives $g=0$.
+The window determinants consequently retain their positive sign.
+\end{proof}
+
+Combining Lemma~\ref{minor} with Theorem~\ref{thm:ladder} proves
+positivity of every active pairing weight. The reverse evolution
+then proves Theorem~\ref{main} for all integer parameters.

@@ -1,0 +1,186 @@
+\section{Reflection symmetry at every length}
+
+\begin{thm}\label{reflection-thm}
+Let a nonconstant total symmetric Boolean function on $2T$ bits
+have exact query complexity $T$. Its values at weights $T-k$ and
+$T+k$ coincide for every $k$. This assertion uses no numerical
+certificate.
+\end{thm}
+
+\subsection{The first few radii after a repeat}
+Suppose the two labels first differ at radius $j$. By the analytic
+part of the converse, a first repeat occurs at some $i\ge7$ and
+$j>3i$, hence $j\ge22$. We show that in the notation of
+\eqref{firstsum},
+\[
+ (q_{i+1},q_{i+2},q_{i+3},q_{i+4},q_{i+5})=(1,1,0,1,0).
+\]
+These are all whole pairs, since $j>3i$. First, the sum in
+\eqref{closed} is below $11/10$. Indeed it equals
+$(\pi/2)D_i(H_{2i}-H_i)$ where
+$D_i=G(i)^2(2i+1)/(2i+2)$. For $i\ge2$,
+\[
+ \frac{D_{i+1}}{D_i}-1
+ =\frac{4i^2-2i-4}{(2i+4)(2i+1)^3}>0 .
+\]
+As $D_i\to1$, we have $D_i<1$. Use $H_{2i}-H_i<\log2<7/10$
+and $\pi<22/7$.
+
+Next $1/t\ge u_t\ge u_5>1/10$ for $2\le t\le5$. The upper
+bound follows from monotonicity of $M_i$. For the lower bound
+use the product formula
+\[
+ u_5=\frac8{75}\frac{(i+5)(2i+1)^2(2i+3)}
+                         {(i+1)(2i+2)(2i+4)(2i+5)}.
+\]
+The numerator of the ratio exceeds its denominator by
+$8h^3+162h^2+1049h+2124$, $h=i-7$.
+Thus omitting $t=2$ or $4$ on the even side of \eqref{firstsum}
+would leave too little to offset $t=1$. Conversely, if either
+$t=3$ or $5$ is present, put $c=b_{i+t}/b_{i+1}$ and
+$U=\sum_{2\le s<t,\ s\ {\rm even}}u_s\le3/4$.
+The normalized even side is at most
+$U+c(11/10-U)\le 1+c/10$, whereas the odd side exceeds $1+c/10$.
+This proves the displayed labels.
+
+\subsection{An upper bound on sign changes}
+Fix a label $\alpha$ and let $\beta$ be the other label.
+Use $P$ for the probability of $\alpha$, and now set
+$d_k=P(k)-P(-k)$, so $|d_j|=1$. Define
+\[
+ L(y)=\sum_{k=j}^T\frac{\lambda_k d_k k}{k^2-y}.
+\]
+Writing $\Omega=U_F$, interpolation gives the rational identity
+\[
+ -\frac{\Omega'(0)}{2}\frac{P(x)-P(-x)}{\Omega(x)}=L(x^2).
+\]
+Among radii $0,\ldots,\ell<j$, let $A_\ell$ count the
+\emph{positive} radii of color $\alpha$ and $B_\ell$ count the
+\emph{nonnegative} radii of color $\beta$. List all the latter
+radii below $j$ as $b'_0<\cdots<b'_{B-1}$, with $B=B_{j-1}$,
+and set $y_m=(b'_m)^2$. Only in this section, we use the term
+active step of color $\alpha$ for a positive radius $\ell<j$ of
+this color with $A_\ell>B_\ell$. Write $n_\alpha$ for their number.
+
+On the nodes $y_m$, the values of $L$ are given by the sum
+\begin{equation}\label{sources}
+ \sum_{\substack{0\le\ell<j\\ A_\ell>B_\ell}}
+ P_\ell(y)
+ \frac{\prod_{m<B_\ell}(y-y_m)}
+      {\prod_{0<a\le\ell,\ a\ {\rm of\ color}\ \alpha}(y-a^2)},
+ \qquad \deg P_\ell<A_\ell-B_\ell .
+\end{equation}
+To verify this, divide the odd part of each term of the
+sum-of-squares decomposition of $P$ by $\Omega$. For
+index $T-\ell$, the weight cancels all factors corresponding to
+radii above $\ell$, up to sign. For $\ell<j$, every polynomial
+being squared contains the factors at the $\beta$ nodes of
+$[-\ell,\ell]$. Removing them leaves degree at most
+$\ell-2B_\ell+\mathbf1_{\{0\ {\rm has\ color}\ \beta\}}=A_\ell-B_\ell$.
+The odd part of the residual sum of squares is $x$ times a
+polynomial of degree at most $A_\ell-B_\ell-1$ in $y=x^2$.
+Cancellation yields \eqref{sources}, including the factor $y$
+when the center has color $\beta$. For $\ell\ge j$, the numerator
+has double zeros at all these $\beta$ nodes, so the quotient is
+zero there. This reasoning uses only $\beta$ nodes.
+
+For a function $V$ on these nodes let
+$M_m(V)=(-1)^m[y_0,\ldots,y_m]V$ denote its signed Newton
+divided differences. Count sign changes after deleting zeros.
+We claim that the sequence $M_m(L)$, if nonzero, has at most
+$n_\alpha-1$ changes. In particular it must vanish if $n_\alpha=0$.
+
+Before applying the denominator factors in \eqref{sources}, the
+signed Newton coefficients of the numerator are supported in
+$B_\ell\le m<A_\ell$, by its degree and initial zeros.
+Division of a function by $y-a^2$ sends a sequence $M$ to $N$
+by
+\[
+ N_m=\frac{M_m+N_{m-1}}{y_m-a^2},\qquad N_{-1}=0 .
+\]
+This follows from the product rule for divided differences.
+On any tail where all denominators are positive this operation
+is a positively weighted prefix sum, up to positive rescalings,
+provided the entering value is zero. Such sums cannot increase
+the number of sign changes. Indeed, between any two successive
+opposite signs of partial sums there must be a summand of the
+new sign, and the first sign must also occur in the summands.
+
+Process $\ell=j-1,\ldots,1$ in descending order, starting with
+the zero sequence. First add the numerator sequence of the
+current term, or zero when absent. If $\ell$ has color $\alpha$,
+then divide the accumulated function by $y-\ell^2$ as above.
+This applies precisely the required denominators to each term.
+Before this division the sequence is zero for $m<B_\ell$ and
+$y_m>\ell^2$ on the remaining indices.
+
+To see the count explicitly, track the tail $m\ge A_\ell$
+before step $\ell$, using the number of sign changes plus one
+for a nonzero tail and zero for an empty or zero tail.
+The addition has no effect on that tail. A $\beta$ step leaves
+the cutoff unchanged. At an $\alpha$ step the new cutoff is
+$A_\ell-1$. If $A_\ell\le B_\ell$, the extra coordinate is zero
+and the count cannot grow. If $A_\ell>B_\ell$, the new first
+coordinate of $N$ is arbitrary, and subsequent coordinates are
+positive rescalings of prefix sums starting with it and continuing
+with the old tail. The count increases by at most one, also if
+the tail was zero. Cutoffs beyond the list cause no difficulty
+because the tail is then empty. At the end $A_0=0$, proving
+the claim.
+
+Multiplication by $c-y$ for $c>j^2$ sends $M_m$ to
+$(c-y_m)M_m+M_{m-1}$, with $M_{-1}=0$. This also cannot increase
+the count. Each nonzero output has the sign of at least one of
+the two consecutive inputs, and such witnesses occur in order.
+Thus the bound holds for $M_m(pL)$ whenever all roots of the real
+polynomial $p$ lie above $j^2$.
+
+\subsection{A polynomial forcing more changes}
+Choose the color $\alpha$ maximizing $M=B-n_\alpha$.
+We show $M\ge j/5+33/10$. Write $h_\ell$ for half the excess
+over one of the absolute difference in label counts on
+$[-\ell,\ell]$. Then $h_0=0$. Each new pair raises $h$ by one
+at an active step of its own color, lowers it by one, or switches
+the majority at height zero. There are at least ten switches,
+the first $i-1\ge6$ and the four at $i+2,\ldots,i+5$.
+With $H=h_{j-1}$ we have $n_0+n_1\le(j-11+H)/2$. Averaging the
+two choices gives $M\ge(j+11-H)/4$. The final majority color
+has at least $(j+H)/2$ nonnegative radii and at least $H$ active
+steps, since a switch can occur only at height zero. Taking that
+color as $\beta$ gives $M\ge H+11/2$. The claimed bound follows
+by weighting the first inequality by $4/5$ and the second by $1/5$.
+
+Put $d=M-2$ and take the Chebyshev polynomial of the first kind
+$\mathcal T_d$. Use the polynomial
+\[
+ p(y)=y^d\mathcal T_d\big(2(j+1)^2/y-1\big).
+\]
+Its $d$ roots exceed $(j+1)^2$. For $m\ge d+1$,
+\[
+ [y_0,\ldots,y_m](pL)=
+ \sum_{k=j}^T\frac{\lambda_k d_k k\,p(k^2)}{\prod_{a=0}^m(k^2-y_a)},
+\]
+since division of $p(y)$ by $k^2-y$ leaves a polynomial part of
+degree at most $d-1$. For $k>j$ the Chebyshev factor has magnitude
+at most one. At $k=j$ it equals $C_j=\cosh(2d\operatorname{arcosh}(1+1/j))$.
+Because $(j^2-y_a)/(k^2-y_a)\le(j/k)^2$, the ratio of all absolute
+tail contributions to the magnitude at $j$ is bounded by
+\[
+ \frac1{C_j}\sum_{k>j}(j/k)^{2m+1-2d}
+ \le\frac{j}{2C_j}<1 .
+\]
+For the last step use $\operatorname{arcosh}(1+1/j)\ge\sqrt{2/(j+1)}$
+by integration. For $x=\sqrt{j+1}$ we have
+\[
+ d\operatorname{arcosh}(1+1/j)
+ \ge \sqrt2\left(\frac{x}{5}+\frac{11}{10x}\right)
+ > \log x .
+\]
+Indeed $\log x\le\log5+x/5-1$ and
+$2\sqrt{11(2-\sqrt2)/50}>2/3>\log5-1$.
+This gives $2C_j>j$.
+
+All ordinary divided differences of orders $m=d+1,\ldots,B-1$
+therefore have the same nonzero sign. The signed sequence alternates
+on these $B-d-1=n_\alpha+1$ entries, contradicting the upper bound.
+This proves Theorem~\ref{reflection-thm}.

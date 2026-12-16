@@ -1,0 +1,227 @@
+{
+  "totals": {
+    "balanced": 78095,
+    "alternating": 17,
+    "outside": 15254,
+    "direct_moment": 160,
+    "inside": 11094,
+    "center": 51730
+  },
+  "records": [
+    {
+      "v": 2,
+      "endpoints": 1,
+      "counts": {
+        "balanced": 1,
+        "alternating": 1
+      },
+      "max_tail": 0,
+      "exceptions": []
+    },
+    {
+      "v": 3,
+      "endpoints": 3,
+      "counts": {
+        "balanced": 1,
+        "alternating": 1
+      },
+      "max_tail": 0,
+      "exceptions": []
+    },
+    {
+      "v": 4,
+      "endpoints": 10,
+      "counts": {
+        "balanced": 2,
+        "alternating": 1,
+        "outside": 1,
+        "direct_moment": 2
+      },
+      "max_tail": 4,
+      "exceptions": []
+    },
+    {
+      "v": 5,
+      "endpoints": 35,
+      "counts": {
+        "balanced": 3,
+        "inside": 1,
+        "direct_moment": 4,
+        "alternating": 1,
+        "outside": 1
+      },
+      "max_tail": 5,
+      "exceptions": []
+    },
+    {
+      "v": 6,
+      "endpoints": 126,
+      "counts": {
+        "balanced": 6,
+        "inside": 1,
+        "direct_moment": 10,
+        "alternating": 1,
+        "outside": 4
+      },
+      "max_tail": 6,
+      "exceptions": []
+    },
+    {
+      "v": 7,
+      "endpoints": 462,
+      "counts": {
+        "balanced": 10,
+        "inside": 5,
+        "direct_moment": 18,
+        "alternating": 1,
+        "outside": 4
+      },
+      "max_tail": 14,
+      "exceptions": []
+    },
+    {
+      "v": 8,
+      "endpoints": 1716,
+      "counts": {
+        "balanced": 24,
+        "center": 4,
+        "direct_moment": 46,
+        "inside": 5,
+        "outside": 14,
+        "alternating": 1
+      },
+      "max_tail": 16,
+      "exceptions": []
+    },
+    {
+      "v": 9,
+      "endpoints": 6435,
+      "counts": {
+        "balanced": 41,
+        "center": 6,
+        "direct_moment": 80,
+        "inside": 20,
+        "outside": 14,
+        "alternating": 1
+      },
+      "max_tail": 18,
+      "exceptions": []
+    },
+    {
+      "v": 10,
+      "endpoints": 24310,
+      "counts": {
+        "balanced": 82,
+        "inside": 20,
+        "outside": 49,
+        "center": 12,
+        "alternating": 1
+      },
+      "max_tail": 40,
+      "exceptions": []
+    },
+    {
+      "v": 11,
+      "endpoints": 92378,
+      "counts": {
+        "balanced": 126,
+        "inside": 76,
+        "outside": 49,
+        "alternating": 1
+      },
+      "max_tail": 44,
+      "exceptions": []
+    },
+    {
+      "v": 12,
+      "endpoints": 352716,
+      "counts": {
+        "balanced": 492,
+        "center": 240,
+        "inside": 76,
+        "outside": 175,
+        "alternating": 1
+      },
+      "max_tail": 3072,
+      "exceptions": []
+    },
+    {
+      "v": 13,
+      "endpoints": 1352078,
+      "counts": {
+        "balanced": 812,
+        "center": 350,
+        "inside": 286,
+        "outside": 175,
+        "alternating": 1
+      },
+      "max_tail": 832,
+      "exceptions": []
+    },
+    {
+      "v": 14,
+      "endpoints": 5200300,
+      "counts": {
+        "balanced": 2128,
+        "center": 1204,
+        "inside": 286,
+        "outside": 637,
+        "alternating": 1
+      },
+      "max_tail": 3584,
+      "exceptions": []
+    },
+    {
+      "v": 15,
+      "endpoints": 20058300,
+      "counts": {
+        "balanced": 3508,
+        "center": 1792,
+        "inside": 1078,
+        "outside": 637,
+        "alternating": 1
+      },
+      "max_tail": 1920,
+      "exceptions": []
+    },
+    {
+      "v": 16,
+      "endpoints": 77558760,
+      "counts": {
+        "balanced": 4944,
+        "center": 1512,
+        "inside": 1078,
+        "outside": 2353,
+        "alternating": 1
+      },
+      "max_tail": 32768,
+      "exceptions": []
+    },
+    {
+      "v": 17,
+      "endpoints": 300540195,
+      "counts": {
+        "balanced": 13617,
+        "center": 7182,
+        "inside": 4081,
+        "outside": 2353,
+        "alternating": 1
+      },
+      "max_tail": 34816,
+      "exceptions": []
+    },
+    {
+      "v": 18,
+      "endpoints": 1166803110,
+      "counts": {
+        "balanced": 52298,
+        "center": 39428,
+        "inside": 4081,
+        "outside": 8788,
+        "alternating": 1
+      },
+      "max_tail": 294912,
+      "exceptions": []
+    }
+  ]
+}

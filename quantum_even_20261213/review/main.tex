@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact quantum queries at half the input length for symmetric Boolean functions}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\real}{\mathbb R}
+\newcommand{\poly}{\mathbb R[z]}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\linespread{0.985}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000\clubpenalty=9000
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\makeatletter
+\def\ps@review{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Exact quantum queries\hfil\textit{Research draft}\qquad\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{review}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact quantum queries at half the input\\[3pt] length for symmetric Boolean functions}\\[9pt]
+{\small Research draft for verification \quad $\cdot$ \quad 13 December 2026}
+\end{center}
+\begin{abstract}
+We characterize the nonconstant total symmetric Boolean functions
+on $2T$ bits that can be computed exactly using $T$ quantum queries.
+Up to complementing the output, they accept precisely the weights
+$T-v+1,T-v+3,\ldots,T+v-1$ for some $1\le v\le T$.
+For sufficiency we construct the final state first and reverse each
+query. Orthogonal polynomials and a Hankel determinant factorization
+give the required nonnegative splitting weights. For necessity we
+truncate two sum-of-squares representations at different radii.
+A later change after a repeated label would force a partial sum
+of a probability to exceed one. Both arguments are analytic.
+\end{abstract}
+
+\section{Classification}
+A standard query maps $|i,b\rangle$ to $|i,b\oplus x_i\rangle$.
+Arbitrary input-independent unitaries, auxiliary registers and a final
+measurement are allowed. Write $Q_E$ for the least number of queries
+giving the correct answer with certainty on every input. A symmetric
+function depends only on the Hamming weight $|x|$. Let $\mathrm{sosdeg}(g)$
+be the least $d$ for which $g$ is a sum of squares of real polynomials
+of degree at most $d$ on the Boolean cube.
+
+\begin{thm}\label{main}
+For $T\ge1$ and a nonconstant symmetric function
+$f:\{0,1\}^{2T}\to\{0,1\}$ the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $Q_E(f)=T$.
+\item Both $f$ and $1-f$ have sum-of-squares degree at most $T$.
+\item Up to complementing the output, $f=f_{T,v}$ for some $1\le v\le T$, where
+\[
+ f_{T,v}(x)=1\quad\Longleftrightarrow\quad
+ T-|x|\in\mathcal C_v:=\{-v+1,-v+3,\ldots,v-1\}.
+\]
+\end{enumerate}
+There are exactly $2T$ such functions. All other nonconstant symmetric
+functions on $2T$ bits require at least $T+1$ queries.
+\end{thm}
+
+Each query raises amplitude degree by at most one. Real and imaginary
+parts of final amplitudes give the two sum-of-squares representations,
+so even $Q_E(f)\le T$ implies condition 2. For condition 3 the accepting
+weights of $f_{T,v}$ have the same parity, so the Fourier coefficient
+on the full set of variables is nonzero. This gives the lower bound
+$T$ by polynomial degree, also for the complement. The count follows
+because the smaller label class has $v$ layers and determines the function
+up to the output choice.
+
+The lower bound for all nonconstant symmetric functions was established
+in \cite{Ye,Xu}. The question in \cite[Section~5]{Ye} concerns symmetric
+partial functions on $2T+1$ layers. We treat the case in which these
+are all the layers. The extremes $v=1,T$ give the central exact-weight
+predicate and parity. The case $v=2$ is covered by
+\cite[Theorem~2]{AIN}. Sections 2--6 prove that condition 3 implies
+condition 1. Sections 7--8 prove that condition 2 implies condition 3.
+
+\section{A query on two adjacent spaces}
+Write $\sigma_i=(-1)^{x_i}$, $s=T-|x|=\sum_i\sigma_i/2$ and $z=s^2$.
+For $0\le j\le T$ form a vector $|H_j(x)\rangle$ whose coordinates
+are ordered lists of $T-j$ disjoint unordered pairs of positions.
+Within each pair write $a<b$. The coordinate on a list $\eta$ is
+\[
+ \prod_{(a,b)\in\eta}\frac{\sigma_a-\sigma_b}{2},\qquad
+ \|H_j(x)\|^2=W_j(z):=\prod_{r=j+1}^T(r^2-z).
+\]
+Indeed on each nonzero history the $2j$ unused signs have sum $2s$,
+so $(j+s)(j-s)$ unequal pairs can be appended. Unreachable spaces
+have zero norm. The empty history is independent of the input.
+We refer to the span of all records of a given length as group $j$.
+Each group may have several orthogonal labels. We abbreviate an
+amplitude $p(s)|H_j(x)\rangle$ by its scalar $p$.
+
+\begin{lem}\label{reflection}
+For a label in group $j$ and one in group $j-1$, $j\ge1$, one query
+implements the involution
+\[
+ (p,q)\longmapsto
+ \left(\frac{sp+(j^2-s^2)q}{j},\frac{p-sq}{j}\right).
+\]
+Disjoint pairs of labels can perform this operation simultaneously.
+\end{lem}
+\begin{proof}
+For each parent list let $u$ be uniform on the unused addresses.
+We use the mean and difference coordinates of \cite[Section~3]{AIN} via the fixed isometry
+\[
+ Va=\frac1{\sqrt{2j}}\left(\sum_i a_i,\ (a_i-a_l)_{i<l}\right).
+\]
+The difference coordinates correspond to children, each with a
+unique parent. The isometry follows by expanding the squared norm.
+With $e=Vu$ and $b$ the difference vector with entries
+$(\sigma_i-\sigma_l)/2$ and zero scalar coordinate, the phase query
+$D=\mathrm{diag}(\sigma_i)$ gives $VDu=(se+b)/j$.
+Both $e$ and $b$ are in the image of $V$.
+Since $D^2=I$, the same operation $VDV^\dagger$ maps $b$ to
+$((j^2-s^2)e-sb)/j$. This remains valid when $b=0$.
+Apply the operation to $pe+qb$ on each nonzero parent.
+Zero parent amplitudes cause no coupling to other records.
+Extend the fixed isometries by ancillas. Branches route addresses
+coherently and use response state $|-\rangle$ for the phase or
+$|+\rangle$ to remain unchanged. This costs one ordinary query.
+\end{proof}
+
+\section{The terminal state and its reverse evolution}
+Set $R_j(s)=\prod_{a\in\mathcal C_j}(s-a)$, $R_0=1$, and
+$P_j(z)=R_j(s)^2=\prod_{a\in\mathcal C_j}(z-a^2)$.
+Our intended final amplitudes are $\sqrt{E_j}R_{\min(j,v)}(s)$ in group
+$j$. Determine the real coefficients $E_j$ by
+\begin{equation}\label{norm}
+ \sum_{j=0}^T E_j W_j(z)P_{\min(j,v)}(z)=1 .
+\end{equation}
+At $s=T,T-1,\ldots,0$ this is triangular with positive diagonal,
+so there is a unique solution. Both sides have degree at most $T$
+in $z$, making it an identity. We first use signed coefficients in
+polynomial identities, deferring all square roots until positivity
+is established.
+
+Accept exactly when $j<v$ and $v-j$ is odd. For $j<|s|$ the group
+has zero norm. At $|s|\le j<v$ a nonzero amplitude requires $s$
+and $j$ to have the same parity. In groups $j\ge v$ the amplitude
+vanishes for every accepting input. Together these facts give the
+required readout.
+
+\subsection{Compatible monic polynomials}
+Use the weight $\mu_n(s)=1/((n+s)!(n-s)!)$ on the integers $|s|\le n$,
+zero elsewhere. When $n<v-1$ use this entire grid. When $n\ge v-1$
+restrict to $\mathcal C_v$. Let $\pi_{k,n}$ be monic orthogonal of
+degree $0\le k\le\min(n,v-1)$, with positive squared norm $h_{k,n}$.
+On the restricted grid also set $\pi_{v,n}=R_v$ and $h_{v,n}=0$.
+The polynomials have the parity of their degree.
+
+At $n=v-1$ the two grids give identical monic polynomials through
+degree $n$. For $n>0$, alternating sums with weights
+$\binom{2n}{n-s}$ vanish on degrees below $2n$ by finite differences.
+The products in the monic orthogonality conditions have degree at
+most $2n-1$. Restricting to one parity therefore preserves these
+conditions, although the norms may change. The case $n=0$ is immediate.
+Also $\pi_{n,n}=R_n$ for $n<v$. Indeed $R_n$ vanishes on the other
+parity and
+\[
+ \binom{2n}{2i}R_n(n-2i)
+ =\frac{(2n)!}{2^n n!}(-1)^i\binom ni .
+\]
+A further finite difference proves the assertion.
+
+Put $p_{k,h}=\pi_{k,k+h}$ and $p_{v,h}=R_v$.
+For $0\le k<v$, let $n=k+h$ and $j=n+1$. Use full grids at both
+ends if $n<v-1$, and restricted grids at both ends otherwise.
+This convention uses the agreement just proved. Then
+$\mu_n(s)=(j^2-s^2)\mu_j(s)$, including the two new endpoints when
+the full grid is used. We have
+\begin{align}
+ sp_{k,h}-p_{k+1,h}&=a_{k,h}p_{k-1,h+1},\label{merge1}\\
+ sp_{k+1,h}+(j^2-s^2)p_{k,h}&=b_{k,h}p_{k,h+1},\label{merge2}
+\end{align}
+where $a_{0,h}=0$ with the corresponding term omitted, and
+\[
+ a_{k,h}=\frac{h_{k,n}+h_{k+1,j}}{h_{k-1,n}}\quad(k\ge1),
+ \qquad b_{k,h}=\frac{h_{k,n}+h_{k+1,j}}{h_{k,j}}=j^2-a_{k,h}>0 .
+\]
+To see \eqref{merge1}, leading terms cancel and parity leaves
+degree at most $k-1$. Test against degree at most $k-2$ in $\mu_n$.
+For the second term transfer the test to $\mu_j$ by multiplying by
+$j^2-s^2$. Both terms vanish. Testing against $\pi_{k-1,n}$ gives
+the displayed numerator because the transferred polynomial has leading
+coefficient $-1$. For \eqref{merge2}, substitute \eqref{merge1} to get
+degree at most $k$ and leading coefficient $j^2-a_{k,h}$.
+Testing in $\mu_j$ against degrees below $k$ gives zero, and testing
+against $\pi_{k,j}$ gives the same numerator. These arguments also
+apply when $h_{k+1,j}=0$.
+
+\subsection{Pairing weights}
+In reverse round $h=0,\ldots,T-1$ put $m=\min(v,T-h)$.
+The active groups $h+k$, $0\le k\le m$, carry monic polynomials
+$p_{k,h}$ and coefficients $E_{h+k}$ in the squared norm.
+Higher groups wait with $R_v$. Lower groups are empty.
+Find $X_{k,h}$ from
+\[
+ E_{h+k}=X_{k-1,h}+X_{k,h},\quad 0\le k\le m,\qquad
+ X_{-1,h}=X_{m,h}=0 .
+\]
+This is consistent. In the norm identity the coefficient of $z^{T-h}$
+is the alternating sum of these $E$'s up to sign, since waiting groups
+have smaller total degree. The coefficient must vanish.
+Pair the two labels at $h+k+1,h+k$ with common weight $X_{k,h}$.
+By Lemma~\ref{reflection} and \eqref{merge1}--\eqref{merge2}, the two
+output polynomials are $p_{k,h+1}$ and $p_{k-1,h+1}$ with factors
+$b_{k,h}/j$ and $-a_{k,h}/j$, where $j=h+k+1$.
+
+For now the transformation preserves the norm identity algebraically
+even for signed weights, since the reflection preserves
+$p^2+(j^2-z)q^2$. Thus subsequent coefficients are well-defined.
+Write $U_{k,h}=(b_{k,h}/j)^2$, $V_{k,h}=(a_{k,h}/j)^2$.
+On extending $X$ by zeros outside its active indices we obtain
+\begin{equation}\label{flow}
+ X_{k,h+1}+X_{k-1,h+1}=U_{k,h}X_{k,h}+V_{k+1,h}X_{k+1,h}
+ \quad (0\le k<v,\ h<T-1)
+\end{equation}
+with the last term omitted for $k=v-1$.
+A waiting group that enters has index $v$ within the new round,
+so it does not modify these $v$ equations.
+
+Once all active $X$ are positive, every waiting weight is positive
+as well, since it eventually becomes a top pairing weight. At each
+step, splitting a coefficient into two nonnegative weights is a fixed
+rotation of its amplitude into two labels. Contributions with the same
+monic polynomial can be merged by a fixed orthogonal transformation.
+After $T$ reverse rounds the sole group is $T$, with constant polynomial
+1 and unit norm. Reversing this sequence gives the desired algorithm.
+
+Vary the budget, now denoted by $t$, and keep $v$ fixed. For $t<v$ use
+the same construction with the terminal factor $R_j$ up to $j=t$.
+This agrees with \eqref{norm} and uses the same fixed-$v$ coefficients
+on all active edges. Form the matrix and its leading consecutive minors
+\[
+ M_{k,t}=X_{k,0}(t),\qquad
+ \Delta(d,m)=\det M[0,\ldots,d-1\,;\,m+1,\ldots,m+d],
+ \quad 1\le d\le v,\quad m\ge0.
+\]
+We will first reduce the task to $\Delta(d,m)>0$ and then prove it.
+
+\input{ladder}
+\input{determinants}
+\input{converse}
+\input{dual}
+
+\section*{Verification and scope}
+The proof uses no numerical certificate. Companion programs check the
+construction, the identities in the converse and small complete tables.
+All costs count queries. We make no assertion about optimal elementary
+gate counts, running time or hardware performance. The theorem leaves
+open the general classification with missing layers and does not cover
+odd input lengths.
+
+This is an AI-assisted working paper. AI was used for the derivations,
+software, internal checks and writing. The arguments have not undergone
+independent human review. Authorship, prior art and publication status
+have not been established by these calculations.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AIN} A.~Ambainis, J.~Iraids and D.~Nagaj.
+Exact quantum query complexity of $\mathrm{EXACT}_{k,l}^{n}$.
+\arx{1608.02374}.
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\bibitem{Xu} G.~Xu, S.~Xue, H.~Zhang and M.~Wu.
+Estimating exact quantum query complexity: Bounds and NP-hardness.
+\arx{2612.09507}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+# 对称布尔函数的精确量子查询
+
+本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。四份研究稿处理相邻的四种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
+
+| 输入长度 | 取等情况 | 中文说明 | 英文证明 |
+|---|---|---|---|
+| 2T | 全部取等函数的分类和构造 | [完整分类](quantum_even_20261213/完整分类.md) | [全定义域](pdf/quantum-even-classification.pdf) |
+| 2T+1 | 缺一层时一律至少 T+1 次 | [单缺层](quantum_even_20261213/单缺层.md) | [单缺层证明](pdf/quantum-one-missing-weight.pdf) |
+| 2T+2 | 广义 Deutsch–Jozsa 和一个六比特例外 | [两缺层](quantum_twogap_20261213/两缺层.md) | [两缺层证明](pdf/quantum-two-missing-weights.pdf) |
+| 2T+3 | 缺三层时一律至少 T+1 次，且下界可达 | [三缺层及统一推论](quantum_threegap_20261213/三缺层.md) | [三缺层证明](pdf/quantum-three-missing-weights.pdf) |
+
+前两份稿件采用解析证明。第三和第四份采用计算机辅助证明，均引用第二份的相邻层引理和尾和估计。通过计算的分支覆盖和精确有理证书是后两份证明的一部分。四缺层及以上的一般取等函数分类仍未解决。各篇的结论应在其假设范围内理解。
+
+运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算四组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
+
+~~~text
+python -I -B -X utf8 quantum_even_20261213/replay.py
+python -I -B -X utf8 quantum_even_20261213/supplement/replay.py
+python -I -B -X utf8 quantum_twogap_20261213/replay.py
+python -I -B -X utf8 quantum_threegap_20261213/replay.py
+~~~
+
+归档完整性可依据 SHA256SUMS.txt 核对。可选的 interior/search.py 和 central/generate.py 会覆盖相应证书，需要 NumPy 和 SciPy，宜仅在副本中使用。英文证明的 main.tex 位于各自 review 或 supplement 子目录，排版使用 Tectonic 和 Latin Modern 字体。guide.py 用于在原 Windows 工作区中给首篇拼接中文导读。
+
+另附[相邻异色层的一个通用下界](quantum_threegap_20261213/inner/depth.md)，它不依赖三缺层定理的计算机筛查，另可运行 quantum_threegap_20261213/inner/check_depth.py 检查示例。早期研究目录仅选收相关证明和依赖。OpenAI Codex 完成了主要推导、程序、检验与文字工作。稿件在 GitHub 公开供复核，未经外部同行评审，未确认优先权，未向期刊投稿。

@@ -1,0 +1,130 @@
+\section{A converse for total functions}
+
+For a nonconstant total symmetric function on $2T$ bits, assign label
+$1$ to the output occurring on fewer Hamming layers. Write $v\le T$
+for its number of layers and put $r=v-1$. Use the centered coordinate
+$x=|z|-T$ on an input $z$. All intervals of nodes below are integer
+intervals. Write $A$ for the set of centers with label $1$.
+
+\begin{thm}\label{converse}
+If $T\le54\,755$ or $v\le136$, then $Q_E=T$ if and only if
+$A=\{-r,-r+2,\ldots,r\}$. More generally, any exception to necessity
+must first deviate from alternation at a radius $i$ satisfying
+\[
+     7\le i<r,\qquad T>1133i.
+\]
+At this radius both labels must repeat the label at radius $i-1$.
+The numerical bounds on $T$ and $v$ use certified integer arithmetic.
+\end{thm}
+
+Sufficiency is Theorem~\ref{main}. Assume henceforth that $Q_E=T$.
+By \cite[Theorem~3.8]{Xu}, the initial and final runs of equal labels
+have the same label and length $h$, since otherwise at least $T+1$
+queries are needed. The opposite label occurs at most $T$ times by
+the same result, so the two end runs have label $0$. The bounds
+$T\ge 2T+1-v-h$ and $T\ge\min\{v+h-1,T+1\}$ give $h=T-r$.
+Thus $\{-r,r\}\subseteq A\subseteq[-r,r]$. This settles $r=0$.
+
+\subsection{Interpolation outside a central interval}
+Let $Q$ be the probability of either output. We use the
+sum-of-squares decomposition \cite[Lemma~2.3]{Ye}
+\[
+ Q(x)=\sum_{j=0}^T w_j(x)A_j(x),\qquad
+ w_j(x)=\prod_{a=0}^{j-1}\big((T-a)^2-x^2\big),
+\]
+where $A_j$ is a sum of squares of real polynomials of degree at most
+$T-j$. Both probabilities have degree at most $2T$ and add to $1$
+identically. On $F=[-T,T]$, $w_j$ is positive at $|x|\le T-j$ and
+zero at all remaining nodes.
+
+Put $U_C(x)=\prod_{a\in C}(x-a)$,
+$\lambda_k=U_F'(0)/U_F'(k)=(-1)^k(T!)^2/((T-k)!(T+k)!)$ and
+$b_k=|\lambda_k|$. For $0\le\ell\le T$, split $F$ into
+$I=[-\ell,\ell]$ and $E=F\setminus I$. Write $Z$ for the nodes
+of the more frequent label in $I$ and $Y=I\setminus Z$. Take $Q$
+to vanish on $Z$. For $g=|Z|-|Y|$ we have
+\begin{equation}\label{cut}
+ \sum_{k\in E}\lambda_k Q(k) k^p \frac{U_Y(k)}{U_Z(k)}=0,
+ \qquad 0\le p<g .
+\end{equation}
+Indeed, keep just the terms with $j<T-\ell$ in the decomposition.
+This preserves the values on $E$ and gives a double zero at each
+node in $Z$, since every retained weight is positive there.
+Divide by $U_Z^2$ and multiply by $x^p$. The resulting degree is
+at most $2T-2|Z|+p\le |E|-2$. Interpolate on $E$ and compare the
+coefficient of degree $|E|-1$, using $U_F=U_EU_ZU_Y$. Empty sums
+are zero. The argument permits arbitrary labels at opposite nodes.
+
+\input{center_split}
+
+\subsection{Locating a first departure}
+Say there is a split at radius $j$ when the two labels at $\pm j$
+differ. Suppose that up to radius $h\ge1$ there is no split and
+that every new pair belongs to the majority after it joins. For every
+$\ell=0,\ldots,h$, write $F_\ell=U_Y/U_Z$ for the sets in
+\eqref{cut} at that radius. Let $d_k$ be the difference of labels
+at $k$ and $-k$. Since $F_\ell$ is odd, \eqref{cut} with $p=0$
+gives $\sum_{k>h}\lambda_k d_k F_\ell(k)=0$. Changing the chosen
+output only changes the overall sign.
+These $h+1$ proper rational functions have simple poles at a subset
+of $[-h,h]$, with a new pole at every $\ell$. They span the space
+of odd proper rational functions with these allowed simple poles,
+whose partial fraction basis is $1/x$ and $x/(x^2-a^2)$ for
+$1\le a\le h$. Hence we may replace $F_\ell$ by
+\[
+ K(x)=\frac1{x\prod_{a=1}^h(x^2-a^2)},\qquad
+ K(k)=\frac{(k-h-1)!}{(k+h)!}\quad(k>h).
+\]
+If the first split is at $j>h$, its contribution has magnitude
+$b_j K(j)$. Since $b_k$ decreases strictly for positive $k$,
+cancellation needs $\sum_{k>j}K(k)>K(j)$, even when the sum is
+extended to infinity. Telescoping gives $(j-h)K(j)/(2h)$ for this
+sum, so $j>3h$.
+
+If no split or repeat occurs up to $r$, then the assertion on $A$
+follows. Otherwise let $i\le r$ be the first radius at which the
+two labels cease to alternate in unison. It cannot be a split,
+by the case of radius one or by taking $h=i-1$ above. The pair at
+$i$ thus repeats the preceding label. It raises its majority margin
+from one to three. This also proves $i<r$, since at $r$ the margin
+is one.
+
+Choose $Q$ to vanish at $\pm i$, and let $m>i$ be the first radius
+with $Q=1$ on at least one side. Such a radius exists because $r$
+and $r+1$ have different labels. Both sides of $m$ have $Q=1$
+by taking $h=m-1$ above. Put $q_k=(Q(k)+Q(-k))/2$.
+Equation~\eqref{cut} at $\ell=m-1$ with $p=1$ gives
+\begin{equation}\label{firstsum}
+ 0=\sum_{k=m}^T (-1)^k b_k q_k
+ \frac{M_i(k)}{\prod_{a=i}^{m-1}(k^2-a^2)},\qquad
+ M_i(k)=\frac{kR_{i-1}(k)}{R_i(k)} .
+\end{equation}
+Here $R_j$ is the polynomial from the algorithm. By strict
+interlacing, $R_{i-1}/R_i$ has positive partial fraction residues.
+Pairing opposite roots shows $M_i$ is a nonnegative combination
+of a constant and functions $k^2/(k^2-a^2)$. Thus $M_i$ is positive
+and nonincreasing for $k\ge i$. If $m\ge i+2$, keep only the last
+two factors $k-a$ in comparing the weight at $k=m+s$ to its value
+at $m$. The ratio, including $b_k$, is strictly below
+$2/((s+1)(s+2))$ for each $s\ge1$. These bounds sum to one and
+$q_m=1$, a contradiction. Thus $m=i+1$.
+
+\subsection{A single positive series}
+For $t\ge1$ define
+\[
+ V_i(k)=\frac{M_i(k)}{k^2-i^2},\qquad
+ u_t=\frac{V_i(i+t)}{V_i(i+1)},\qquad
+ S(i,T)=\sum_{\substack{t\ge2\ {\rm even}\\ i+t\le T}}
+       u_t\frac{b_{i+t}}{b_{i+1}} .
+\]
+In \eqref{firstsum} the first term can only be offset by even $t$.
+Also $q_k$ is constant at $k>r$. This final segment is either zero
+or alternating with decreasing magnitudes. Its contribution toward
+offsetting the first term is at most its first term if $r+1-i$
+is even, and at most zero otherwise. Consequently
+\begin{equation}\label{two}
+  S(i,T)\ge1,\qquad
+  \sum_{\substack{2\le t\le v-i\\t\ {\rm even}}}u_t>1 .
+\end{equation}
+The strict inequality uses $b_{i+t}<b_{i+1}$ for $t\ge2$.
+No symmetry of the unknown portion was used.

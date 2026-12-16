@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "bounds": [
+    "438492/444125",
+    "111631/231525"
+  ],
+  "geometries": 1226,
+  "certificates": 84,
+  "split": 22,
+  "central": 62,
+  "identical_negative_coefficients": 3095
+}

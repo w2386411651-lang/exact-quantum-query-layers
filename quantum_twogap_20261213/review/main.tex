@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Equality in exact quantum queries with two missing weights}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\real}{\mathbb R}
+\newcommand{\poly}{\mathbb R[z]}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\linespread{0.985}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000\clubpenalty=9000
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\makeatletter
+\def\ps@review{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Two missing Hamming weights\hfil\textit{Research draft}\qquad\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{review}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Equality in exact quantum queries\\[3pt] with two missing Hamming weights}\\[9pt]
+{\small Computer-assisted research draft for verification \quad $\cdot$ \quad 13 December 2026}
+\end{center}
+\begin{abstract}
+Fix $2T+1$ promised Hamming layers of a $(2T+2)$-bit input. We
+give a computer-assisted classification of the nonconstant symmetric
+Boolean functions computable exactly with $T$ queries. The omitted
+layers must be the two neighbors of the middle layer. Up to output
+complementation, the only examples are the generalized Deutsch--Jozsa
+function and one six-bit function. The proof uses interpolation of
+symmetrized probabilities and rational inequalities uniform in the
+input length. The checks require only integer and rational arithmetic.
+\end{abstract}
+
+\section{Statement and constructions}
+A query maps $|i,b\rangle$ to $|i,b\oplus z_i\rangle$ for the input $z$.
+Input-independent unitaries and ancillary registers are free. A promised
+layer consists of all inputs with a given number of ones. All answers on
+a layer agree and must be correct with certainty. Set $m=T+1$ and
+$x=|z|-m$, so the full grid is $[-m,m]\cap\mathbb Z$.
+
+\begin{thm}\label{twogap}
+Let $m\ge2$. Specify a nonconstant Boolean answer on precisely
+$2m-1$ layers of a $2m$-bit input. Then $Q_E=m-1$ if and only if the
+two omitted positions are $x=\pm1$ and, up to swapping outputs,
+one of the following holds.
+\begin{enumerate}
+\item Output zero at $x=0$ and one at all other promised positions.
+\item $m=3$. Output one at $x=\pm2$ and zero at $x=0,\pm3$.
+\end{enumerate}
+All other functions under these hypotheses require at least $m$ queries.
+\end{thm}
+Ye et al.~\cite[Theorems 1.1 and 1.3]{Ye} give the lower bound $m-1$
+and equality in the first case. Their Section~5 asks for all equality
+cases on $2T+1$ layers, allowing any input length $n\ge 2T$.
+Theorem~\ref{twogap} treats $n=2T+2$. Neither the promise nor its labels
+are assumed invariant under $x\mapsto-x$.
+
+For the second case write $u_i=(-1)^{z_i}$. A first phase query produces
+$u/\sqrt6$. For each $j$ define a real symmetric matrix $M_j$ by
+\[
+ 40(M_j)_{jj}=10,\qquad 40(M_j)_{jr}=-6,\qquad
+ 40(M_j)_{rr}=6,\qquad 40(M_j)_{rs}=3
+\]
+for distinct $r,s\ne j$. Then $\sum_jM_j=I$ and for every $w$,
+\[
+ 200w^\top M_jw=2\Big(5w_j-3\sum_{r\ne j}w_r\Big)^2
+                  +3\sum_{r<s,\ r,s\ne j}(w_r-w_s)^2.
+\]
+Apply the isometry $w\mapsto\sum_j |j\rangle\otimes\sqrt{M_j}w$
+and query the phase on $j$. For sign vectors $u,v$, put
+$s=\sum u_i,\ t=\sum v_i,\ h=u^\top v$. Expansion gives final overlap
+\[
+ \tfrac16\sum_j u_jv_j u^\top M_jv
+ =\big(132-9(s^2+t^2)+3sth+3h^2\big)/240.
+\]
+If $|s|=4$, this vanishes for $|t|=6,\ h=st/6$, and for
+$t=0,\ |h|=2$. Thus projection onto the span of the output-one states
+works exactly. This proves sufficiency.
+
+\section{Necessary conditions}
+Assume an algorithm uses at most $m-1$ queries. Let $P(x)$ denote
+the probability of output one averaged over inputs at $x$.
+In particular $0\le P(x)\le1$ at both gaps. For $B=P,1-P$, the
+symmetrized square decomposition \cite{Lee,Ye} gives
+\begin{equation}\label{sos}
+ B(x)=\sum_{j=1}^m W_j(x) S_j(x),\qquad
+ W_j(x)=\prod_{r=j+1}^m (1-x^2/r^2).
+\end{equation}
+Each $S_j$ is a sum of squares of real polynomials of degree at most
+$j-1$. Each $B$ has degree at most $2m-2$. On grid points the weight
+$W_j$ is positive precisely for $|x|\le j$ and zero otherwise.
+There, a zero of $B$ at a positive weight forces each corresponding
+squared polynomial to vanish.
+
+Use the barycentric weights and harmonic differences
+\[
+ L_i=\frac{(m!)^2}{(m-i)!(m+i)!},\quad
+ \lambda_i=(-1)^i L_{|i|},\quad D_i=H_{m+i}-H_{m-i},
+ \qquad H_j=\sum_{r=1}^j1/r.
+\]
+Use $L_i=0$ beyond $m$. Lagrange interpolation and its derivative give
+\begin{align}
+ \sum_i\lambda_i P(i)&=\sum_i i\lambda_i P(i)=0,\label{top}\\
+ \sum_{t\ne i}\frac{\lambda_tP(t)}{t-i}
+   &=\lambda_i\big(D_iP(i)-P'(i)\big).\label{lag}
+\end{align}
+A pair of adjacent promised nodes among $-2,-1,0,1,2$ must agree.
+Indeed, fix one bit to zero or one so both layers survive on $2m-1$
+bits in the central four positions. Apply Lemma~2 of the one-gap
+note \cite{One}. That lemma only uses the two indicated labels and
+the probability bounds elsewhere. A fixed input coordinate costs no
+extra queries, since a query to a known bit can be routed to a dummy
+answer register in the $+1$ eigenstate of bit flip.
+
+Section~\ref{small} verifies $2\le m\le14$. In the following assume
+$m\ge14$. If the promised nodes among $-1,0,1$ disagree, then zero
+is missing and the other gap can be reflected to $u\ge2$. Choose
+$P(-1)=0,\ P(1)=1$. The adjacent-pair condition fixes $P(-2)=0$ and
+$P(2)=1$ when $u\ne2$. This branch is excluded by 22 inequalities
+in Section~\ref{cert}.
+
+Otherwise choose $P$ zero at all promised nodes among $-1,0,1$.
+There is a promised one on each side of the center. If one side has
+none then $[-j,j]$ includes $j$ points on that side, the center and
+the first point on the other side. At most two of these $j+2$ points
+are missing. Each polynomial being squared in $S_j$ then has at least
+$j$ roots, so all of $P$ vanishes. This is impossible.
+
+Let $-b,a$ be the nearest promised ones on the two sides and
+$d=a+b$. Then $a,b\ge2$ and an endpoint of radius two requires
+the neighboring point of radius one to be missing. All promised
+interior nodes are double zeros of $P$. Indeed the same root count
+on the longer side eliminates every $j<\max(a,b)$, and larger weights
+are positive throughout this interval.
+
+\section{Estimates on the interval}
+Translate to $z=x-a$, with endpoints $-d,0$. Let $H$ list the
+positive offsets of interior gaps, so their positions are $-h$,
+$h\in H$. Set
+\[
+ U(z)=\prod_{r=1}^{d-1}(z+r),\qquad
+ F(z)=\frac{\prod_{h\in H}(z+h)^2}{U(z)} .
+\]
+If $f=F$ or $f=(z+c)F$ grows at most linearly at infinity,
+\begin{equation}\label{identity}
+   \sum_{z\ {\rm outside\ the\ open\ interval}}
+       \lambda_{z+a} P(z+a) f(z)=0 .
+\end{equation}
+Indeed its only poles are simple poles at double zeros of $P$.
+Use partial fractions, \eqref{top} and \eqref{lag}. At a gap the kernel
+is zero. All uses below meet the growth condition.
+
+For $s\ge0$, set $C_s=\binom{d-1+s}{s}$,
+$p(s)=\prod_{h\in H}(s+h)^2$ and $q(s)=\prod_{h\in H}(s+d-h)^2$.
+After multiplying by $(d-1)!$ and choosing the sign at zero positive,
+the signed weights of $F$ at $s$ and $-d-s$, excluding probabilities,
+are
+\[
+ (-1)^s L_{a+s}p(s)/C_s,\qquad -(-1)^s L_{b+s}q(s)/C_s.
+\]
+For $(z+c)F$, multiply these by $s+c$ and $-d-s+c$ respectively.
+For $0\le c\le d$ only odd offsets can cancel the endpoints.
+We evaluate sums of nonnegative terms with the identity
+\begin{equation}\label{sum}
+ \sum_{s\ge1}\frac{w(s)}{C_s}
+ =\sum_{j=1}^{d-1}(-1)^j(d-1)\binom{d-2}{j-1}w(-j)H_j,
+ \quad \deg w\le d-3.
+\end{equation}
+Expand in simple fractions at $-j$. The residues sum to zero
+since the summand is $O(s^{-2})$, so the common divergent harmonic
+part cancels.
+
+\paragraph{At most one interior gap.}
+For no interior gap $d\ge6$. Take $c=d/2$. On either side, relative to
+the endpoint, the sum of all tails is bounded by
+$\sum_{s\ge1}(1+2s/5)/\binom{4+s}s=3/5$, impossible.
+For one interior gap $d\ge5$, reflect to $h\le d/2$.
+The one-gap estimates \cite[Section 3]{One} apply to the same kernels.
+For $d\ge8$ take $c=d-1$. The relative odd tail is at most $1961/2002$.
+For $d=7,h\ge2$ and $d=6,h=3$ use $c=d/2$ and the respective bounds
+$381/392$ and $151/162$. These estimates use only the monotonicity of
+$L_i$ outward, so a missing exterior label is harmless.
+
+For the remaining cases use $F$ alone. Let $O(w)$ and $E(w)$ be upper
+bounds on the positive odd and positive even sums of $w(s)/C_s$.
+Use \eqref{sum}, subtracting the terms of the opposite parity through
+the indicated $N_0$. Then \eqref{identity} requires
+$\eta A\le B$ with $\eta=L_b/L_a$, $A=q(0)-O(q)$, $B=p(0)+E(p)$.
+Here $L_i/L_{i-1}=(m-i+1)/(m+i)$ increases with $m$. Hence the worst
+ratio is bounded using $m=14$, $a=2$ and $b=d-2$, except that
+$h=2$ forces both radii at least three. For $d=5$ a radius two is
+necessary and forces $h=1$. Direct evaluation gives
+\[
+\begin{array}{ccrccc}
+d&h&N_0&\eta_{\min}&A&B\\\midrule
+5&1&8&12/17&7024/1155&4924/1155\\
+6&1&0&132/306&40/3&10/3\\
+6&2&1&1&89/12&77/12\\
+7&1&0&1320/5814&49/2&5/2
+\end{array}
+\]
+Every row has $\eta_{\min} A>B$. Both gaps must therefore be internal.
+
+\paragraph{Two interior gaps.}
+Write $H=\{h,k\}$ with $1\le h<k<d$. For $d\ge15$, take $c=d/2$.
+The odd tail on either side relative to that endpoint is bounded by
+\[
+ \sum_{s\ge1,\ s\ {\rm odd}}
+ \frac{(1+s)^2(1+s/2)^2(1+2s/15)}{\binom{14+s}s}
+ \le\frac{438492}{444125}<1 .
+\]
+Indeed the two distances to the gaps are distinct positive integers.
+Use \eqref{sum} and subtract just $s=2,4,\ldots,12$.
+This rules out $d\ge15$.
+
+For $8\le d\le14$ the checker also tests stronger bounds.
+Treat $14\le m\le30$ and $m\ge31$ separately. For the first interval
+include the factor $L_{a+s}/L_a$ evaluated at $m=30$ in each sum on the
+right, including zero past the grid. Use $b$ on the left. For the
+second interval drop this factor, using \eqref{sum} minus the opposite
+parity through 60. Each step gives an upper bound on every required
+nonnegative sum. Write
+\[
+ p_-=p(0)-O(p),\quad p_+=p(0)+E(p),\quad p_*=O(sp),
+\]
+and similarly for $q$. It is impossible if either $p_->\eta q_+$,
+$\eta q_->p_+$, or, for some $c=0,1/2,\ldots,d$,
+\[
+     c p_--p_*+\eta\big((d-c)q_--q_*\big)>0.
+\]
+The first two tests use $F$, the last uses $(z+c)F$.
+Each inequality used must hold at both extreme ratios of its interval
+since it is affine in $\eta$. These ratios are at $14,30$ and
+$31,\infty$, where $\eta(\infty)=1$. Both intervals must be excluded.
+
+\section{Rational derivative certificates}\label{cert}
+Here we spell out a reproducible finite separation test for every
+$m\ge14$ simultaneously. The accompanying files
+\texttt{interior/certify.py}, \texttt{coverage.py} and
+\texttt{certificates.json} are part of the proof. Numerical optimization
+was used to find multipliers. Verification does not run an optimizer.
+
+Let $I$ be a set of assigned integer nodes with labels $p_i$ and let
+$K=\max_{i\in I}|i|\le14$. All other nodes may have arbitrary
+probabilities in $[0,1]$ for this test. Put $X_t=L_{|t|}P(t)$,
+using zero outside the grid. For $z=0,1$ use $B_0=P,\ B_1=1-P$
+in \eqref{sos}, and define
+\[
+ V_{z,j,t}=L_{|t|} W_j(t)S_{z,j}(t)
+           =\frac{(j!)^2}{(j-t)!(j+t)!}S_{z,j}(t),
+ \qquad |t|\le j<K .
+\]
+At each assigned node $i$ the probability $B_{p_i}$ vanishes.
+For $j\ge|i|$ the corresponding terms have zero derivative there.
+For $j<|i|$ apply \eqref{lag} to that single term, which is supported
+on $[-j,j]$ on the grid. Thus
+\begin{equation}\label{rows}
+ 0=\sum_{t\ne i}\frac{(-1)^t X_t}{t-i}
+ -(-1)^{p_i}\sum_{j<|i|}\sum_{t=-j}^j
+       \frac{(-1)^t V_{p_i,j,t}}{t-i}
+ -\lambda_iD_i p_i.
+\end{equation}
+The two probabilities sum identically to one because their degrees
+are less than the grid size.
+
+\paragraph{Eliminating the low terms.}
+For $j<K$ let $Z=\{t\in I:|t|\le j,\ p_t=z\}$, and $r=j-1-|Z|$.
+If $r<0$, then $S_{z,j}=0$. Otherwise $S_{z,j}(t)$ is
+$\prod_{i\in Z}(t-i)^2$ times a nonnegative polynomial of degree
+at most $2r$. Interpolate the latter using the first $2r+1$ integers
+in $[-j,j]\setminus Z$ ordered by increasing absolute value, breaking
+ties by the smaller integer. There are enough nodes since
+$2j+1-|Z|\ge2r+1$.
+This expresses all values of $S_{z,j}$ linearly in the corresponding
+basis ordinates $V$. We use nonnegativity on the other integers of
+$[-K,K]$ and on the intervening half-integers, and the inequalities
+\[
+ 0\le X_t\le L_{|t|},\qquad
+ \sum_{j<K,\ j\ge|t|} V_{z,j,t}
+ \le \begin{cases}X_t&z=0,\\L_{|t|}-X_t&z=1.\end{cases}
+\]
+All terms in the latter sum are nonnegative. In particular every
+basis ordinate is at most $L_{|t|}$ at its own node.
+
+\paragraph{Checking a separator.}
+Multiply \eqref{rows} by the stored rationals $c_i$ with
+$\sum c_i=0$. Add selected nonnegative expressions with nonnegative
+multipliers. The result must be nonnegative. To bound it above, put
+$N=32$. For $|t|\le N$ substitute known labels and bound each free
+ordinate of positive coefficient by $L_{|t|}$, each of negative
+coefficient by zero. The tail is bounded in absolute value by
+\begin{equation}\label{tail}
+ \sum_{s=1}^4\frac{2|\sum_i c_i i^s|}{sN^s}
+ +\frac{2(N+1)\sum_i|c_i i^5|}{5N^5(N+1-K)} .
+\end{equation}
+Expand $1/(t-i)$ up to $i^4/t^5$. The first term cancels, and
+$\sum_{t>N}t^{-s-1}\le1/(sN^s)$ on each side. The last term uses
+$|1-i/t|^{-1}\le(N+1)/(N+1-K)$.
+
+The resulting upper bound is a linear combination of $L_i$ for
+$0\le i\le N$ and $L_iD_i$ for $0\le i\le K$. Let $J$ be the largest
+index of a nonzero harmonic term, or zero when none occur. Multiply by
+\[
+ \prod_{i=1}^N(m+i)\prod_{i=1}^J(m+i),\qquad m=14+y .
+\]
+The result is polynomial since $L_i=\prod_{j=1}^i(m+1-j)/(m+j)$,
+which includes a zero factor if $i>m$. For $D_i$ the terms
+$1/(m+1-j)$ cancel against the numerator and $1/(m+j)$ against
+the extra denominator product. These indices satisfy $i\le K\le m$.
+All coefficients in $y$ are strictly negative in every certificate.
+This contradicts nonnegativity even at $y=0$.
+
+\paragraph{Coverage.}
+The split-center check takes $u=2,\ldots,6$ or $u\ge7$, branching
+on the two possible labels at unassigned positions in the order
+$-3,3,\ldots,-6,6$, skipping $u$. The last group has no other
+gap in this window. A certificate applies to the entire remaining
+branch. For two interior gaps, reflect to $h+k\le d$, breaking equality
+by $a\le b$. Enumerate $2\le a\le d-2$ and $1\le h<k<d$, requiring
+$h=1$ if $a=2$ and $k=d-1$ if $b=2$. The table counts these
+geometries before branching. The middle row of counts uses only
+the two tail tests in Section~3.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ d&4&5&6&7&8&9&10&11&12&13&14\\\midrule
+ \text{All}&1&3&10&20&39&63&100&144&205&275&366\\
+ \text{Tail tests}&0&0&0&0&32&60&100&144&205&275&366\\
+ \text{Special lemma}&0&0&1&0&0&0&0&0&0&0&0\\
+ \text{Derivative tree}&1&3&9&20&7&3&0&0&0&0&0
+\end{array}
+\]
+The derivative tree begins with $[-b,a]$ excluding the gaps. If a
+certificate is absent, add a node outside the interval on the side
+whose current endpoint has smaller radius, choosing the positive
+side for ties. Try both labels. At most six extra nodes are used.
+The checker rejects any uncovered branch except for the explicit
+$d=4$ prefix in Section~\ref{special}. Across both trees the maximum
+assigned radius used is seven. The 22 split-center and 62 interval
+certificates test 3,095 strictly negative coefficients in total.
+
+\section{Two remaining arguments}\label{special}
+\paragraph{The special geometry at $d=6$.}
+Here $P(0)=P(\pm2)=0$ and $P(\pm3)=1$. Average with the reflection,
+writing $Q(y)$ for the resulting probability with $y=x^2$ and $A=1-Q$.
+Use $Q_j=Q(j^2)$ and similarly for $A$. The barycentric weights at
+$0^2,\ldots,m^2$ are $\mu_0=1,\ \mu_j=2(-1)^j L_j$ for $j>0$.
+The $j=1$ term of $Q$ vanishes by $Q_0=0$, hence $Q'(4)=0$.
+Interpolation at $4$ gives
+\[
+ R:=L_1 A_1=L_1-3\sum_{k\ge3}(-1)^{k+1}L_k Q_k/(k^2-4).
+\]
+For $A$ the first two squared sums after averaging are $c$ and
+$p+qx^2$, where $c,p,q\ge0$. At $y=9$ all higher terms have double
+zeros. By the weights in \eqref{sos},
+\[
+ R\ge c/2+2(p+q)/3,\qquad
+ \mu_3 A'(9)=-c/72+(p+9q)/90\le 3R/20 .
+\]
+Interpolation of $A$ at $9$ with $A_0=A_2=1$ yields
+\[
+ 0\ge 1/9+2L_2/5+
+       2\sum_{k\ge4}(-1)^{k+1} L_k A_k/(k^2-9)-2R/5.
+\]
+Upon substituting $R$ the minimum occurs for $Q_k$ one at odd
+indices and zero at even indices for $k\ge4$. Indeed any deviation
+increases the expression by its magnitude times
+$L_k(2/(k^2-9)-6/(5(k^2-4)))$. Put $e_k=1-L_k$.
+Use the telescoping sums $\sum_{k=4,6,\ldots}1/(k^2-9)=23/90$
+and $\sum_{k=3,5,\ldots}1/(k^2-4)=1/3$ to write the minimum as
+\[
+ -\tfrac25(e_2-e_1)
+ +\sum_{k=3,5,\ldots}
+ \left(\frac{2e_{k+1}}{(k+1)^2-9}-\frac{6e_k}{5(k^2-4)}\right).
+\]
+Each coefficient difference is positive and they sum to $1/9$.
+Use monotonicity of $e_k$, keeping also the first increment, to
+bound this from below by
+\[
+ \frac{e_3}{9}+\frac{2(e_4-e_3)}7-\frac{2(e_2-e_1)}5
+ =\frac{27w^3+345w^2+1138w+280}{15\prod_{j=1}^4(m+j)}>0,\quad
+ w=m-6 .
+\]
+This is a contradiction.
+
+\paragraph{The unexcluded prefix at $d=4$.}
+Here the gaps are $\pm1$, $P(0)=0$ and $P(\pm j)=1$ for
+$2\le j\le5$. Suppose the first return to zero is at radius $r\ge6$,
+possibly on only one side. Remove the $j=1$ term from $1-P$ to get
+$G$. It still agrees with $1-P$ at every integer of radius at
+least two. There are double zeros at $\pm2,\ldots,\pm(r-1)$.
+Indeed for $2\le j<r$ the squared polynomials have $2(j-1)$ roots,
+more than their degree $j-1$, and for $j\ge r$ the weights are positive
+at every specified zero. Apply \eqref{lag} to $G$ with the kernel
+\[
+ f_r(x)=\frac{x^2(x^2-1)}{\prod_{j=2}^{r-1}(x^2-j^2)} .
+\]
+The kernel vanishes at $0,\pm1$, so only the two exterior tails
+starting at radius $r$ remain. The leading pair has at least one
+unit probability. Therefore
+\[
+ 1\le 2\sum_{s\ge1}\frac{f_r(r+s)}{f_r(r)}
+ =2\sum_{s\ge1}
+ \frac{(1+s/r)^3(1+s/(r-1))^2(1+s/(r+1))^2}
+      {\binom{2r-1+s}s}.
+\]
+The terms decrease with $r$ and \eqref{sum} at $r=6$ gives
+$2(111631/231525)<1$. Thus the prefix extends only to case 1 of
+Theorem~\ref{twogap}.
+
+\section{Small lengths and reproducibility}\label{small}
+The verifier \texttt{small/sieve.py} handles $2\le m\le14$,
+including an overlap at 14. Take every ordered choice $u<v$ of
+omitted nodes. Let $I$ denote the promised grid. Choose the first
+promised $c$ among $0,-1,1$, set $P(c)=0$ by output complementation
+and skip the constant table. For each promised $j$ among these
+three centers, every weight is positive. Hence $P'(j)=0$
+by \eqref{sos}. The degree bound is $|I|-1$, so interpolation on $I$
+with weights $\rho_i=\lambda_i(i-u)(i-v)$ gives
+\[
+     \sum_{i\in I\setminus\{j\}}
+          \rho_i(P(i)-P(j))/(i-j)=0 .
+\]
+For $j=c$ this is a zero subset-sum condition on the $2m-2$ other
+bits. Split into halves, list all subset sums in each, matching
+opposite values with multiplicities. Test the remaining center
+conditions. Equations~\eqref{top} uniquely determine $P(u),P(v)$.
+Keep them only when both lie in $[0,1]$.
+
+Finally for either output probability $B$ and $1\le e<m$, retain
+in \eqref{sos} only $j>e$ to obtain $B_*$. It agrees with $B$ on
+all $2(m-e)$ exterior nodes $|x|>e$, including gaps. In the interior
+it is between zero and $B$. If $Z$ is the set of promised zeros of
+$B$ in $[-e,e]$, then $B_*$ is divisible by
+$Y(x)=\prod_{i\in Z}(x-i)^2$. When $|Z|\ge e$, interpolate $B_*/Y$
+on the exterior nodes. Its degree must be at most $2m-2-2|Z|$.
+Check this by testing the vanishing leading moments and then check
+the interior bounds after multiplication by $Y$. Negative degree
+requires the zero polynomial.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test completed & Remaining tables \\
+\midrule
+Normalize output, all 2,132 gap pairs & 34,727,592,228\\
+First center derivative & 213,616\\
+All available center derivatives & 16,381\\
+Both omitted probabilities bounded & 9,561\\
+Exterior interpolation & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+The survivors are the thirteen instances of case 1 and the six-bit
+case 2. Their gap probabilities are respectively $(m-1)/(2m)$ and
+$2/5$. Together with the uniform inequalities above and the explicit
+algorithms, this proves Theorem~\ref{twogap}. \hfill$\square$
+
+\paragraph{Reproduction and scope.}
+Run \texttt{python -I -B -X utf8 replay.py} in the two-gap directory
+of the review archive. This uses Python 3.12 and its standard library.
+The proof requires the exact checks, not the floating-point search
+that proposed the certificates. Lengths $n\ge2T+3$ are outside the
+theorem. AI contributed substantially to the research, verification
+and writing. The results have not undergone external peer review.
+Priority has not been established.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\bibitem{One} An exact quantum query lower bound with one missing Hamming weight.
+Companion research draft, 13 December 2026, Lemma~2 and Section~3.
+Included with this note.
+\end{thebibliography}
+\end{document}

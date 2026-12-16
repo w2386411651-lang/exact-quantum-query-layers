@@ -1,0 +1,164 @@
+\section{The first departure from alternation}
+Assume condition 2 of Theorem~\ref{main}. Write $x$ for the
+Hamming weight minus $T$ in the rest of the proof. The grid is
+$F=[-T,T]\cap\mathbb Z$. A label is the prescribed answer at a node.
+We shall show that, moving out from the center, the labels alternate
+in equal pairs until they become constant. We do not assume that
+opposite nodes have equal labels.
+
+\subsection{Interpolation outside a central interval}
+Let $Q$ represent either output indicator. We use Blekherman's
+sum-of-squares decomposition \cite[Lemma~2.3]{Ye}
+\[
+ Q(x)=\sum_{j=0}^T w_j(x)A_j(x),\qquad
+ w_j(x)=\prod_{a=0}^{j-1}\big((T-a)^2-x^2\big),
+\]
+where $A_j$ is a sum of squares of real polynomials of degree at most
+$T-j$. Both indicator polynomials have degree at most $2T$ and add to $1$
+identically. On $F$, $w_j$ is positive at $|x|\le T-j$ and
+zero at all remaining nodes.
+
+Put $U_C(x)=\prod_{a\in C}(x-a)$,
+$\lambda_k=U_F'(0)/U_F'(k)=(-1)^k(T!)^2/((T-k)!(T+k)!)$ and
+$b_k=|\lambda_k|$. For $0\le\ell\le T$, split $F$ into
+$I=[-\ell,\ell]$ and $E=F\setminus I$. Write $Z$ for the nodes
+of the more frequent label in $I$ and $Y=I\setminus Z$. Take $Q$
+to vanish on $Z$. For $g=|Z|-|Y|$ we have
+\begin{equation}\label{cut}
+ \sum_{k\in E}\lambda_k Q(k) k^p \frac{U_Y(k)}{U_Z(k)}=0,
+ \qquad 0\le p<g .
+\end{equation}
+Following the truncation method of \cite{Lee,Ye}, keep just the terms with $j<T-\ell$ in the decomposition.
+This preserves the values on $E$ and gives a double zero at each
+node in $Z$, since every retained weight is positive there.
+Divide by $U_Z^2$ and multiply by $x^p$. The resulting degree is
+at most $2T-2|Z|+p\le |E|-2$. Interpolate on $E$ and compare the
+coefficient of degree $|E|-1$, using $U_F=U_EU_ZU_Y$. Empty sums
+are zero. The argument permits arbitrary labels at opposite nodes.
+
+\input{center_split}
+
+\subsection{Locating a first departure}
+Say there is a split at radius $j$ when the two labels at $\pm j$
+differ. Suppose that up to radius $h\ge1$ there is no split and
+that every new pair belongs to the majority after it joins. For every
+$\ell=0,\ldots,h$, write $F_\ell=U_Y/U_Z$ for the sets in
+\eqref{cut} at that radius. Let $d_k$ be the difference of labels
+at $k$ and $-k$. Since $F_\ell$ is odd, \eqref{cut} with $p=0$
+gives $\sum_{k>h}\lambda_k d_k F_\ell(k)=0$. Changing the chosen
+output only changes the overall sign.
+These $h+1$ proper rational functions have simple poles at a subset
+of $[-h,h]$, with a new pole at every $\ell$. They span the space
+of odd proper rational functions with these allowed simple poles,
+whose partial fraction basis is $1/x$ and $x/(x^2-a^2)$ for
+$1\le a\le h$. Hence we may replace $F_\ell$ by
+\[
+ K(x)=\frac1{x\prod_{a=1}^h(x^2-a^2)},\qquad
+ K(k)=\frac{(k-h-1)!}{(k+h)!}\quad(k>h).
+\]
+If the first split is at $j>h$, its contribution has magnitude
+$b_j K(j)$. Since $b_k$ decreases strictly for positive $k$,
+cancellation needs $\sum_{k>j}K(k)>K(j)$, even when the sum is
+extended to infinity. Telescoping gives $(j-h)K(j)/(2h)$ for this
+sum, so $j>3h$.
+
+Let $i$ be the first radius in $1,\ldots,T$ at which the two
+labels fail to be the common opposite of the preceding label.
+If no such radius exists, the function is parity up to complementation.
+A split at $i$ is ruled out by the case of radius one or by taking
+$h=i-1$ above. Thus both nodes at radius $i$ repeat the preceding
+label. Call this label $A$, its opposite $B$, and let $P,Q$ be
+the respective indicator polynomials.
+
+If there is no later $B$, then $i\ge2$ by nonconstancy and the
+$B$ nodes are precisely $\mathcal C_{i-1}$. This is condition 3.
+Suppose instead that a later $B$ exists. Write $m>i$ for its first
+radius. Taking $h=m-1$ shows that $m$ cannot be a split, so both
+nodes at $m$ have label $B$. For $0\le k\le T$, put
+\[
+ p_k=(P(k)+P(-k))/2,\qquad q_k=1-p_k .
+\]
+At $\ell=m-1$ the majority margin is at least three, and the
+$B$ nodes in $I$ are the roots of $R_{i-1}$. Thus
+equation~\eqref{cut} at $\ell=m-1$ with $p=1$ gives
+\begin{equation}\label{firstsum}
+ 0=\sum_{k=m}^T (-1)^k b_k q_k
+ \frac{M_i(k)}{\prod_{a=i}^{m-1}(k^2-a^2)},\qquad
+ M_i(k)=\frac{kR_{i-1}(k)}{R_i(k)} .
+\end{equation}
+Here $R_j(x)=\prod_{a\in\mathcal C_j}(x-a)$ and $R_0=1$ as before. By strict
+interlacing, $R_{i-1}/R_i$ has positive partial fraction residues.
+Pairing opposite roots shows $M_i$ is a nonnegative combination
+of a constant and functions $k^2/(k^2-a^2)$. Thus $M_i$ is positive
+and nonincreasing for $k\ge i$. If $m\ge i+2$, keep only the last
+two factors $k-a$ in comparing the weight at $k=m+s$ to its value
+at $m$. The ratio, including $b_k$, is strictly below
+$2/((s+1)(s+2))$ for each $s\ge1$. These bounds sum to one and
+$q_m=1$, a contradiction. Thus $m=i+1$.
+
+
+\subsection{The sum at even offsets}
+For $t\ge1$ write
+\[
+ H(k)=\frac{R_{i-1}(k)}{R_i(k)},\qquad
+ V_i(k)=\frac{kH(k)}{k^2-i^2},\qquad
+ u_t=\frac{V_i(i+t)}{V_i(i+1)},\qquad
+ S_i=\sum_{t\ge2,\ t\ {\rm even}}u_t .
+\]
+Set $b_k=0$ beyond $T$. Then $u_1=1$, $0<u_t\le 1/t$ by
+monotonicity of $M_i$, and \eqref{firstsum} becomes
+\begin{equation}\label{balance}
+ \sum_{t\ge2,\ t\ {\rm even}} b_{i+t}u_t q_{i+t}
+ =\sum_{t\ge1,\ t\ {\rm odd}} b_{i+t}u_t q_{i+t}\ge b_{i+1},
+\end{equation}
+where terms beyond the grid are zero. In particular $S_i>1$.
+With harmonic numbers $H_j=\sum_{a=1}^j1/a$ we have the exact formula
+\begin{equation}\label{closed}
+ \sum_{m\ge1}u_{2m}
+ =\frac{16^i(2i+1)}{4i(i+1)\binom{2i}i^2}(H_{2i}-H_i).
+\end{equation}
+Here is a derivation. Set $c_m=4^{-m}\binom{2m}m$.
+Writing out the factors of $R_i$ and using the beta integral yields
+\[
+ 8V_i(i+2m)=c_m\left(\frac1m+\frac1{i+m}\right)
+ \int_0^1 x^{i+m-1}(1-x)^{-1/2}\,dx .
+\]
+All terms are nonnegative. In the integral, use
+\[
+ \sum_{m\ge1}\frac{c_m x^m}m=2\log\frac2{1+\sqrt{1-x}},\qquad
+ \sum_{m\ge1}\frac{c_m x^{i+m}}{i+m}
+ =\int_0^x y^{i-1}\big((1-y)^{-1/2}-1\big)\,dy ,
+\]
+both obtained from the binomial series. In the second integral
+interchange the order and evaluate
+$\int_y^1 dx/(x\sqrt{1-x})=2\operatorname{arctanh}\sqrt{1-y}$.
+With $z=\sqrt{1-x}$ the combined expression is
+\[
+ 8\sum_{m\ge1}V_i(i+2m)
+ =\int_0^1\frac{x^{i-1}}{\sqrt{1-x}}
+ \big(2\log2-(1+z)\log(1+z)-(1-z)\log(1-z)\big)\,dx .
+\]
+After substitution, the integrand in $z$ is even. Extend the integral
+to $[-1,1]$ with factor $1/2$. Then $p=(1+z)/2$ has normalized
+weight proportional to $p^{i-1}(1-p)^{i-1}$ and the bracket is
+$-2(p\log p+(1-p)\log(1-p))$. Differentiating
+$\int_0^1p^a(1-p)^{i-1}dp=(i-1)!/\prod_{j=1}^i(a+j)$ at $a=i$
+gives the mean of the bracket as $2(H_{2i}-H_i)$. The total mass
+is $\sqrt\pi\,\Gamma(i)/\Gamma(i+1/2)$. Dividing by
+$8V_i(i+1)=8(i+1)\Gamma(i+1/2)/((2i+1)\sqrt\pi\,\Gamma(i+1))$
+gives \eqref{closed}.
+
+Consequently $i\ge7$, since the largest of the first six values is
+$S_6=3856646144/3882813165<1$. We also need
+\begin{equation}\label{weak}
+ S_i<11/10.
+\end{equation}
+Indeed \eqref{closed} equals $(\pi/2)D_i(H_{2i}-H_i)$ with
+\[
+ D_i=\frac{i\Gamma(i)^2}{\Gamma(i+1/2)^2}\frac{2i+1}{2i+2},
+ \qquad
+ \frac{D_{i+1}}{D_i}-1
+ =\frac{4i^2-2i-4}{(2i+4)(2i+1)^3}>0\quad(i\ge2).
+\]
+Stirling's formula gives $D_i\to1$. Now use $D_i<1$,
+$H_{2i}-H_i<\log2<7/10$ and $\pi<22/7$.

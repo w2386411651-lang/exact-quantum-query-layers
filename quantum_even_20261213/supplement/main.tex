@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact quantum query lower bound with one missing weight}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\real}{\mathbb R}
+\newcommand{\poly}{\mathbb R[z]}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\linespread{0.985}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000\clubpenalty=9000
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\makeatletter
+\def\ps@review{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small One missing Hamming weight\hfil\textit{Research draft}\qquad\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{review}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries An exact quantum query lower bound\\[3pt] with one missing Hamming weight}\\[9pt]
+{\small Supplementary research draft for verification \quad $\cdot$ \quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+A nonconstant symmetric partial Boolean function on $2T+1$ bits
+specified on any $2T+1$ whole Hamming layers requires at least $T+1$
+exact quantum queries. Thus omitting just one weight never suffices
+to attain the lower bound $T$ from the number of layers. We use
+stationary points of symmetrized probabilities, interpolation on the
+full grid, and separate estimates for the two shortest possible
+central intervals. No symmetry under bit complementation is assumed.
+\end{abstract}
+
+\section{Setup and adjacent layers}
+We use the ordinary bit-query model. A query maps
+$|i,b\rangle$ to $|i,b\oplus x_i\rangle$. Input-independent unitaries
+and auxiliary registers are free. The output must be exact on
+promised inputs. A promised layer contains all strings with the
+given number of ones.
+
+\begin{thm}\label{one}
+Let $T\ge1$ and $n=2T+1$. If the domain of a nonconstant symmetric
+partial Boolean function consists of all but one of the $n+1$ Hamming
+layers, then $Q_E(f)\ge T+1$.
+\end{thm}
+This treats the first missing-layer case of the classification
+question in \cite[Section~5]{Ye}. The general layer-count lower
+bound in \cite{Ye,Xu} gives $T$ here. The new bound is tight,
+as one may restrict parity to this promise and compute parity
+exactly by querying each pair for its XOR and reading the last bit.
+
+Suppose there is an algorithm using at most $T$ queries. For either
+output let $P$ be its probability averaged over strings of weight
+$T+l$, with $l=-T,\ldots,T+1$. Even at the missing weight we have
+$0\le P(l)\le1$. By symmetrizing squared amplitudes and applying
+Blekherman's decomposition \cite{Lee,Ye}, both $P$ and $1-P$ are
+polynomials of degree at most $2T$ of the form
+\[
+ \sum_{j=0}^T w_j(T+l)S_j(l),\qquad
+ w_j(k)=\prod_{a=0}^{j-1}(k-a)(n-k-a),
+\]
+where $S_j$ is a sum of squares of polynomials of degree at most
+$T-j$. On the grid each summand is nonnegative. The weight with
+index $T-j$ is positive precisely on $|l-1/2|\le j+1/2$.
+If the indicator is zero at a node then each summand whose weight
+is positive has a double zero there.
+
+The full-grid barycentric weights, normalized at $0$, are
+\[
+ \lambda_l=(-1)^l\binom{2T+1}{T+l}\bigg/\binom{2T+1}{T}.
+\]
+For any polynomial $U$ of degree at most $2T$ interpolation gives
+\begin{align}
+ \sum_l\lambda_l U(l)&=0,\label{deg}\\
+ \sum_{l\ne b}\frac{\lambda_l U(l)}{l-b}
+ &=\lambda_b\left(U(b)\sum_{l\ne b}\frac1{b-l}-U'(b)\right).
+ \label{der}
+\end{align}
+
+\begin{lem}
+Two consecutive promised nodes among $-1,0,1,2$ cannot have
+different labels.
+\end{lem}
+\begin{proof}
+First consider $0,1$. If $P(0)=0$, $P(1)=1$, all weights are
+positive at both nodes, so $P'(0)=P'(1)=0$. On the smaller
+interpolation grid $-T,\ldots,T$ use
+$\mu_l=(-1)^l(T!)^2/((T-l)!(T+l)!)$. Subtract the analogues
+of \eqref{der} at $0$ and $1$ to obtain
+\[
+ 1+\frac{T}{(T+1)^2}
+ =-\sum_{l\ne0,1}\frac{\mu_l P(l)}{l(l-1)}
+ \le\sum_{\substack{l\in\mathbb Z\ {\rm odd}\\l\ne1}}
+     \frac1{l(l-1)}=1,
+\]
+where the last sum telescopes in pairs $-(2j-1)$ and $2j+1$.
+
+By reflection it remains to rule out $P(-1)=1$ and $P(0)=0$.
+Write $B=T/(T+2)$, $D=1/T+1/(T+1)+1/(T+2)$ and $p=P(1)$.
+Let $W$ be the index-$T$ term of $1-P$. Its two grid values
+at $0,1$ are equal and at most $1-p$, and its other grid values
+are zero. All other terms have double zeros at $-1$. Thus
+$P'(-1)=-W'(-1)$ and
+$BW'(-1)=W(0)/2$, by \eqref{der} for $W$.
+With $S$ the grid minus $-1,0,1$, equation~\eqref{der} gives
+\[
+ \sum_{l\in S}\frac{\lambda_l P(l)}l=p-B,\qquad
+ \sum_{l\in S}\frac{\lambda_l P(l)}{l+1}
+ =BD+p/2-BW'(-1).
+\]
+Subtract to get
+\[
+ \frac B2<BD+B-\frac12
+ \le-\sum_{l\in S}\frac{\lambda_lP(l)}{l(l+1)}
+ \le B\sum_{j=3,5,\ldots}
+   \left(\frac1{j(j-1)}+\frac1{j(j+1)}\right)=\frac B2 .
+\]
+Here $D>1/T$ gives the first inequality. This is a contradiction.
+\end{proof}
+
+\section{Two nearest changes of label}
+At least one center $l=0,1$ is promised. They have the same label if
+both are promised. Choose $P$ to vanish at the promised centers.
+Use the half-integer coordinate $x=l-1/2$ temporarily.
+
+There must be a promised $P=1$ on each side of zero. Otherwise,
+for every $j=0,\ldots,T$, the positive range of the weight with
+index $T-j$ contains the $j+1$ nodes on the side in question
+and the other center. At most one is missing, so a polynomial
+of degree at most $j$ being squared has at least $j+1$ roots.
+All summands vanish, a contradiction.
+
+Let $-b,a$ be the nearest promised ones on the two sides. Then
+$a,b\ge3/2$. Put $d=a+b$. All promised nodes strictly between
+these endpoints are double zeros of $P$. Indeed, if the radius
+$j+1/2$ of a weight is below $\max(a,b)$, the preceding root count
+on the longer side eliminates this term. Every remaining weight
+is positive throughout the interval.
+
+Translate the endpoints to $-d,0$, in a new coordinate $z$.
+Write $D_0$ for the intervening promised nodes and
+$U(z)=\prod_{r=1}^{d-1}(z+r)$. If a rational function $f$ has
+at most simple poles, all in $D_0$, and is bounded at infinity,
+then
+\begin{equation}\label{zero}
+     \sum_{z\notin D_0}\lambda(z)P(z) f(z)=0 .
+\end{equation}
+The weights and probabilities in this formula are translated to the
+new grid. Use partial fractions, \eqref{deg} and \eqref{der} at
+the double zeros. The magnitudes of the weights decrease strictly
+outward on either side.
+
+If the missing node is outside the open interval then $a,b\ge5/2$
+by the adjacent-layer lemma, so $d\ge5$. Take
+$f(z)=(z+d/2)/U(z)$. The two endpoints contribute with the same
+sign. Relative to its endpoint, each side's total absolute tail is
+at most
+\[
+ \sum_{s\ge1}\frac{1+2s/d}{\binom{d-1+s}{s}}
+ \le\sum_{s\ge1}\frac{1+2s/5}{\binom{4+s}{s}}=\frac35 .
+\]
+The evaluation follows from \eqref{beta} below. This contradicts
+\eqref{zero}. We may therefore place the missing node at $-h$,
+reflecting the entire instance if needed so that $1\le h\le d/2$.
+
+If one endpoint radius is $3/2$, the adjacent center on that side
+must be missing and the other radius must be at least $5/2$.
+In particular $d\ge4$, $d=4$ requires $h=1$, and $h\ge2$
+requires both radii to be at least $5/2$.
+
+\section{Eliminating the longer intervals}
+For $0<c<d$ take
+\[
+       f(z)=\frac{(z+h)^2(z+c)}{U(z)} .
+\]
+It satisfies the hypotheses of \eqref{zero} even for $d=4$ and
+vanishes at the missing node. The endpoints contribute with the
+same sign. The sign alternates outward on each side. The ratios
+of the magnitudes of $f$ at outward offset $s$ to their endpoint
+values are
+\begin{equation}\label{tails}
+ \frac{(1+s/h)^2(1+s/c)}{\binom{d-1+s}{s}},\quad
+ \frac{(1+s/(d-h))^2(1+s/(d-c))}{\binom{d-1+s}{s}} .
+\end{equation}
+Only odd offsets can help cancel the endpoints. For exact summation
+we use, for $0\le k\le d-3$,
+\begin{equation}\label{beta}
+ \sum_{s\ge0}\frac{\binom{s}{k}}{\binom{d-1+s}{s}}
+ =\frac{(d-1)k!(d-k-3)!}{(d-2)!}.
+\end{equation}
+Insert $(d-1)\int_0^1 t^s(1-t)^{d-2}\,dt$ for the reciprocal
+binomial coefficient and sum the binomial series. Any polynomial
+of degree at most $d-3$ may be expanded in the displayed basis by
+forward differences.
+
+\paragraph{Short grids.}
+For $T\le12$ and $d\ge5$ take $c=d-1$ if $h=1$, and $c=d/2$
+otherwise. Both expressions in \eqref{tails} are bounded by
+$(1+s)^2(1+s/4)/\binom{4+s}s$. For $h\ge2$ this uses
+$(1+s/2)^2(1+2s/5)\le(1+s)^2(1+s/4)$.
+The binomial weight ratio at offset $s$ increases with $T$
+and decreases with the endpoint radius. Indeed for radius
+$r+1/2$ it is $\prod_{j=1}^s(T+1-r-j)/(T+1+r+j)$
+up to the boundary. At $T=12$ and radius $3/2$ the combined
+upper bound on either side is
+\[
+ \sum_{s=1,3,\ldots,11}
+ \frac{(1+s)^2(1+s/4)}{\binom{4+s}s}
+ \frac{\binom{25}{11-s}}{\binom{25}{11}}
+ =\frac{277761403}{290990700}<1.
+\]
+For $T\le3$ and $d=4$ take $c=3$. Only $s=1$ can help on
+either side, with ratio at most $(4/3)(1/3)=4/9$.
+Thus $d=4$ requires $T\ge4$ and $d\ge5$ requires $T\ge13$.
+
+\paragraph{Intervals of length at least eight, and two balanced cases.}
+If $d\ge8$, take $c=d-1$. Since $d-h\ge4$ and
+$(1+s/4)^2\le(1+s)(1+s/7)$, both ratios in \eqref{tails} are
+at most $(1+s)^2/\binom{6+s}s$. The sum over all $s\ge1$ is
+$3/2$. Removing just $s=2,4,6,8$ leaves $1961/2002<1$.
+For $d=7,\ h\ge2$ take $c=7/2$. Use the larger bound
+$(1+s/2)^2(1+2s/7)/\binom{6+s}s$ on both sides. Its positive
+integer sum omitting $s=2$ is $381/392<1$. For $d=6,\ h=3$
+take $c=3$. The terms $(1+s/3)^3/\binom{5+s}s$ decrease by
+comparison of consecutive factors. Their sum over $s\ge1$ is
+$119/81$ and the first term is $32/81$, so the odd terms sum
+to at most $151/162<1$. All these bounds contradict \eqref{zero}.
+
+\paragraph{Four unbalanced cases.}
+Take instead $f(z)=(z+h)^2/U(z)$. The two endpoints now have
+opposite signs. Scale their magnitudes to $h^2$ at zero and
+$\eta(d-h)^2$ at $-d$, where $\eta=|\lambda(-d)/\lambda(0)|$.
+Write $w_s(r)=(s+r)^2/\binom{d-1+s}{s}$.
+Let $O(r)$ and $E(r)$ denote the sums over positive odd and
+positive even $s$, respectively. Even if each remaining node is
+chosen to favor cancellation of the contribution at $-d$,
+\eqref{zero} requires
+\[
+       \eta((d-h)^2-O(d-h))\le h^2+E(h).
+\]
+The sequence $w_s(r)$ decreases for $s,r\ge1$ and $d\ge5$, since the
+ratio is at most $(s+2)^2/((s+1)(s+5))<1$. Sum $s=1,\ldots,6$
+directly. With $R(r)=\sum_{s\ge7}w_s(r)$ evaluated by
+\eqref{beta}, use the upper bounds
+\[
+ O^+(r)=w_1(r)+w_3(r)+w_5(r)+\tfrac12(R(r)+w_7(r)),\quad
+ E^+(r)=w_2(r)+w_4(r)+w_6(r)+\tfrac12 R(r).
+\]
+For the smallest possible weight ratio $\eta_0$ use $T=13$,
+the smaller allowed radius $3/2$ (or $5/2$ for $h=2$) at zero,
+and the remaining distance at $-d$. The same binomial ratio
+formula used on short grids proves $\eta\ge\eta_0$.
+The following rational bounds all violate the required inequality.
+\[
+\begin{array}{ccccc}
+ d& h& \eta_0 & (d-h)^2-O^+(d-h)& h^2+E^+(h)\\
+ \midrule
+ 7&1&165/1292&25453/924&1457/924\\
+ 6&1&55/204&11729/693&1376/693\\
+ 6&2&11/17&56381/5544&60773/11088\\
+ 5&1&33/68&151/21&349/105
+\end{array}
+\]
+It remains to exclude $(d,h)=(4,1),(5,2)$.
+
+\section{The final two intervals}
+Return to $l=k-T$, with $k$ the Hamming weight. For $d=4$
+the radii must be $3/2,5/2$, with the gap next to the closer
+endpoint. For $d=5,h=2$ they must both be $5/2$ and the gap is
+one of the two centers. Reflect so the gap is $l=1$ and let
+$p=P(1)$. Put
+\[
+ B=\frac{T}{T+2},\qquad C=\frac{T(T-1)}{(T+2)(T+3)},\qquad
+ D_2=\sum_{j=T-1}^{T+3}1/j\ge\frac5{T+1}.
+\]
+The weights $\lambda_l$ for $l=-2,\ldots,3$ are $C,-B,1,-1,B,-C$.
+Split $1-P=V+G$, with $V$ the terms of indices $T,T-1$.
+Write $c\ge0$ for the value of the first term at either center.
+Normalize the weight of index $T-1$ to be one at $-1,2$,
+so it equals $3B$ at $0,1$ by the product formula.
+The polynomials being squared in this term form an affine vector.
+Write its values at $-1,2$ as $u,v$ with norms at most one. Thus
+\begin{align*}
+ V(-1)&=\|u\|^2,& V(2)&=\|v\|^2,\\
+ V(0)&=c+(B/3)\|2u+v\|^2,&
+ V(1)&=c+(B/3)\|u+2v\|^2.
+\end{align*}
+All other grid values of $V$ are zero.
+
+For the interval $I$ between and including the two endpoints set
+$A_j=\sum_{l\notin I}\lambda_l P(l)/(l-j)$, $j\in I$.
+At an interior double zero $j$ of $P$, equation~\eqref{der} gives
+\[
+ A_j=-\sum_{l\in I,\ l\ne j}\frac{\lambda_lP(l)}{l-j}.
+\]
+At $j=-2$ or $3$ with $P(j)=1$, all weights in $G$ are positive,
+so $G(j)=G'(j)=0$. Apply \eqref{der} to $1-G$ to get
+\[
+ A_j=-CD_2-\sum_{l\in I,\ l\ne j}\frac{\lambda_l(P(l)+V(l))}{l-j}.
+\]
+The harmonic sums and the barycentric weights both change sign
+from $-2$ to $3$. Write $L=A_{-1}-A_{-2}$. For either interval
+\[
+ L=\sum_{l\notin I}\frac{\lambda_l P(l)}{(l+1)(l+2)}
+ \le C\sum_{j=4,6,\ldots}
+ \left(\frac1{(j-1)(j-2)}+\frac1{(j+1)(j+2)}\right)
+ =5C/12.
+\]
+
+\paragraph{Case $d=4$.}
+Here $I=[-2,2]$ has values $(1,0,0,p,1)$, hence $v=0$.
+Put $\theta=\|u\|^2$, so $4B\theta/3\le1-c$. Substitution gives
+\begin{align*}
+ A_{-1}&= C+p/2-B/3,\\
+ A_{-2}&=-CD_2+B\theta-V(0)/2+(p+V(1))/3-B/4,\\
+ L&= C(1+D_2)-B/12+(p+c)/6-4B\theta/9\\
+  &\ge C(1+D_2)-B/12-1/3>5C/12 .
+\end{align*}
+The last inequality follows on clearing denominators from
+$2T^3+32T^2-114T-24>0$ for $T\ge4$.
+
+\paragraph{Case $d=5,h=2$.}
+Here $I=[-2,3]$ has values $(1,0,0,p,0,1)$. We obtain
+\begin{align*}
+ A_{-1}&=5C/4+p/2,\qquad A_2=5C/4-p,\\
+ A_{-2}&=-CD_2+BV(-1)-V(0)/2+(p+V(1))/3-BV(2)/4+C/5,\\
+ A_3&=-CD_2+BV(2)-(p+V(1))/2+V(0)/3-BV(-1)/4+C/5 .
+\end{align*}
+With $M=A_2-A_3$, expanding the squares gives
+\begin{align*}
+ L&= C(21/20+D_2)+p/6+c/6-(B/36)\|4u-v\|^2,\\
+ M&= C(21/20+D_2)-p/2+c/6-(B/36)\|4v-u\|^2 .
+\end{align*}
+Since $\|u\|,\|v\|\le1$, we have
+$3L+M\ge4C(21/20+D_2)-25B/9$.
+On the other hand the kernel of $L+M$ is
+$1/((l+1)(l+2))-1/((l-2)(l-3))$. It changes sign under
+$l\mapsto1-l$, and is positive on the left. Pairing the possible
+positive contributions gives
+\[
+ L+M\le 2C\sum_{j=2,4,\ldots}
+ \left(\frac1{j(j+1)}-\frac1{(j+4)(j+5)}\right)
+ =\frac{13C}{30}.
+\]
+Thus $3L+M\le19C/15$, in contradiction with the lower bound, since
+\[
+ \frac CB\left(\frac{44}{15}+4D_2\right)
+ \ge\frac{T-1}{T+3}\left(\frac{44}{15}+\frac{20}{T+1}\right)
+ >\frac{25}9.
+\]
+The final inequality reduces to $7T^2+400T-1407>0$ for $T\ge4$.
+This proves Theorem~\ref{one}. \hfill$\square$
+
+\section*{Scope}
+The theorem is specific to a single missing layer. No numerical
+enumeration is needed for the proof. AI contributed substantially
+to the analysis, writing and internal checks. This draft has not
+undergone external peer review. Priority has not been established.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\bibitem{Xu} G.~Xu, S.~Xue, H.~Zhang and M.~Wu.
+Estimating exact quantum query complexity: Bounds and NP-hardness.
+\arx{2612.09507}.
+\end{thebibliography}
+\end{document}

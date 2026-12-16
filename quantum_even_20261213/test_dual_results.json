@@ -1,0 +1,29 @@
+{
+  "control": {
+    "i": [
+      1,
+      6
+    ],
+    "series_checks": 6,
+    "polynomials": 0,
+    "even_ratios": 0
+  },
+  "development": {
+    "i": [
+      7,
+      20
+    ],
+    "series_checks": 14,
+    "polynomials": 56,
+    "even_ratios": 588
+  },
+  "validation": {
+    "i": [
+      21,
+      100
+    ],
+    "series_checks": 80,
+    "polynomials": 320,
+    "even_ratios": 3360
+  }
+}
