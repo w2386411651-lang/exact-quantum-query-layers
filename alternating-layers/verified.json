@@ -1,0 +1,46 @@
+{
+  "check": {
+    "final": [
+      [
+        0,
+        2,
+        3
+      ]
+    ],
+    "stats": {
+      "after_bounds": 714,
+      "derivative": 33,
+      "edge": 6,
+      "grid": 1,
+      "parameters": 5436,
+      "shapes": 41,
+      "survivor": 1
+    },
+    "verified": true
+  },
+  "crosscheck": {
+    "checked": 86,
+    "matched": 41,
+    "outcomes": {
+      "derivative": 64,
+      "edge": 6,
+      "grid": 15,
+      "survivor": 1
+    },
+    "verified": true
+  },
+  "six": {
+    "isometry_entries": 36,
+    "layers": [
+      "0",
+      "1",
+      "2/5",
+      "0",
+      "2/5",
+      "1",
+      "0"
+    ],
+    "promised": 34,
+    "strings": 64
+  }
+}

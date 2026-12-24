@@ -1,0 +1,493 @@
+{
+  "stats": {
+    "parameters": 5436,
+    "after_bounds": 714,
+    "shapes": 41,
+    "survivor": 1,
+    "edge": 6,
+    "grid": 1,
+    "derivative": 33
+  },
+  "final": [
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "archive": [
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        2,
+        3
+      ],
+      "result": "survivor"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        3,
+        4
+      ],
+      "result": "edge"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "result": "edge"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "result": "grid"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "result": "edge"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "result": "edge"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "result": "edge"
+    },
+    {
+      "r": 1,
+      "positive_with_zero": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "result": "edge"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        6,
+        7
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        8
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        5,
+        8,
+        9
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        3,
+        5,
+        6,
+        7
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        6,
+        7,
+        8
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        8,
+        9
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        5,
+        9,
+        10,
+        11
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        6,
+        11,
+        12,
+        13
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 2,
+      "positive_with_zero": [
+        0,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        9,
+        10
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        5,
+        9,
+        11,
+        12
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        5,
+        9,
+        12,
+        13
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        6,
+        11,
+        14,
+        15
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        6,
+        11,
+        15,
+        16
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        5,
+        9,
+        12,
+        13,
+        14
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        6,
+        11,
+        15,
+        16,
+        17
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 3,
+      "positive_with_zero": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 4,
+      "positive_with_zero": [
+        0,
+        5,
+        9,
+        12,
+        14,
+        15
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 4,
+      "positive_with_zero": [
+        0,
+        6,
+        11,
+        15,
+        18,
+        19
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 4,
+      "positive_with_zero": [
+        0,
+        7,
+        13,
+        18,
+        21,
+        22
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 4,
+      "positive_with_zero": [
+        0,
+        7,
+        13,
+        18,
+        22,
+        23
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 4,
+      "positive_with_zero": [
+        0,
+        8,
+        15,
+        20,
+        24,
+        25
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 4,
+      "positive_with_zero": [
+        0,
+        8,
+        15,
+        21,
+        24,
+        25
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 5,
+      "positive_with_zero": [
+        0,
+        9,
+        17,
+        24,
+        29,
+        33,
+        34
+      ],
+      "result": "derivative"
+    },
+    {
+      "r": 5,
+      "positive_with_zero": [
+        0,
+        9,
+        17,
+        24,
+        30,
+        33,
+        34
+      ],
+      "result": "derivative"
+    }
+  ]
+}
