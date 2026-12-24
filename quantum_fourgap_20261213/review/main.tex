@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact quantum queries with four missing weights}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\real}{\mathbb R}
+\newcommand{\poly}{\mathbb R[z]}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000\clubpenalty=9000
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\makeatletter
+\def\ps@review{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Four missing Hamming weights\hfil\textit{Research draft}\qquad\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{review}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact quantum queries with\\[3pt]four missing Hamming weights}\\[9pt]
+{\small Computer-assisted research draft for verification \quad $\cdot$ \quad 24 December 2026}
+\end{center}
+\begin{abstract}
+On $2T+4$ input bits, specify a nonconstant Boolean answer on any
+$2T+1$ Hamming layers. We give a computer-assisted proof that
+$T$ exact quantum queries suffice only for the generalized
+Deutsch--Jozsa function and its output complement. In particular the
+four missing layers must be the two immediate neighbors on each side
+of the middle weight. The argument combines a median-layer constraint,
+finite differences and rational certificates uniform in the input length.
+\end{abstract}
+
+\section{The equality question}
+A query maps $|i,b\rangle$ to $|i,b\oplus z_i\rangle$ for an input
+$z\in\{0,1\}^n$. Ancillas and input-independent unitaries are free.
+Specifying a layer of weight $w$ means promising all inputs with
+$|z|=w$ and assigning them the same answer. We write $Q_E$ for the
+least number of queries required for certainty on every promised input.
+
+Ye et al.~\cite[Theorems 1.1 and 1.3]{Ye} prove that a nonconstant
+problem on $2T+1$ such layers needs at least $T$ queries. They also
+classify equality when just one layer is accepted. Their Section~5
+asks for the classification with no restriction on the number accepted.
+We address the input length $n=2T+4$.
+
+\begin{thm}\label{main}
+Let $T\ge1$ be an integer and put $m=T+2$. For any nonconstant
+symmetric partial Boolean function on $2m$ bits with exactly
+$2m-3$ specified weights, $Q_E=m-2$ if and only if
+\begin{enumerate}
+\item the missing weights are $m-2,m-1,m+1,m+2$, and
+\item the answer at $m$ differs from the common answer at all
+other specified weights.
+\end{enumerate}
+Every other such problem requires at least $m-1$ queries.
+\end{thm}
+
+Sufficiency follows from the cited generalized Deutsch--Jozsa
+construction. The contribution here is necessity for arbitrary
+labels, including ones that differ under input complementation.
+For example, among 14-bit problems on 11 layers, five queries suffice
+exactly when weights $5,6,8,9$ are omitted and the task is to separate
+weight 7 from $0,\ldots,4$ and $10,\ldots,14$, up to swapping the answers.
+
+The proof uses exact finite computations. Section~\ref{checks}
+describes their reproduction. The result is a research claim awaiting
+independent review.
+
+\newpage
+\section{A median constraint for any number of gaps}
+An exact algorithm using at most $T$ queries has final amplitudes of
+degree at most $T$ in the input bits. For each output, the probability
+averaged at weight $w$ has degree at most $2T$. By the symmetric
+sum-of-squares decomposition \cite{Lee,Ye}, it is a sum over $0\le j\le T$
+of
+\[
+ \left(\prod_{i=0}^{j-1}(w-i)(n-w-i)\right)
+ \sum_\nu p_{j,\nu}(w)^2,\qquad \deg p_{j,\nu}\le T-j.
+\]
+The weight is positive precisely on the integer interval $[j,n-j]$
+and zero elsewhere on the grid. Both probabilities are in $[0,1]$
+even off the promise and add to one identically when $n\ge 2T$.
+
+\begin{lem}\label{median}
+For any $n\ge2T$, suppose a nonconstant problem on $2T+1$ specified
+layers uses at most $T$ queries. Name the answer at the median
+specified weight zero. A specified one exists on each side of this
+median. Between the nearest such ones every specified zero is a
+root of multiplicity at least two of the probability of output one.
+\end{lem}
+\begin{proof}
+The median $w_0$ has $T$ specified weights on each open side, so it lies in $[T,n-T]$. Each of the two closed sides of
+$w_0$ contains $T+1$ specified weights, of which at most $j$ on each
+side fall outside $[j,n-j]$. If a side contains no specified one,
+every $p_{j,\nu}$ for output one has at least $T+1-j$ roots, so the
+probability vanishes identically. This contradicts nonconstancy.
+The same argument kills a summand if its positive interval misses
+either nearest one. All surviving weights are positive at every
+interior point. At each prescribed zero all surviving squared
+polynomials must vanish, proving the multiplicity claim.
+\end{proof}
+
+\paragraph{Four missing weights.}
+From now on let $n=2m$, $T=m-2$ and $x=w-m$.
+Let $P$ be the probability of one. For $B=P$ and $B=1-P$ separately,
+set $h=m-j$ and absorb positive constants to obtain
+\begin{equation}\label{rep}
+ B(x)=\sum_{h=2}^m W_h(x) S_{B,h}(x),\qquad
+ W_h(x)=\prod_{r=h+1}^m(1-x^2/r^2).
+\end{equation}
+Here $S_{B,h}$ is a sum of squares of polynomials of degree at most
+$h-2$. Every specified $x\in[-2,2]$ satisfies $P'(x)=0$ since all
+weights there are positive. More generally, $h-1$ specified zeros of
+$B$ in $[-h,h]$ kill the entire summand.
+
+We check $3\le m\le13$ by interpolation in Section~\ref{small}.
+For $m\ge13$ we first exclude adjacent unequal labels near the center,
+then separate two cases according to whether the specified points in
+$[-2,2]$ agree. There is always at least one such point.
+
+\newpage
+\section{Adjacent layers}\label{adj}
+For $m\ge13$, any two adjacent specified points in $[-6,6]$ agree.
+Here is the proof and the precise matrix test used in it. By reflection
+and an output swap let $P(a)=1,P(a-1)=0$, $1\le a\le6$.
+If $a\le2$ both points are stationary. Use the adjacent stationary
+point estimate of Appendix~\ref{window} on a window of half-width
+$m-2$ centered at $a-1$.
+
+For $3\le a\le6$ let $c=0$ or 1, $B(x)=\binom{2m-2c}{m-x}$,
+$\lambda_x=(-1)^{x-a}B(x)$ on $[2c-m,m]$, and
+$D=H_{m+a-2c}-H_{m-a}$, with $H_r=\sum_{i=1}^r1/i$.
+Choose a polynomial $Q$ with $Q(a)=1$, $Q(a-1)>0$, linear for $c=1$
+and of degree at most five for $c=0$. Put $K(x)=Q(x)/[(x-a)(x-a+1)]$.
+Lagrange differentiation gives
+\begin{align*}
+ B(a)(1+D-Q'(a)) - B(a)P'(a)&-Q(a-1)B(a-1)P'(a-1)\\
+ &=\sum_{x\ne a,a-1}\lambda_xP(x)K(x).
+\end{align*}
+Indeed $K$ has residues $1,-Q(a-1)$ at the two poles. Its polynomial
+part vanishes for $c=1$, and for $c=0$ its product with $P$ has
+degree below $2m$ and hence zero alternating binomial sum.
+
+Set $S=\sum_{x\ne a,a-1}(\lambda_xK(x))_+$ where $r_+=\max(r,0)$.
+The checks prove $1+D-Q'(a)>S/B(a)$. To absorb both derivatives
+into the slack between $S$ and the right side, consider $y=a$ for
+$1-P$ and $y=a-1$ for $P$. Only $2\le h<y$ with $h\equiv a-1\bmod 2$
+can cost slack, by the sign $(-1)^{y-h}$ of $W'_h(y)$.
+For each of these pairs check the positive semidefinite inequality
+\begin{align*}
+ \sum_{\substack{|x|\le h,\ x\equiv y\ (2)\\ x\ne a,a-1}}
+ B(x) K(x)_+ W_h(x) v(x)v(x)^\top
+ \ \succeq\ Q(y) B(y)|W'_h(y)|v(y)v(y)^\top ,
+\end{align*}
+where $v$ lists monomials through degree $h-2$. Applied to the
+squares in (\ref{rep}), the left side uses only slack at points of
+the indicated parity. The two outputs use distinct parities, and
+different $h$ use distinct nonnegative summands. Thus the total
+cost of the derivatives is at most the slack. The strict inequality
+for $S$ contradicts the displayed identity.
+
+For $m\ge 2a^2-2$ take $c=0,Q=1$ and apply Appendix~\ref{window}.
+The matrix test then loses its $m$ dependence on dividing out
+$\binom{2m}m$, since the scaled products on the two sides become
+$L_h(x)$ and $(h!)^2(y-h-1)!/(h+y)!$ with $L_h(x)=\binom{2h}{h+x}/\binom{2h}h$.
+For smaller $m$ the explicit rational tests in \texttt{strip/weights.py}
+and \texttt{strip/quintic.py} give strict slack and the matrix inequalities.
+
+\newpage
+\section{Local derivative certificates}\label{cert}
+For $r\ge0$ set $L_r=\binom{2m}{m+r}/\binom{2m}m$, extended by zero
+for $r>m$. Write $\lambda_i=(-1)^i L_{|i|}$ and
+$D_i=H_{m+i}-H_{m-i}$. These weights are proportional to the
+barycentric weights on $[-m,m]$. Lagrange differentiation gives
+\begin{equation}\label{diff}
+ \sum_{x\ne i}\frac{\lambda_xP(x)}{x-i}=\lambda_i(D_iP(i)-P'(i)).
+\end{equation}
+The derivative test uses this identity on a finite word of prescribed
+values $v_i$. It bounds all unassigned values by probabilities.
+
+\paragraph{Accounting for low terms.}
+Use $B=P$ at a zero and $B=1-P$ at a one. In $B'(i)$ only terms
+$h<|i|$ can survive. Each has value zero there, so its derivative
+times $\lambda_i$ equals the negative left side of (\ref{diff})
+for that summand, supported on $[-h,h]$. Let $Z$ be the known zeros
+of $B$ in this support. The summand vanishes if $|Z|>h-2$.
+Otherwise $S_{B,h}(x)$ is divisible by $\prod_{j\in Z}(x-j)^2$.
+The residual degree is at most $2(h-2-|Z|)$. Interpolate using one
+more than that many nodes outside $Z$ in the support, ordered by
+$(|x|,x)$. Use as variables the ordinates
+$L_{|x|}W_h(x)S_{B,h}(x)=L_h(x)S_{B,h}(x)$ in the notation of
+Section~\ref{adj}. The certificates use only nonnegativity at real
+test points and the bound that the sum of included terms at each
+integer is at most $B$ there. The implementation may omit a derivative
+equation beyond a chosen radius. It uses one there only if all low
+terms are forced to vanish by counting roots.
+
+\paragraph{Certifying strict separation.}
+Combine (\ref{diff}) moved to the left with signed multipliers $c_i$
+of sum zero, and add nonnegative multiples of inequalities written
+with nonnegative left side. The result must be nonnegative.
+For $N=26$ retain $|x|\le N$ and replace each free scaled probability
+or basis ordinate by the endpoint of $[0,L_{|x|}]$ maximizing its
+contribution. For $K=\max_i|i|$ over used equations, a bound on the
+absolute omitted tail is
+\[
+ \sum_{s=1}^4\frac{2|\sum_i c_i i^s|}{sN^s}
+ +\frac{2(N+1)\sum_i|c_i i^5|}{5N^5(N+1-K)} .
+\]
+Expand $1/(x-i)$ geometrically and use the integral test on each side.
+The bound leaves a linear form in $L_r,L_r D_r$ for $r\ge0$.
+Multiply by $\prod_{r=1}^N(m+r)\prod_{r=1}^{k}(m+r)$, where $k$ is
+the greatest active harmonic index or zero. This clears all denominators
+since $L_r=\prod_{j=1}^r(m+1-j)/(m+j)$, including at integers $m<r$.
+Every coefficient in $m-m_0$ is strictly negative. Here $m_0=13$
+except for one specified case with $m_0=16$.
+
+\newpage
+\section{Gaps between two ones}\label{distance}
+The interval test applies when $-b,a$ are specified ones, $0\le a\le b$,
+and every specified interior point is a double zero of $P$. Put
+$d=a+b$, $y=x-a$, and write the interior gaps as $y=-h$, $h\in H$.
+Let $k=|H|$, $H^*=\{d-h:h\in H\}$. For $d\ge2k+4$ put
+\[
+ F(y)=\frac{\prod_{h\in H}(y+h)^2}{\prod_{j=1}^{d-1}(y+j)},\qquad
+ w_s(H)=\frac{\prod_{h\in H}(s+h)^2}{\binom{s+d-1}s}.
+\]
+Both $P(x)F(y)$ and $P(x)yF(y)$ are polynomials of degree below
+$2m$ vanishing throughout the open interval. Their alternating
+binomial sums are zero. Write $\eta=L_b/L_a$ and
+\[
+ X_s=(-1)^s w_s(H)\frac{L_{a+s}}{L_a}P(a+s),\quad
+ Y_s=(-1)^s w_s(H^*)\frac{L_{b+s}}{L_b}P(-b-s).
+\]
+Terms off the grid are zero. With $X=\sum_{s\ge0} X_s$,
+$X'=\sum_{s\ge0}sX_s$ and similarly for $Y$, the two identities are
+\begin{equation}\label{mom}
+ X=\eta Y,\qquad dX+X'+\eta Y'=0 .
+\end{equation}
+Indeed, after scaling the first sum by $(d-1)!/\lambda_a$ its
+two sides of the grid contribute $X$ and $-\eta Y$.
+
+\paragraph{Uniform cutoff.}
+Using $(y+d/2)F(y)$, only odd offsets can oppose the endpoints.
+Their contribution relative to each endpoint is at most
+\[
+ U(k,d)=\sum_{s=1,3,\ldots}\frac{(1+2s/d)\prod_{j=1}^k(1+s/j)^2}
+                                       {\binom{s+d-1}{s}} .
+\]
+This decreases in $d$ and is strictly below one at each listed cutoff.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$k$ & Cutoff & Upper bound & Below cutoff & Retained\\\midrule
+0 & 6 & 0.278 & 0 & 0\\
+1 & 9 & 0.820 & 0 & 0\\
+2 &15 & 0.986 &371 &6\\
+3 &24 & 0.976 &41,028 &98\\
+4 &35 & 0.984 &2,650,638 &1,078\\\bottomrule
+\end{tabular}
+\end{center}
+The counts are for the common central label case in Section~\ref{same}.
+To bound the infinite tails, sum by parity through 96 and charge
+the entire remainder to either parity. For $T_j=\sum_{s\ge n}
+s^j/\binom{s+d-1}s$, $n=97$, telescoping gives
+\[
+ (d-j-2)T_j=\frac{(n+d-1)n^j}{\binom{n+d-1}n}
+                  +\sum_{i<j}\binom{j+1}{i}T_i .
+\]
+All required powers have $j\le2k+1\le d-3$.
+
+\newpage
+\section{When the central labels agree}\label{same}
+Name the common label on the specified part of $[-2,2]$ zero.
+The median lies in this interval. By Lemma~\ref{median} the nearest
+ones exist on both sides and have the required interior double zeros.
+By reflection take $3\le a\le b$, breaking ties by $H\le H^*$
+lexicographically after sorting. If $a\le5$, the gap $1\in H$ is
+forced by adjacency. If $b\le5$, similarly $d-1\in H$.
+
+\paragraph{The interval screen.}
+Enumerate $d\ge6$ below the previous cutoffs, every $k$-subset of
+$\{1,\ldots,d-1\}$ and every eligible $a$. Retain $d<2k+4$ for later.
+Otherwise bound $p\le X\le q,\ l\le Y\le r,\ X'\ge-u,\ Y'\ge-v$
+using $[0,1]$ for probabilities away from the endpoints, with the
+preceding parity bounds. Equations (\ref{mom}) require
+\[
+ p\le r\eta,\quad -q\le-l\eta,\quad dp-u\le v\eta,\quad
+ -u\le(v-dl)\eta .
+\]
+If $p,l>0$, they also require $dpl\le ul+vp$. Each outward ratio
+$L_{r+s}/L_r$ increases weakly with $m$. For any parameter interval
+one may use its right end for upper bounds and both ends to bracket
+$\eta$, with value one at infinity. The test first uses
+$[\max(13,b),\infty)$, then, as needed, splits at 120 and bisects
+the finite part. The program \texttt{length/tails.py} retains 1,182 cases.
+The independent check in \texttt{audit/interval\_check.py} uses
+integrals of falling factorials to bound the tails.
+
+\paragraph{The 191 cases with $b>9$ or $d\ge15$.}
+All four holes are interior. In 158 cases truncate to
+$[-9,\max(a,5)]$, extending through 5 when needed by adjacency.
+Use the derivative test, branching on further right labels as needed.
+Seven cases with $a=3,b>13$ and first offsets $1,2,3$ each leave
+one integer $m$ after testing (\ref{mom}) separately through 120 and
+then the infinite range. Split the exterior binary variables in
+half. The two sets of subset sums never meet the required endpoint
+target in the first equation.
+
+For the remaining 26, (\ref{mom}) excludes $13\le m\le20$.
+For larger $m$, branch up to nine positions beyond each endpoint.
+In addition to (\ref{mom}), a known exterior double zero at $y=s$
+allows the kernel $F(y)/(y-s)$ and likewise on the left.
+To justify such a zero, the $d-5$ interior roots first kill all
+$h<d-3$ in (\ref{rep}), using Lemma~\ref{median} for $h<b$.
+An additional zero within radius $d-3$ kills $h=d-3$, extending
+the radius by one. Repeat this count. Bound remaining terms
+individually through offset 40 and then by parity as before, dividing
+each pole tail by the least remaining distance to its pole. The
+intervals and binary prefixes are exhausted in \texttt{length/far.py}
+and \texttt{length/extend.py}. The 406 interval tests use 4,987
+terminal prefixes.
+
+\newpage
+\section{Closing the local cases}\label{local}
+\paragraph{A return test.}
+For $g=2$ or 3 let $R=1-P$. Assume all layers with $|x|>g$ are
+specified and $R$ vanishes there through radius $2g+2$.
+Suppose moreover that, up to the first subsequent radius $r$ with
+a one of $R$, the terms of $R$ in (\ref{rep}) with $g<h<r$
+vanish identically. Then there is no such $r$.
+
+Indeed, subtract the terms with $h\le g$ to get $G$. This leaves
+the values of $R$ at $|x|>g$ unchanged and gives double zeros at
+$g<|x|<r$. Set
+\[
+ f(x)=\frac{x^2\prod_{j=1}^g(x^2-j^2)}{\prod_{j=g+1}^{r-1}(x^2-j^2)},
+ \quad A_s=\frac{f(r+s)}{f(r)},\quad B_s=\frac r{r+s}A_s
+  =\frac{\prod_{j=-g}^g(1+s/(r+j))^2}{\binom{2r+s-1}s}.
+\]
+The alternating binomial sums of $Gf$ and $Gf/x$ vanish, since
+both are polynomials of degree below $2m$. Only $|x|\ge r$ contributes.
+If both sides return at $r$, use $Gf$. Cancellation requires
+$\sum_{s\ge1,\ s\ {\rm odd}} A_s\ge1$ by monotonicity of $L_i$.
+If just one side returns, use $Gf/x$. The two probabilities enter
+as a difference of absolute value at most one, requiring
+$\sum_{s\ge1} B_s\ge1$. Both sums are largest at $r=2g+3$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$g$ & $\sum_{s\ge1} B_s$ & $\sum_{s\ge1} A_s-A_2$\\\midrule
+2 & $382/567$ & $59398697/64178730$\\
+3 & $14521/25344$ & $11966804975/17255797416$\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry is strictly below one. The last column bounds
+the odd sum. For either numerator $p$ over $\binom{2r+s-1}s$,
+partial fractions give the total from $s=1$ as
+$(2r-1)\sum_{j=1}^{2r-1}(-1)^j\binom{2r-2}{j-1}p(-j)H_j$.
+The sum of residues is zero because the summand is $O(s^{-2})$.
+
+\paragraph{The possible equality branch.}
+Of the other 991 positions in Section~\ref{same}, adjacency through
+radius six removes 172. One of the remaining 819 has $a=b=3$ and
+holes $\pm1,\pm2$. Here $R(0)=1$ and $R$ vanishes at radii 3 through 6.
+For $2<h<r$ the $2(h-2)$ zeros kill the $h$th term. The return test
+with $g=2$ forces the generalized Deutsch--Jozsa pattern.
+
+\newpage
+\paragraph{The other 818 positions.}
+Start with the closed interval $[-b,a]$ and apply Section~\ref{cert}.
+When necessary append the closer unassigned exterior node, taking
+the left in a tie. Try both labels and, if fewer than four holes have
+been used, a hole. Enforce adjacency through radius six. The verifier
+\texttt{central/coverage.py} uses 1,184 derivative certificates.
+For the partial word with $(d,H,a)=(12,\{1,2,3,11\},4)$ and ones
+at $5,\ldots,8$ the certificate starts at 16. The interval test
+(\ref{mom}) covers 13 through 15. For the word with $(6,\{1,2,5\},3)$,
+a gap at $-4$, zeros at $-8,\ldots,-5$ and ones at $4,\ldots,8$,
+one further binary split at $-9$ suffices.
+
+Five words remain. Four have central zeros $|x|\le j$,
+$1\le j\le4$, gaps $\pm(j+1),\pm(j+2)$ and ones from $j+3$
+through radius 8. Section~\ref{block} treats these. The fifth has
+zeros at $-1,0$, gaps at $-3,-2,1,2$ and ones everywhere else
+through radius 8. For $4\le h<r$ the $2h-5$ zeros of $R$ kill the
+$h$th summand. The return test with $g=3$ excludes any later zero
+of $P$. Thus the same count kills every $h\ge4$ and
+$R=cW_2+e(x-3)^2W_3$, using $R(3)=0$. Then $R'(0)=0$ forces
+$e=0$ and $R(0)=1$ gives $c=1$, contrary to $R(-1)=1$.
+
+\paragraph{Disagreement in $[-2,2]$.}
+Enumerate the five positions over $\{0,1,*\}$, where a star is a
+hole. Keep both labels, discard adjacent unequal labels and quotient
+by reflection and output swap. There are 11 words. Apply the same
+branching rule through radius 9, here using adjacency only through
+radius 5. This takes 1,603 derivative certificates and leaves 25 words,
+each with four holes.
+
+In 21 words, orient the median to be nonpositive, rename its label
+zero and take the closest ones on either side. Direct reading gives
+$b=9$ or $b\ge10$ and
+\[
+ (a,H)\in\{(1,\{1,2\}),(2,\{1,2\}),(2,\{1,2,3\}),(2,\{1,2,4\})\}.
+\]
+By Lemma~\ref{median} the interior zeros are double.
+The same cutoff and interval tests of Section~\ref{distance}
+exclude every applicable distance, as checked in \texttt{central/median.py}.
+
+In the other four words $R(0)=0$, $R(\pm2)=1$, the holes are
+$\pm1,\pm3$ and $R$ vanishes from radius 4 through 8. The same
+$2h-5$ root count and return test with $g=3$ give $R=cx^2W_3$.
+But stationarity at 2 would require
+$R'(2)/R(2)=1-\sum_{j=4}^m4/(j^2-4)=0$.
+This decreases strictly from $41/2730$ at $m=13$ to $-127/21840$
+at $m=14$ and continues to decrease. No integer works.
+
+\newpage
+\section{A continuous block of central zeros}\label{block}
+Consider the four remaining words with $J=j+2$. Average $R$ under
+reflection and write it as $R(t)$ in $t=x^2$. Let $V(t)$ be the
+part of this average from $h\le8$ in (\ref{rep}), and put $G=R-V$.
+Each has degree at most $m-2$. Subscripts indicate values at $k^2$.
+Then $0\le V_k\le R_k\le1$, and $V_k=0$ for $k>J$ by the specified
+zeros and the support of $V$. For $1\le i\le j$ we have
+$R_i=1,R'(i^2)=0$, by counting roots of $1-R$ in all smaller
+supports. For $J<i\le8$, $G_i=G'(i^2)=0$ since all weights
+contributing to $G$ are positive there.
+
+On the nodes $0^2,\ldots,m^2$ the barycentric weights are proportional
+to $\gamma_k=\epsilon_k L_k$, with $\epsilon_0=1$ and
+$\epsilon_k=2(-1)^k$ for $k>0$. Use the two identities
+$\sum\gamma_k V_k=\sum k^2\gamma_k V_k=0$. For the six indices
+$i\in I=\{1,\ldots,j\}\cup\{J+1,\ldots,8\}$ add
+\[
+ \sum_{k\ne i}\gamma_k
+ \frac{R_k-\mathbf1_{i>j} V_k}{k^2-i^2}
+ -\mathbf1_{i\le j}\gamma_i\left(\frac1{4i^2}+\frac{D_i}{2i}\right)=0.
+\]
+These follow by differentiating the Lagrange interpolant, since
+$\sum_{k\ne i}(i^2-k^2)^{-1}=1/(4i^2)+D_i/(2i)$.
+
+\paragraph{Five combinations.}
+The file \texttt{block/verify.py} supplies integer multipliers for
+the two moment rows and the six derivative rows. For $j=1$ split on
+$R_9=0$ or $R_9\ge1/2$, exhaustive because the unaveraged labels
+at $\pm9$ are binary. Each other $j$ uses one combination.
+Minimize each contribution through $k=14$ over the indicated intervals
+or triangle $0\le V_k\le R_k\le1$, retaining the specified values.
+For derivative multipliers $c_i$ write $C(k)=\sum_{i\in I}c_i/(k^2-i^2)$
+for $k\ge15$. Clear the positive denominator in $C(k)$ and expand
+in $k^2-225$. All six coefficients are strictly negative in every case.
+Only even terms can contribute negatively. A lower bound on the tail is
+\[
+ 2 L_{16}\sum_{k=16,18,\ldots}C(k)
+ = L_{16}\sum_{i\in I}\frac{c_i}{i}
+                          \sum_{r=0}^{i-1}\frac1{16-i+2r}.
+\]
+This follows by telescoping. Define $L_{16}=0$ if $m<16$.
+Multiply the resulting lower bound on zero by
+$\prod_{r=1}^{16}(m+r)\prod_{r=1}^j(m+r)$.
+The five polynomials in $m-13$ have 96 coefficients altogether,
+all strictly positive. This is the required contradiction.
+
+\newpage
+\section{The finite range}\label{small}
+For $3\le m\le13$ choose every four-element set $H$ of holes in
+$[-m,m]$, up to reflection. Let $A$ be its complement. An answer
+table on $A$ determines $P$ uniquely since $|A|=2m-3$.
+Write $\rho_x=\lambda_x\prod_{u\in H}(x-u)$ for $x\in A$.
+These are barycentric weights on $A$. For each $i\in A\cap[-2,2]$
+stationarity requires
+\[
+ \sum_{x\in A\setminus\{i\}}\frac{\rho_x}{x-i}(P(x)-P(i))=0.
+\]
+Choose one such $i$ and put $P(i)=0$ by complementing outputs.
+Split the other variables in half and match opposite subset sums
+in this equation, retaining all ties. Discard the constant table.
+Check the other stationary equations and the bounds $0\le P(u)\le1$
+at each hole $u$ by interpolation.
+
+For a further necessary condition choose $2\le e<m$, an output
+probability $B$ and the set $Z$ of specified zeros of $B$ in $[-e,e]$.
+Put $Y=\prod_{x\in Z}(t-x)^2$. By (\ref{rep}), the sum of the
+terms with $h>e$ is divisible by $Y$. This sum agrees with $B$
+outside $[-e,e]$ and lies between zero and $B$ everywhere on the grid.
+When $|Z|\ge e-1$ the quotient degree bound $2m-4-2|Z|$ is at
+most the number of exterior nodes minus two. Interpolate the exterior
+ratios $B/Y$, checking this degree bound and the indicated interval
+after multiplication by $Y$. For negative degree require vanishing.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test & Surviving tables\\\midrule
+Nonconstant, up to output swap & 89,662,842,753\\
+One stationary point & 16,287\\
+Every central stationary point & 4,095\\
+Hole probabilities in range & 803\\
+Exterior interpolation & 11\\\bottomrule
+\end{tabular}
+\end{center}
+Counts include both reflected hole sets when they differ.
+There are $\tfrac12(\binom{2m+1}4+\binom m2)$ reflection classes at
+each $m$, since an invariant set of four holes consists of two
+opposite pairs. The program \texttt{small/sieve.py} checks 27,115
+reflection classes in total.
+A separate computation in \texttt{small/direct.py} uses all 53,867
+sets without reflection. Each length leaves only the generalized
+Deutsch--Jozsa table after normalizing the outputs. Together with
+Sections~\ref{adj}--\ref{block} this proves Theorem~\ref{main}.
+\hfill$\square$
+
+\newpage
+\appendix
+\section{The window estimate}\label{window}
+Let $M\ge1$, $1\le u\le M$, $M\ge 2u^2-2$. Write
+$b_x=\binom{2M}{M+x}/\binom{2M}M$ and $D=H_{M+u}-H_{M-u}$,
+extending $b$ by zero. We need
+\[
+ \sum_{r=2,4,\ldots}\left(\frac{b_{u-r}}{r(r-1)}
+ +\frac{b_{u+r}}{r(r+1)}\right)< b_u(1+D).
+\]
+First $b_{u-r}+b_{u+r}\le2b_u$. For $u=1$ this follows by monotonicity.
+Otherwise write $\delta(x)=b_{x-1}-b_{x+1}$, a positive constant
+times $x\,b_x(M+1)$, with the argument indicating the new half-width.
+For $0\le j<u-1$, the ratio
+$\delta(u+j+1)\delta(u-j)/[\delta(u+j)\delta(u-j-1)]$
+is at least one. Indeed after clearing positive denominators the
+difference reduces to $2u(M+1)[M+2-2u^2+2j(j+1)]\ge0$.
+Starting at $j=0$ gives $\delta(u+j)\ge\delta(u-j)$ up to $j=u-1$.
+Hence the weight sum does not increase on replacing $r$ by $r+2$,
+also when $r+1\ge u$ by symmetry.
+
+Next $b_{u-r}-b_{u+r}\le rD(b_{u-r}+b_{u+r})$. This is immediate
+when $r\ge M+1-u$. Otherwise their ratio is
+$\prod_{i=1-u}^{u}(M+i+r)/(M+i-r)$. Divide the difference by the
+sum and use subadditivity of $\tanh$ on nonnegative arguments
+$\operatorname{arctanh}(r/(M+i))$. Combine the two estimates using
+$\sum_{r=2,4,\ldots}2/(r^2-1)=1$. The finite support gives strictness.
+This is the bound on $S$ for $Q=1,c=0$ in Section~\ref{adj}.
+At two adjacent stationary points with opposite labels, its derivative
+identity gives an immediate contradiction.
+
+\section{Reproducibility and limits}\label{checks}
+From the four-gap directory run \texttt{python -I -B -X utf8 replay.py}
+using Python 3.12. Only the standard library is needed. The programs
+check 2,943 derivative certificates and 96,442 strict coefficient signs.
+They independently reconstruct coefficients by finite differences
+and check the partition of the local words. These computations form
+part of the argument. They do not verify the analytic steps formally.
+Five or more missing layers remain outside this classification.
+OpenAI Codex developed the proofs, programs and text. No priority
+claim or independent peer review is implied.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\end{thebibliography}
+\end{document}

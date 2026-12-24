@@ -1,6 +1,8 @@
 # 对称布尔函数的精确量子查询
 
-本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。四份研究稿处理相邻的四种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
+本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。五份研究稿处理相邻的五种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
+
+2026 年 12 月 24 日新增[四缺层分类](quantum_fourgap_20261213/四缺层.md)。例如，14 位输入的 15 个重量中指定 11 个，若要 5 次查询保证答对，只能免答 5、6、8、9，区分重量 7 和其他指定重量。另给出适用于任意免答层数的[中位层引理](quantum_fourgap_20261213/central/proof.md)。
 
 | 输入长度 | 取等情况 | 中文说明 | 英文证明 |
 |---|---|---|---|
@@ -8,16 +10,18 @@
 | 2T+1 | 缺一层时一律至少 T+1 次 | [单缺层](quantum_even_20261213/单缺层.md) | [单缺层证明](pdf/quantum-one-missing-weight.pdf) |
 | 2T+2 | 广义 Deutsch–Jozsa 和一个六比特例外 | [两缺层](quantum_twogap_20261213/两缺层.md) | [两缺层证明](pdf/quantum-two-missing-weights.pdf) |
 | 2T+3 | 缺三层时一律至少 T+1 次，且下界可达 | [三缺层及统一推论](quantum_threegap_20261213/三缺层.md) | [三缺层证明](pdf/quantum-three-missing-weights.pdf) |
+| 2T+4 | 免答中心两侧最近的各两层，区分中心与其余指定层 | [四缺层](quantum_fourgap_20261213/四缺层.md) | [四缺层证明](pdf/quantum-four-missing-weights.pdf) |
 
-前两份稿件采用解析证明。第三和第四份采用计算机辅助证明，均引用第二份的相邻层引理和尾和估计。通过计算的分支覆盖和精确有理证书是后两份证明的一部分。四缺层及以上的一般取等函数分类仍未解决。各篇的结论应在其假设范围内理解。
+前两份稿件采用解析证明。后三份采用计算机辅助证明，分支覆盖和精确有理数证书是证明的一部分。五缺层及以上的一般取等函数分类仍待研究。各篇的结论应在其假设范围内理解。
 
-运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算四组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
+运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算五组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
 
 ~~~text
 python -I -B -X utf8 quantum_even_20261213/replay.py
 python -I -B -X utf8 quantum_even_20261213/supplement/replay.py
 python -I -B -X utf8 quantum_twogap_20261213/replay.py
 python -I -B -X utf8 quantum_threegap_20261213/replay.py
+python -I -B -X utf8 quantum_fourgap_20261213/replay.py
 ~~~
 
 归档完整性可依据 SHA256SUMS.txt 核对。可选的 interior/search.py 和 central/generate.py 会覆盖相应证书，需要 NumPy 和 SciPy，宜仅在副本中使用。英文证明的 main.tex 位于各自 review 或 supplement 子目录，排版使用 Tectonic 和 Latin Modern 字体。guide.py 用于在原 Windows 工作区中给首篇拼接中文导读。

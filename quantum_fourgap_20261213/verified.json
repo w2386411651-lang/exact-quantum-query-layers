@@ -1,0 +1,282 @@
+{
+  "central/recheck.py": {
+    "identical forms": 2943,
+    "identical negative coefficients": 96442
+  },
+  "central/coverage.py": {
+    "stats": {
+      "split roots": 11,
+      "split certificates": 1603,
+      "negative coefficients": 91412,
+      "median interval": 21,
+      "two inner zeros": 4,
+      "geometry roots": 818,
+      "geometry certificates": 1184,
+      "adjacency": 172,
+      "GDJ": 1,
+      "two consecutive zeros": 1,
+      "symmetric block 1": 1,
+      "symmetric block 2": 1,
+      "finite_13_to_15": 1,
+      "symmetric block 3": 1,
+      "far": 191,
+      "symmetric block 4": 1
+    },
+    "return_bounds": {
+      "2": [
+        "382/567",
+        "59398697/64178730"
+      ],
+      "3": [
+        "14521/25344",
+        "11966804975/17255797416"
+      ]
+    }
+  },
+  "length/far.py": {
+    "verified": true,
+    "geometries": 191,
+    "derivative_roots": 135,
+    "derivative_geometries": 158,
+    "negative_coefficients": 5030,
+    "separators": 156,
+    "prefix_windows": 406,
+    "prefix_maxdepth": 9,
+    "prefix_tilt": 2665,
+    "prefix_eq": 922,
+    "prefix_pole": 1400,
+    "prefix_geometries": 26,
+    "binary_instances": 7,
+    "binary_geometries": 7
+  },
+  "audit/interval_check.py": {
+    "verified": true,
+    "by_inner_holes": {
+      "0": {
+        "universal_from": 6,
+        "geometries": 0,
+        "strictly_excluded": 0,
+        "deferred": 0
+      },
+      "1": {
+        "universal_from": 9,
+        "geometries": 0,
+        "strictly_excluded": 0,
+        "deferred": 0
+      },
+      "2": {
+        "universal_from": 15,
+        "geometries": 371,
+        "strictly_excluded": 365,
+        "deferred": 6
+      },
+      "3": {
+        "universal_from": 24,
+        "geometries": 41028,
+        "strictly_excluded": 40930,
+        "deferred": 98
+      },
+      "4": {
+        "universal_from": 35,
+        "geometries": 2650638,
+        "strictly_excluded": 2649560,
+        "deferred": 1078
+      }
+    },
+    "pending": 1182
+  },
+  "small/direct.py": {
+    "verified": true,
+    "start": 3,
+    "stop": 13,
+    "totals": {
+      "gap_sets": 53867,
+      "first": 16287,
+      "all_centers": 4095,
+      "bounded": 803,
+      "exterior": 11
+    },
+    "all_gdj": true
+  },
+  "small/sieve.py --quick": {
+    "verified": true,
+    "start": 3,
+    "stop": 13,
+    "totals": {
+      "orbits": 27115,
+      "gap_sets": 53867,
+      "total": 89662842753,
+      "first": 16287,
+      "all_centers": 4095,
+      "bounded": 803,
+      "exterior": 11
+    },
+    "all_gdj": true
+  },
+  "strip/weights.py": {
+    "window_bounds": [
+      {
+        "radius": 3,
+        "interval": [
+          5,
+          15
+        ],
+        "finite_cases": 11,
+        "min_slack": "67108864/152108775",
+        "max_cost": "7/40",
+        "large_costs": {
+          "(3, 2)": "3/35"
+        }
+      },
+      {
+        "radius": 4,
+        "interval": [
+          6,
+          29
+        ],
+        "finite_cases": 24,
+        "min_slack": "128/945",
+        "max_cost": "34710/40453",
+        "large_costs": {
+          "(4, 3)": "43/203"
+        }
+      },
+      {
+        "radius": 5,
+        "interval": [
+          12,
+          47
+        ],
+        "finite_cases": 36,
+        "min_slack": "413696/14549535",
+        "max_cost": "33552968/37401315",
+        "large_costs": {
+          "(5, 4)": "389/1029",
+          "(5, 2)": "1/49",
+          "(4, 2)": "7/103"
+        }
+      },
+      {
+        "radius": 6,
+        "interval": [
+          22,
+          69
+        ],
+        "finite_cases": 48,
+        "min_slack": "274740467990528/6845630929362225",
+        "max_cost": "4802844236748/4838349240439",
+        "large_costs": {
+          "(6, 5)": "709/1221",
+          "(6, 3)": "17/273",
+          "(5, 3)": "13/77"
+        }
+      }
+    ],
+    "first_return_range": [
+      8,
+      21
+    ],
+    "first_return_max": "2331/3200"
+  },
+  "strip/quintic.py": [
+    {
+      "radius": 3,
+      "interval": [
+        3,
+        4
+      ],
+      "min_pivot": "2044521721/384000000",
+      "min_gap": "12947549731/512000000",
+      "pivot_count": 1
+    },
+    {
+      "radius": 4,
+      "interval": [
+        4,
+        5
+      ],
+      "min_pivot": "964164030250779/1095617631769600000",
+      "min_gap": "1533435962887/286720000000",
+      "pivot_count": 2
+    },
+    {
+      "radius": 5,
+      "interval": [
+        7,
+        11
+      ],
+      "min_pivot": "321224409934613923491/12862345817939541781250",
+      "min_gap": "4900219229911/1513881600000",
+      "pivot_count": 5
+    },
+    {
+      "radius": 6,
+      "interval": [
+        13,
+        21
+      ],
+      "min_pivot": "89143926795001243/124702904048000000",
+      "min_gap": "812152444670739853/30512586424320000000",
+      "pivot_count": 8
+    }
+  ],
+  "strip/crosscheck.py": {
+    "cases": 141,
+    "monomials": 7885,
+    "principal_minors": 742
+  },
+  "central/cross_tree.py": {
+    "roots": 829,
+    "terminal patterns": 2817,
+    "local completions with fixed root": 449912
+  },
+  "block/verify.py": [
+    {
+      "j": 1,
+      "r9_min": "0",
+      "negative_tail_coefficients": 6,
+      "positive_coefficients": 18,
+      "least_coefficient": "1669119521/766846080",
+      "vertex_checks": 18
+    },
+    {
+      "j": 1,
+      "r9_min": "1/2",
+      "negative_tail_coefficients": 6,
+      "positive_coefficients": 18,
+      "least_coefficient": "702249049/41385344",
+      "vertex_checks": 18
+    },
+    {
+      "j": 2,
+      "r9_min": "free",
+      "negative_tail_coefficients": 6,
+      "positive_coefficients": 19,
+      "least_coefficient": "677384699861/10291881600",
+      "vertex_checks": 19
+    },
+    {
+      "j": 3,
+      "r9_min": "free",
+      "negative_tail_coefficients": 6,
+      "positive_coefficients": 20,
+      "least_coefficient": "2292935263/1002798720",
+      "vertex_checks": 20
+    },
+    {
+      "j": 4,
+      "r9_min": "free",
+      "negative_tail_coefficients": 6,
+      "positive_coefficients": 21,
+      "least_coefficient": "25951973/1441440",
+      "vertex_checks": 21
+    }
+  ],
+  "length/crosscheck.py": {
+    "linear": 2569,
+    "windows": 832,
+    "pole": 1083,
+    "prefix": 26,
+    "binary": 7
+  }
+}

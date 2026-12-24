@@ -2,7 +2,9 @@
 
 [中文导读](README.zh-CN.md) · [Main paper](pdf/quantum-even-classification.pdf) · [Checks](verify.py)
 
-**Research drafts for scrutiny, 16 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The four drafts are parts of one project.
+**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The five drafts are parts of one project.
+
+**New in this update.** The [four-gap draft](pdf/quantum-four-missing-weights.pdf) treats arbitrary assignments of the two answers. For example, on 14 bits with 11 promised weights, five exact queries suffice only if the four omitted weights are 5, 6, 8 and 9 and the task is to distinguish weight 7 from the other promised weights. Section 2 gives a median constraint valid for any number of omitted weights.
 
 Suppose the answer depends only on how many of the input bits are 1. For a 12-bit input with every weight specified, which nonconstant yes/no problems can a quantum algorithm solve with certainty in six queries?
 
@@ -19,7 +21,7 @@ Our proposed classification gives six sets of accepted weights, together with th
 
 The general lower bound is prior work. See [Ye et al.](https://arxiv.org/abs/2612.12924) for the layer bound and the single accepting layer case, and [Xu et al.](https://arxiv.org/abs/2612.09507) for the minimum over total symmetric functions. This project asks which functions attain equality.
 
-## Four cases with the same number of specified weights
+## Five cases with the same number of specified weights
 
 Fix an integer $T\ge 1$. Require a nonconstant answer on exactly $2T+1$ whole Hamming layers. The other weights are outside the promise. Only oracle calls are counted. Each statement below is a claim of the linked draft.
 
@@ -29,8 +31,9 @@ Fix an integer $T\ge 1$. Require a nonconstant answer on exactly $2T+1$ whole Ha
 | $2T+1$ | Never. Omitting any one layer still requires at least $T+1$ queries. | [Paper](pdf/quantum-one-missing-weight.pdf) · [TeX](quantum_even_20261213/supplement/main.tex) |
 | $2T+2$ | Omit the two neighbors of the middle weight. Up to complement, accept the middle weight alone, or, on six bits only, accept 1 and 5. | [Paper](pdf/quantum-two-missing-weights.pdf) · [TeX](quantum_twogap_20261213/review/main.tex) |
 | $2T+3$ | Never. The lower bound $T+1$ is attained for some promises. | [Paper](pdf/quantum-three-missing-weights.pdf) · [TeX](quantum_threegap_20261213/review/main.tex) |
+| $2T+4$ | Omit the two weights on each side closest to the middle. Up to complement, accept the middle weight alone. | [Paper](pdf/quantum-four-missing-weights.pdf) · [TeX](quantum_fourgap_20261213/review/main.tex) |
 
-The first two arguments are analytic. The last two also depend on finite case coverage and exact arithmetic certificates. The first PDF starts with a Chinese guide followed by the English proof. The remaining PDFs are in English. Dated folders preserve supporting notes and earlier calculations. The four linked papers state the current claims. The general classification for four or more omitted layers remains open here.
+The first two arguments are analytic. The last three also depend on finite case coverage and exact arithmetic certificates. The first PDF starts with a Chinese guide followed by the English proof. The remaining PDFs are in English. Dated folders preserve supporting notes and earlier calculations. The five linked papers state the current claims. The general classification for five or more omitted layers remains open here.
 
 ## Reproduce the checks
 
@@ -40,6 +43,6 @@ With Python 3.12, from the root of an unmodified checkout, run
 python -I -B -X utf8 verify.py
 ```
 
-The four replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
+The five replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
 
-For a concrete attempt to refute the work, give a function outside the displayed family with an exact $T$-query algorithm, a failed construction inside the family, or a missed branch in the [two-gap](quantum_twogap_20261213/interior/coverage.py) or [three-gap](quantum_threegap_20261213/central/branches.py) proofs.
+For a concrete attempt to refute the work, give a function outside the displayed family with an exact $T$-query algorithm, a failed construction inside the family, or a missed branch in the [two-gap](quantum_twogap_20261213/interior/coverage.py), [three-gap](quantum_threegap_20261213/central/branches.py) or [four-gap](quantum_fourgap_20261213/central/coverage.py) proofs.
