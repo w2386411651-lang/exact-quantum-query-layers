@@ -4,6 +4,8 @@
 
 **Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The eight drafts are parts of one project.
 
+**Supplement to the linear-length preview.** For incomplete promises with two through six minority layers, the draft rules out equality except for the known six-bit, two-query example. The [new arguments](minority-1-6/README.md) exclude additional examples with two or three minority layers. [Run the three additional checks](minority-1-6/verify_small.py) separately from the eight earlier suites.
+
 **Six queries and thirteen weights.** This [draft](linear-layers/thirteen/proof.md) classifies the equality cases for every input length. For more than twelve bits the only possibility, up to exchanging labels, has even length and distinguishes the middle weight from the outermost six weights at each end. Related arguments exclude minority counts 4, 5 and 6 on every incomplete promise with $2T+1$ specified layers at budget $T$.
 
 **Reflection at linear length.** For $n\ge 2^{38}T$, equality forces reflection and alternation after removing the outer runs. In the range $2^{38}T\le n\le2T^q$ with fixed $q\ge1$, only finitely many examples have at least two layers of each label, even as $T$ grows. The constant is large and the old quadratic threshold is smaller for $T<2^{37}$. The unrestricted classification remains open.

@@ -2,6 +2,8 @@
 
 本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。前五份研究稿处理相邻的五种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
 
+**补记。** 存在免答层，且少数答案占两至六层时，只有六位输入、两次查询的已知例外能刚好达到下界。详见[一至六层分类](minority-1-6/README.md)。另行运行[复核程序](minority-1-6/verify_small.py)可检查三组新增计算。
+
 **六次查询与 13 个指定层。** 超过 12 位时，只有偶数长度可能刚好用六次。此时只能把正中间那层与两端各六层区分开。另给出适用于任意查询次数的反射定理，将充分条件改进到线性增长阶。常数较大，实际使用时可与原来的二次界取较小者。
 
 [三道题的例子](linear-layers/README.md) · [英文短稿](linear-layers/linear-length.pdf) · [13 层证明](linear-layers/thirteen/proof.md) · [一般长度证明](linear-layers/phase/linear.md) · [复核入口](linear-layers/verify.py) · [另一个版本的末次查询引理](https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/signed-moment-20261224/signed-moment/parity.md)
