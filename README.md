@@ -2,9 +2,15 @@
 
 [中文导读](README.zh-CN.md) · [Main paper](pdf/quantum-even-classification.pdf) · [Checks](verify.py)
 
-**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The five drafts are parts of one project.
+**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The six drafts are parts of one project.
 
-**New in this update.** The [four-gap draft](pdf/quantum-four-missing-weights.pdf) treats arbitrary assignments of the two answers. For example, on 14 bits with 11 promised weights, five exact queries suffice only if the four omitted weights are 5, 6, 8 and 9 and the task is to distinguish weight 7 from the other promised weights. Section 2 gives a median constraint valid for any number of omitted weights.
+**Long inputs (v0.3.0).** On 200 bits, a nonconstant symmetric promise with 21 specified weights can take as few as ten exact queries. On 201 bits, every such promise needs at least eleven, and eleven suffice for some promises.
+
+Our [analytic proof](pdf/quantum-long-inputs.pdf) covers $n\ge 2T^2$ with exactly $2T+1$ specified weights. If $T$ queries suffice, both label sets are invariant under $k\mapsto n-k$, forcing even $n$. For fixed $n,T$ and minority size $v$ there is at most one candidate up to label exchange. Reflection alone does not imply an exact algorithm. The proof also excludes $v=T\ge2$. Two [additional](quantum_long_20261224/reciprocal.md) [notes](quantum_long_20261224/three/proof.md) exclude $v=2$ and $v=3$, the latter with exact arithmetic checks. This leaves only the generalized Deutsch–Jozsa case for $T\le4$ in this length range.
+
+[TeX](quantum_long_20261224/long-input.tex) · [Chinese proof and arithmetic extensions](quantum_long_20261224/long.md) · [New checks](quantum_long_20261224/replay.py)
+
+**Four missing layers (v0.2.0).** The [four-gap draft](pdf/quantum-four-missing-weights.pdf) treats arbitrary assignments of the two answers. For example, on 14 bits with 11 promised weights, five exact queries suffice only if the four omitted weights are 5, 6, 8 and 9 and the task is to distinguish weight 7 from the other promised weights. Section 2 gives a median constraint valid for any number of omitted weights.
 
 Suppose the answer depends only on how many of the input bits are 1. For a 12-bit input with every weight specified, which nonconstant yes/no problems can a quantum algorithm solve with certainty in six queries?
 
@@ -33,7 +39,7 @@ Fix an integer $T\ge 1$. Require a nonconstant answer on exactly $2T+1$ whole Ha
 | $2T+3$ | Never. The lower bound $T+1$ is attained for some promises. | [Paper](pdf/quantum-three-missing-weights.pdf) · [TeX](quantum_threegap_20261213/review/main.tex) |
 | $2T+4$ | Omit the two weights on each side closest to the middle. Up to complement, accept the middle weight alone. | [Paper](pdf/quantum-four-missing-weights.pdf) · [TeX](quantum_fourgap_20261213/review/main.tex) |
 
-The first two arguments are analytic. The last three also depend on finite case coverage and exact arithmetic certificates. The first PDF starts with a Chinese guide followed by the English proof. The remaining PDFs are in English. Dated folders preserve supporting notes and earlier calculations. The five linked papers state the current claims. The general classification for five or more omitted layers remains open here.
+The first two arguments are analytic. The last three also depend on finite case coverage and exact arithmetic certificates. The first PDF starts with a Chinese guide followed by the English proof. The remaining PDFs are in English. Dated folders preserve supporting notes and earlier calculations. The five papers in the table state the current claims. The full classification for arbitrary numbers of omitted layers remains open here.
 
 ## Reproduce the checks
 
@@ -43,6 +49,6 @@ With Python 3.12, from the root of an unmodified checkout, run
 python -I -B -X utf8 verify.py
 ```
 
-The five replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
+The six replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
 
 For a concrete attempt to refute the work, give a function outside the displayed family with an exact $T$-query algorithm, a failed construction inside the family, or a missed branch in the [two-gap](quantum_twogap_20261213/interior/coverage.py), [three-gap](quantum_threegap_20261213/central/branches.py) or [four-gap](quantum_fourgap_20261213/central/coverage.py) proofs.

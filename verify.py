@@ -21,8 +21,9 @@ if __name__ == "__main__":
         "quantum_twogap_20261213/replay.py",
         "quantum_threegap_20261213/replay.py",
         "quantum_fourgap_20261213/replay.py",
+        "quantum_long_20261224/replay.py",
     ]:
         print(f"Running {replay}", flush=True)
         subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", replay],
                        cwd=ROOT, check=True)
-    print("All five replays passed.")
+    print("All six replays passed.")

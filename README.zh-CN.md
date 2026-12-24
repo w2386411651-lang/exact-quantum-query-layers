@@ -1,8 +1,12 @@
 # 对称布尔函数的精确量子查询
 
-本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。五份研究稿处理相邻的五种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
+本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。前五份研究稿处理相邻的五种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
 
-2026 年 12 月 24 日新增[四缺层分类](quantum_fourgap_20261213/四缺层.md)。例如，14 位输入的 15 个重量中指定 11 个，若要 5 次查询保证答对，只能免答 5、6、8、9，区分重量 7 和其他指定重量。另给出适用于任意免答层数的[中位层引理](quantum_fourgap_20261213/central/proof.md)。
+[长输入定理](quantum_long_20261224/long.md) · [英文证明](pdf/quantum-long-inputs.pdf) · [源码](quantum_long_20261224/long-input.tex)
+
+**v0.3.0** 新增长输入的反射定理。若 $n\ge 2T^2$，在 $2T+1$ 个指定重量上恰用 $T$ 次查询精确作答，两个答案的重量集合都必须关于中心对称。因此 $n$ 必为偶数。例如在 21 个指定重量上，200 位输入最少 10 次，201 位最少 11 次。这里取所有非恒定承诺表的最小值。另附[两个少数层的整数引理](quantum_long_20261224/reciprocal.md)与[三个少数层的排除证明](quantum_long_20261224/three/proof.md)。
+
+**v0.2.0** 新增[四缺层分类](quantum_fourgap_20261213/四缺层.md)。例如，14 位输入的 15 个重量中指定 11 个，若要 5 次查询保证答对，只能免答 5、6、8、9，区分重量 7 和其他指定重量。另给出适用于任意免答层数的[中位层引理](quantum_fourgap_20261213/central/proof.md)。
 
 | 输入长度 | 取等情况 | 中文说明 | 英文证明 |
 |---|---|---|---|
@@ -14,7 +18,7 @@
 
 前两份稿件采用解析证明。后三份采用计算机辅助证明，分支覆盖和精确有理数证书是证明的一部分。五缺层及以上的一般取等函数分类仍待研究。各篇的结论应在其假设范围内理解。
 
-运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算五组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
+运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算六组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
 
 ~~~text
 python -I -B -X utf8 quantum_even_20261213/replay.py
@@ -22,6 +26,7 @@ python -I -B -X utf8 quantum_even_20261213/supplement/replay.py
 python -I -B -X utf8 quantum_twogap_20261213/replay.py
 python -I -B -X utf8 quantum_threegap_20261213/replay.py
 python -I -B -X utf8 quantum_fourgap_20261213/replay.py
+python -I -B -X utf8 quantum_long_20261224/replay.py
 ~~~
 
 归档完整性可依据 SHA256SUMS.txt 核对。可选的 interior/search.py 和 central/generate.py 会覆盖相应证书，需要 NumPy 和 SciPy，宜仅在副本中使用。英文证明的 main.tex 位于各自 review 或 supplement 子目录，排版使用 Tectonic 和 Latin Modern 字体。guide.py 用于在原 Windows 工作区中给首篇拼接中文导读。

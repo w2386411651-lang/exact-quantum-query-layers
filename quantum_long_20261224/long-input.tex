@@ -1,0 +1,286 @@
+\input{preamble}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A parity obstruction for exact quantum\\[3pt]queries on long inputs}\\[9pt]
+{\small Research draft for verification \quad $\cdot$ \quad 24 December 2026}
+\end{center}
+
+\begin{abstract}
+Can a quantum algorithm distinguish two labels with certainty on
+$2T+1$ promised Hamming weights using only $T$ queries?
+We prove that when $n\ge 2T^2$, both label sets must be invariant
+under $k\mapsto n-k$. In particular, the input length must be even.
+For each minority count we obtain at most one possible pair of
+label sets up to exchanging labels. We fix some input bits
+to turn clusters of opposite labels into roots of a low-degree
+overlap polynomial near an endpoint. This eliminates terms in two
+symmetric sums of squares. Weighted polynomial approximation
+then forces reflection symmetry.
+\end{abstract}
+
+\section{Problem and result}
+
+A promise specifies a set of weights in $\{0,\ldots,n\}$. It includes
+\emph{every} bit string of each specified weight and assigns one label
+to each weight. Both labels must occur. We count calls to the standard
+quantum input oracle and require zero error on the promise.
+Let $C(n,N)$ be the minimum of the exact query complexity over all
+such problems with exactly $N$ specified weights.
+
+The lower bound $\lfloor N/2\rfloor$ is known \cite{Ye,Xu}.
+Ye et al.\ ask about the equality cases and characterize the case of a
+single minority weight \cite[Sec.~5 and main results]{Ye}.
+We address the equality question for long inputs.
+
+\begin{thm}\label{main}
+Let $T,n$ be positive integers with $n\ge2T^2$, and let $N=2T+1$. Suppose $T$ queries suffice.
+Name the minority label 1 and let it occur on $v$ weights. Put
+$d=T+1-v$ and
+\[
+ E_d=\{0,\ldots,d-1\}\cup\{n-d+1,\ldots,n\}.
+\]
+The zero weights are $E_d\cup B$ and the one weights are $A$, where
+$|B|=v-1$ and $A,B$ strictly interlace, beginning and ending with $A$.
+Both sets are invariant under $k\mapsto n-k$. Thus $n$ is even,
+and the center belongs to $A$ for odd $v$ and to $B$ for even $v$.
+For fixed $n,T,v$ there is at most one such problem attaining equality,
+up to label exchange.
+\end{thm}
+
+\begin{cor}\label{minimum}
+For $2\le N\le n+1$, if $n\ge (N-1)^2/2$, or $n$ is even, or $N$ is even,
+\[
+ C(n,N)=\lfloor N/2\rfloor+\mathbf 1\{n\text{ and }N\text{ are both odd}\}.
+\]
+In particular $C(200,21)=10$ and $C(201,21)=11$.
+\end{cor}
+
+\begin{proof}
+Only the odd--odd improvement needs Theorem~\ref{main}.
+For the upper bound let $t$ be the displayed value, and use the
+least even length $L\ge n$. The generalized Deutsch--Jozsa construction
+\cite{Ye} separates $L/2$ from $0,\ldots,t-1$ and $L-t+1,\ldots,L$
+in $t\le L/2$ queries. If $L=n+1$, fix the last bit to zero.
+This costs no extra query and loses only weight $L$.
+Keep the center and any $N-1$ remaining outer weights.
+\end{proof}
+
+\newpage
+\section{An obstruction near either end}
+
+We use an anchor weight $i$ that is promised. Fix $i$ particular bits
+to one. The remaining $L=n-i$ bits form a smaller input, with no
+increase in query count. Known positions can be simulated using a
+dummy query address and input-independent gates. Thus a promised
+weight $i+k$ becomes free weight $k$. Complementing all input bits
+before this restriction gives the same argument at the other end.
+
+\begin{lem}\label{bounds}
+Suppose $T\ge2$, $n\ge2T^2$ and $r\ge1$ is an integer.
+If $r=1$ let $0\le i\le T-1$, and if $r\ge2$ let $0\le i\le T-3$.
+No exact $T$-query algorithm can give the opposite label to that of
+$i$ at $r$ distinct promised weights in $\{i+1,\ldots,i+2r-1\}$.
+\end{lem}
+
+\begin{proof}
+We may purify the algorithm and keep every workspace register.
+For $r=1$ it must distinguish the all-zero free input from each
+input with one marked free address. Symmetrize the algorithm by a
+uniform superposition of permutations of the free addresses, keeping
+the permutation register. On the zero input the query probability
+of any particular free address is at most $1/L$ at every query.
+
+Measure the angle between unit vectors $u,v$ by
+$\arccos|\langle u,v\rangle|$, which obeys the triangle inequality
+and is unchanged by common unitaries. Comparing the zero and marked
+computations, a query increases this angle by at most the angle
+between the two oracles applied to the same zero-input state.
+Indeed, insert the marked oracle applied to that state as an
+intermediate vector. The two oracles differ only on the marked
+address. Their resulting overlap has real part at least $1-2/L$.
+Exactness requires orthogonal final states, so
+\[
+ \pi/2\le 2T\arcsin(1/\sqrt L).
+\]
+But $L\ge2T^2-T+1\ge7T^2/4$ and, by concavity of sine on
+$[0,\pi/8]$,
+$T\sin(\pi/(4T))\ge2\sin(\pi/8)>2/\sqrt7$.
+This is a contradiction.
+
+For $r\ge2$ we have $T\ge3$ and $L\ge 2T^2-T+3\ge23T^2/12$.
+Write $\psi_z$ for the final state on free input $z$ and define
+\[
+ F(k)=\mathop{\mathrm{avg}}_{|z|=k}
+ \operatorname{Re}\langle\psi_{0^L},\psi_z\rangle .
+\]
+Each query increases the degree of the amplitudes by at most one.
+On Boolean inputs powers reduce to multilinear monomials, and each
+monomial of degree $j$ averages to $\binom{k}{j}/\binom Lj$.
+Thus $F$ is a real polynomial of degree at most $T$. It has
+$F(0)=1$, $|F(k)|\le1$ at each integer in $[0,L]$, and $r$ distinct
+roots in $\{1,\ldots,2r-1\}$ by exactness. In particular $r\le T$.
+
+Let $M=\|F\|_{\infty,[0,L]}$, $\kappa=4T^2/L\le48/23$.
+The higher Markov inequality \cite{M} gives, for $1\le q\le T$,
+\[
+ \frac{\|F^{(q)}\|_\infty}{q!}
+ \le M\left(\frac2L\right)^q
+       \frac{\prod_{j=0}^{q-1}(T^2-j^2)}{q!(2q-1)!!}
+ \le M\frac{\kappa^q}{(2q)!}.
+\]
+If $M>1$, the derivative vanishes at an interior extremum of
+magnitude $M$. Taylor expansion to a nearest integer then yields
+$M\le1+\|F''\|_\infty/8\le1+M\kappa^2/96$.
+In either case $M\le(1-\kappa^2/96)^{-1}\le529/505$.
+
+\newpage
+If $r\ge3$, interpolation at the $r$ roots with remainder gives
+\[
+ 1=F(0)\le M\frac{\kappa^r}{(2r)!}
+              \frac{(2r-1)!}{(r-1)!}
+   =M\frac{\kappa^r}{2\cdot r!}<1.
+\]
+The bound is below one at $r=3$ and successive ratios are at most
+$12/23$. For $r=2$ interpolate also at $7\le L$.
+If $u,v$ are the two roots in $\{1,2,3\}$, then
+\[
+ 1\le |F(7)|\frac{uv}{(7-u)(7-v)}
+        +M\frac{\kappa^3}{6!}\,7uv
+ \le\frac{3}{10}+\frac{529}{505}\left(\frac{48}{23}\right)^3
+           \frac{42}{720}<1 .
+\]
+The extra node is needed because the direct two-root estimate
+would exceed one.
+\end{proof}
+
+\section{Eliminating terms in the two output probabilities}
+
+Write $P$ for the probability of label 1 averaged over each weight
+and $R$ for the analogous probability of label 0. In a purified
+algorithm final amplitudes have degree at most $T$ in the input
+bits. Separating real and imaginary parts and averaging their
+squares gives the symmetric sum-of-squares representation
+\cite[Theorem 2.4]{Lee}
+\[
+ P(x)=\sum_{j=0}^T w_j(x)P_j(x),\qquad
+ R(x)=\sum_{j=0}^T w_j(x)R_j(x),\qquad
+ w_j(x)=\prod_{i=0}^{j-1}(x-i)(n-x-i).
+\]
+Each $P_j,R_j$ is a sum of squares of real polynomials of degree at
+most $T-j$. Since $2T\le n$, $P+R=1$ as polynomials.
+At a grid point $k$ with $j\le k\le n-j$ the weight $w_j(k)$ is
+positive. All other terms are nonnegative there. A zero of $P$ or
+$R$ in that range therefore forces a root of every corresponding
+squared polynomial at level $j$.
+
+There are $T+d$ zero labels. For $j<d$, at least $T+d-2j>T-j$
+of them are in $[j,n-j]$, so $P_j=0$. Thus $P=0$ on $E_d$.
+Each such point must be promised by \cite[Lemma 3.1]{Ye}.
+Indeed, one extra deterministic weight would give $2T+2$ of them.
+Call the remaining $v-1$ zero labels $B$. The first and last runs
+of zeros in the ordered promise both have length $d$.
+To see this, write their lengths as $\ell_-,\ell_+\ge d$.
+Since the span is $n$, \cite[Theorem 3.8]{Xu} gives
+\[
+ T\ge\min\{v+\min(\ell_-,\ell_+)-1+\mathbf 1\{\ell_-\ne\ell_+\},
+              \lfloor n/2\rfloor+1\}.
+\]
+Hence every element of $B$ lies strictly between $\min A$ and $\max A$.
+
+Suppose $T\ge2$. For $j=d+h\le T$ with $h\ge1$, call $[d,d+h-1]$
+and its reflection the two strips. They are disjoint from $E_d$.
+A nonzero squared polynomial at level $j$ can have at most
+$T-j=v-1-h$ distinct roots in $[j,n-j]$.
+
+\paragraph{The terms of $R$.}
+We have $R_d=0$, since all $v$ roots of $R$ from $A$ are in
+$[d,n-d]$ and $T-d=v-1$. If $R_{d+h}\ne0$, then at least $h+1$
+of these roots must lie in the strips. Reflect the input if needed
+so that the left strip contains at least $r=\lceil(h+1)/2\rceil$.
+Use $i=d-1$ as the anchor of label 0. The selected opposite weights
+are at distances at most $h\le2r-1$. Also $i\le T-h-1$, which
+is at most $T-3$ for $r\ge2$. This contradicts Lemma~\ref{bounds}.
+
+\paragraph{The terms of $P$.}
+If $P_{d+h}\ne0$, at least $h$ of the $v-1$ roots from $B$ are
+in the strips. Arrange for $r=\lceil h/2\rceil$ of them to lie in the
+left strip. Now use $i=\min A$ as anchor. All these $r$ zero labels
+exceed $i$. Since $i\ge d$, they are at distances at most
+$h-1\le2r-1$. Moreover $i\le d+h-1-r\le T-1-r$.
+Again Lemma~\ref{bounds} rules this out.
+
+For $T=1$ the root counts alone give $v=d=1$ and $P_0=R_1=0$,
+so the same conclusions hold without the lemma.
+\newpage
+\section{Uniqueness and reflection}
+
+The $v-1$ roots of $B$ force each polynomial squared in $P_d$
+to be a multiple of the same monic polynomial $D_B$ of degree $v-1$.
+We have shown that
+\[
+ P=\lambda w_d D_B^2,\quad
+ D_B(x)=\prod_{b\in B}(x-b),\quad \lambda>0,\qquad
+ 1-P=\sum_{j<d}w_j R_j .
+\]
+On the entire real interval $I=[d-1,n-d+1]$ all weights on the
+right are nonnegative. Thus $0\le P\le1$ on $I$, including between
+grid points. The zeros of $P$ on $I$ are the endpoints and $B$.
+In each of the $v$ intervening intervals $\log P$ has strictly
+negative second derivative, by the displayed factorization.
+Each interval contains at most one point where $P=1$. As there
+are $v$ points of $A$, each interval contains exactly one and
+these are all the points at height one. This proves interlacing.
+
+The polynomial $D_B$ uniquely minimizes $\|\sqrt{w_d}\,D\|_{\infty,I}$
+over monic polynomials $D$ of degree $v-1$.
+Indeed, take any such $D$ whose norm does not exceed that of $D_B$.
+At every $a\in A$ we have $|D(a)|\le|D_B(a)|$.
+By interlacing, $D_B(a)$ and $\prod_{a'\in A\setminus\{a\}}(a-a')$
+have the same sign. The leading coefficient identity for interpolation
+on $A$ gives
+\[
+ 0=\sum_{a\in A}\frac{D_B(a)-D(a)}
+                       {\prod_{a'\in A\setminus\{a\}}(a-a')}.
+\]
+All summands are nonnegative, so $D=D_B$.
+In particular taking $D(x)=(-1)^{v-1}D_B(n-x)$ proves reflection
+of $B$ and hence of $P$ and $A$. The unique minimizer fixes $B$,
+the norm fixes $\lambda$ and the unit maxima fix $A$.
+An odd number of promised points forces a fixed point under reflection.
+This completes the proof of Theorem~\ref{main}.
+
+\paragraph{A further exclusion.}
+If $d=1$ and $v=T\ge2$, use $z=2x/n-1=\cos\theta$.
+The monic minimizer is proportional to the Chebyshev polynomial
+$U_{v-1}(z)$, since $\sin\theta\,U_{v-1}(\cos\theta)=\sin(v\theta)$
+has $v$ alternating unit extrema. The preceding interpolation
+argument applies to those extrema as well. Thus a promised weight
+would require $z=\cos(\pi/(2v))$. But $2z$ is a sum of two roots
+of unity and hence an algebraic integer strictly between one and two.
+It cannot be rational.
+
+\paragraph{Scope.}
+The threshold $2T^2$ is sufficient. We have not shown it is sharp.
+For even $n$, integer roots and maxima are necessary and may still
+fail to correspond to an exact algorithm. The result does not classify
+all shorter promises. OpenAI Codex developed the argument, checks and
+text. The draft has not undergone independent human review. No claim
+of priority is made.
+
+\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{M} V.~Markov. Higher derivative inequality (1892).
+See the \href{https://encyclopediaofmath.org/wiki/Markov-Bernstein-type_inequalities}
+{Encyclopedia of Mathematics, \emph{Markov--Bernstein-type inequalities}}.
+\bibitem{Xu} G.~Xu, S.~Xue, H.~Zhang and M.~Wu.
+Estimating exact quantum query complexity: Bounds and NP-hardness.
+\arx{2612.09507}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\end{thebibliography}
+\end{document}
