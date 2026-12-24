@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A signed moment identity for exact quantum queries}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\real}{\mathbb R}
+\newcommand{\poly}{\mathbb R[z]}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\linespread{1.075}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=9000\clubpenalty=9000
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text;"}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\makeatletter
+\def\ps@draft{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small Exact quantum queries\hfil\textit{Research draft}\qquad\thepage}
+  \let\@evenhead\@oddhead}
+\makeatother
+\ifdefined\overlayheaders\pagestyle{empty}\else\pagestyle{draft}\fi
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A signed moment identity for\\[3pt]exact quantum queries}\\[10pt]
+{\small Research draft for independent review \quad $\cdot$ \quad 24 December 2026}
+\end{center}
+
+\begin{abstract}
+Suppose a quantum algorithm uses $T$ queries and is exact on $2T+1$
+complete Hamming layers of the Boolean cube. Give each promised weight
+a sign according to its answer. We show that the signed sum of the
+weights, measured from the center of the cube, vanishes. This forces
+the input length to be even. We obtain the minimum exact query
+complexity for every input length and every number of promised layers,
+where both the domain and the nonconstant labels are free to vary.
+The key step reverses the last query on a component whose squared norm
+must have degree exactly $2T$.
+\end{abstract}
+
+\section{The statement}
+
+Write $w=|x|$ for the number of ones in $x\in\{0,1\}^n$. A promise
+specifies a set $S\subseteq\{0,\ldots,n\}$ and a nonconstant map
+$f:S\to\{0,1\}$. The algorithm must return $f(w)$ with certainty on
+every input of weight $w\in S$. We use the standard bit query model.
+
+\begin{thm}[Signed first moment]\label{main}
+If $f$ is nonconstant, $|S|=2T+1$ and $T$ queries suffice, then
+\begin{equation}
+             \boxed{\displaystyle\sum_{w\in S}(-1)^{f(w)}(2w-n)=0.}
+             \label{moment}
+\end{equation}
+In particular $n$ is even.
+\end{thm}
+
+Indeed, if $n$ is odd, the left side is a sum of an odd number of odd
+integers. Let $C(n,N)$ minimize the exact cost over all such promises
+with $|S|=N$, including the choice of $f$.
+\begin{cor}\label{min}
+For $2\le N\le n+1$,
+\[
+ C(n,N)=\lfloor N/2\rfloor+\one_{\{n\text{ odd and }N\text{ odd}\}} .
+\]
+\end{cor}
+For instance, the easiest nonconstant task on eleven layers costs five
+queries on fourteen bits and six on fifteen bits. Both rows below allow all nonconstant labelings in the minimization.
+\begin{center}
+\begin{tabular}{rrrll}
+\toprule
+$n$ & $N$ & $C(n,N)$ & Answer one & Answer zero\\
+\midrule
+14 & 11 & 5 & 7 & $0,\ldots,4$ and $10,\ldots,14$\\
+15 & 11 & 6 & 8 & $0,\ldots,5$ and $11,\ldots,14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ye et al.~\cite{Ye} and Xu et al.~\cite{Xu} established the general
+$\lfloor N/2\rfloor$ bound. Ye et al.\ classified equality for a single
+accepting layer and asked for the full classification. Our identity
+applies to arbitrary label counts. The even-length classification of
+individual promises remains open in this draft.
+
+\newpage
+\section{Low degree on a layer}
+
+We record the needed slice facts, including degree preservation with a
+distinguished coordinate. They are related to the symmetric
+sum-of-squares decomposition of Blekherman \cite{Lee}. All functions
+on a Boolean cube are represented by multilinear polynomials. We
+work componentwise for vector-valued functions.
+
+On each weight-$w$ layer in $p$ bits, use the uniform inner product.
+Let $W_s$ consist of restrictions of polynomials of degree at most $s$,
+put $W_{-1}=0$, and write $H_s=W_s\ominus W_{s-1}$. For $s$ disjoint
+ordered pairs $\cP=((a_1,b_1),\ldots,(a_s,b_s))$ put
+\[
+ D_{\cP}(x)=\prod_{\ell=1}^s(x_{a_\ell}-x_{b_\ell}).
+\]
+An empty product is one. The orthogonal projection onto $W_s$,
+applied separately on every layer, is denoted by $\cL_s^{(p)}$.
+
+\begin{lem}\label{slice}
+The $D_{\cP}$ span $H_s$, and $H_s=0$ for $s>\min(w,p-w)$.
+Projection $\cL_s^{(p)}$ preserves every upper bound on total degree,
+even in the presence of further variables left untouched.
+\end{lem}
+\begin{proof}
+A monomial of degree less than $s$ misses a pair, so swapping its two
+positions proves orthogonality. Point indicators on the layer have
+degree at most $\min(w,p-w)$ by specifying either all the ones or all
+the zeros. Thus take $s\le\min(w,p-w)$.
+
+To reduce a degree-$s$ monomial modulo $W_{s-1}$, suppose we have
+already extracted a product $D$ of $\ell<s$ differences. Write the
+remaining monomial as $x_a X$ on unused positions, with
+$h=\deg X=s-\ell-1$. On the support of $D$ the unused positions
+sum to $w-\ell$. Consequently
+\[
+ (p-2\ell-h)D x_a X=(w-\ell-h)DX+
+ \sum_{b\text{ unused},\,b\notin\operatorname{supp}X}
+                  D(x_a-x_b)X .
+\]
+Here $\operatorname{supp}X$ is the set of variables in $X$. The left
+coefficient is positive. The first term has lower degree and each
+nonzero summand gains a pair. Iteration proves the spanning claim.
+
+Let $K=\sum_{a<b}(I-(ab))$, with $(ab)$ swapping coordinates. For
+$x_R=\prod_{a\in R}x_a$, $r=|R|$, direct summation on a layer gives
+\[
+ K x_R=r(p+1-r)x_R-(w-r+1)\sum_{a\in R}x_{R\setminus\{a\}} .
+\]
+By self-adjointness $K$ acts on $H_r$ as $r(p+1-r)$. These numbers
+are distinct for $0\le r\le\lfloor p/2\rfloor$. A single polynomial
+in $K$ taking the values $\one_{r\le s}$ on this list gives $\cL_s^{(p)}$
+on every layer. It is a linear combination of coordinate permutations,
+proving the degree statement.
+\end{proof}
+
+\newpage
+\section{A component of forced degree}
+
+For a vector polynomial $\psi$ of degree at most $T$ in $n\ge2T$ bits,
+write $\E_w$ for the layer average. For $s\le T$ and $s\le w\le n-s$ put
+\begin{equation}
+ F_{\cP}(w)=\frac{\E_w[D_{\cP}\psi]}{b_s(w)},\qquad
+ b_s(w)=\E_w D_{\cP}^2=
+ \frac{2^s\fall{w}{s}\fall{n-w}{s}}{\fall{n}{2s}} .
+ \label{avg}
+\end{equation}
+The underline denotes a falling factorial. Conditional on every pair
+being split, its orientation is uniform and the remaining $n-2s$ bits
+have weight $w-s$. The signed average kills a monomial unless it uses
+exactly one index of every pair. A product of $h$ remaining variables
+has average $\fall{w-s}{h}/\fall{n-2s}{h}$. Hence $\deg F_{\cP}\le T-s$.
+
+Applying this observation to another product of $s$ differences shows
+that the Gram matrix of the $D_{\cP}$ divided by $b_s(w)$ is constant.
+Choose a basis with normalized Gram matrix $M_s$ on one supported
+layer. It is a basis on every supported layer. The mean squared norm
+of the $H_s$ projection equals $b_s(w)$ times the quadratic form of
+$M_s^{-1}$ on the corresponding $F_{\cP}(w)$, summed over components.
+This polynomial has degree at most $2T$. It vanishes at unsupported
+integer weights by the factors in $b_s$. If the projected vector is zero
+on a supported layer, this polynomial has a double zero there.
+
+Now let $\psi$ be the pure final state of a $T$-query algorithm, keeping
+all workspace and deferring measurements. Allow an idle address to pad
+queries. Each query increases degree by at most one. Denote the two
+answer projections by $\Pi_0,\Pi_1$. They commute with the layer
+projections. The following argument also covers the general layer bound.
+
+\begin{lem}\label{degree}
+Suppose $n\ge 2T$, an algorithm uses $T$ queries, $T+d$ weights are labeled zero, $d\ge1$, and the nonempty
+set $A$ of weights labeled one has size $v$. Then $d\le T$ and
+$v\le T-d+1$. If $v=T-d+1$, the polynomial
+$G(w)=\E_w\|\cL_{d-1}^{(n)}\psi\|^2$ has degree $2T$.
+\end{lem}
+\begin{proof}
+For $s<d$, $s\le T$, at least $T+d-2s>T-s$ zero-labeled layers
+belong to $[s,n-s]$. Thus $\Pi_1 F_{\cP}$ vanishes identically.
+If $d>T$ this eliminates all of $\Pi_1\psi$. Otherwise
+$L=\cL_{d-1}^{(n)}\psi=\Pi_0 L$. On the outermost $d$ layers at each
+end $L=\psi$, so $G=1$ and $A\subseteq[d,n-d]$. At every $a\in A$,
+$L=0$ and $G$ has a double zero by the preceding Gram formula.
+
+
+With $W(w)=\prod_{h=0}^{d-1}(w-h)(n-h-w)$, the polynomial
+$J=(1-G)/W$ has degree at most $2T-2d$. At the $v$ points of $A$
+it agrees in value and first derivative with $1/W$. On
+$(d-1,n-d+1)$ every even derivative of $1/W$ is strictly positive.
+Indeed each factor $((n/2-h)^2-(w-n/2)^2)^{-1}$ has a convergent
+series in even powers about $n/2$ with positive coefficients.
+Repeated Rolle's theorem applied to the $v$ double zeros of
+$1/W-J$ gives $\deg J\ge2v-2$ (for $v=1$, use $J(a)>0$).
+Thus $v\le T-d+1$, and equality forces $\deg G=2T$.
+\end{proof}
+\newpage
+
+\section{Reversing the last query}
+
+Assume now $|S|=2T+1$, name the minority answer one, and let
+$d=T+1-v$, $j=d-1$. There are $T+d$ zero-labeled weights. By
+Lemma~\ref{degree}, $L=\cL_j^{(n)}\psi$ has mean squared norm of
+degree exactly $2T$. Put $U=\psi-L$.
+
+In the eigenbasis of the response bit a query multiplies the negative
+channel at address $i$ by $1-2x_i$. Conjugate the channel projections
+by the final input-independent unitary. This gives fixed orthogonal
+projections $Q_*,Q_1,\ldots,Q_n$ summing to the identity such that
+\begin{equation}
+        Q_*\psi,\qquad (1-2x_i)Q_i\psi\quad(1\le i\le n)
+            \quad\text{have degree at most }T-1.
+ \label{undo}
+\end{equation}
+The star collects unchanged channels. The $Q_i$ need not commute
+with the answer projections. In detail, let $V$ be the last fixed
+unitary and $R_i$ the phase-channel projection just before the oracle.
+If $\phi$ is the state just before this query, then
+$Q_i=VR_iV^\dagger$ gives
+$(1-2x_i)Q_i\psi=VR_i\phi$. This also covers a controlled query by
+including all inactive channels in $Q_*$.
+
+\begin{lem}\label{bridge}
+For some $i$ and some $j$ pairs $\cP$ avoiding $i$,
+$Q_i F_{\cP}$ is nonzero as a polynomial.
+\end{lem}
+\begin{proof}
+Suppose all were zero. For each $i$ we claim that
+\begin{equation}
+      \cL_{j-1}^{(n-1,\widehat i)}Q_i\psi=Q_i L ,
+ \label{restrict}
+\end{equation}
+where the projection acts on the other bits and leaves $x_i$ alone.
+On a slice with fixed $w$ and $x_i=t$, the vector $Q_i U$ is
+orthogonal to degrees at most $j-1$ in the remaining bits. Indeed,
+multiplying such a test polynomial by $\one_{x_i=t}$ gives degree
+at most $j$ on the original layer.
+
+On that layer $Q_iL$ has a representative of degree at most $j$.
+For any $j$ pairs avoiding $i$ its normalized signed average equals
+$Q_i F_{\cP}=0$. Conditioning also on $x_i=t$ preserves this average
+whenever the pairs can be split. Every surviving monomial uses exactly
+one index per pair and hence no further variable. Its signed conditional mean is just the product of the orientation signs divided by $2^j$, independent of the remaining weight. When splitting is
+impossible the slice has no $H_j$. This proves \eqref{restrict} by
+Lemma~\ref{slice}, also for $j=0$ with the zero projection.
+
+
+The projection in \eqref{restrict} commutes with multiplication by
+$1-2x_i$ and preserves degree bounds. Hence by \eqref{undo} every
+$(1-2x_i)Q_iL$ has degree at most $T-1$, as does
+$Q_*L=\cL_j^{(n)} Q_*\psi$. Orthogonality gives
+\[
+ \|L\|^2=\|Q_*L\|^2+\sum_i\|(1-2x_i)Q_iL\|^2 .
+\]
+Averaging gives a polynomial of degree at most $2T-2$, contradicting
+Lemma~\ref{degree} since $n+1>2T$.
+\end{proof}
+\newpage
+
+\section{Two coefficients determine the moment}
+\begin{proof}[Proof of Theorem~\ref{main}]
+
+Fix $i,\cP$ as in Lemma~\ref{bridge}. Average over the orientations
+of the $j$ split pairs with sign $D_{\cP}$, leaving a function $g$ of
+$m=n-2j\ge2v$ free bits of degree at most $T-j=v$. At total weight $w$
+the free weight is $w-j$ and the mean of $g$ is $F_{\cP}(w)$. This
+vector lies in the zero-answer space and vanishes on $A$. Writing
+$D_C(w)=\prod_{a\in C}(w-a)$ for a set of weights, we have
+\[
+                    Q_i F_{\cP}(w)=uD_A(w),\qquad u\ne0 .
+\]
+Let $B$ consist of zero-labeled weights in $[d,n-d]$. So far
+$|B|\ge v-1$. In this interval form the conditional difference
+\[
+ E_i(w)=\E[g\mid w,x_i=1]-\E[g\mid w,x_i=0] .
+\]
+Its degree is at most $v-1$. Terms using $x_i$ lose one variable and
+all others give a first difference of a layer average. The vector
+$\Pi_0 E_i$ vanishes on $A$, so it vanishes identically. Hence $E_i$
+is zero on $B$ as well, since there $\Pi_1g=0$.
+
+Keep the weight of the other $m-1$ free bits at $w-j$. Reverse the
+last query in channel $i$. For $x_i=0$ the resulting signed mean is
+\begin{equation}
+ uD_A(w)-\frac{w-j}{m}Q_i E_i(w).
+ \label{zero}
+\end{equation}
+This follows by averaging the two conditional means. At $w=j$ it
+holds directly. By \eqref{undo} its degree is at most $T-1-j=v-1$.
+The $m\ge2v$ values suffice for a polynomial identity in degree $v$.
+Comparison of leading coefficients forces
+$[w^{v-1}]Q_i E_i=mu$. Thus $|B|=v-1$ and
+$Q_i E_i=muD_B$. In particular the outer $d$ weights at each end
+are all promised and labeled zero.
+
+Put $D(w)=D_A(w)-(w-j)D_B(w)$, of degree at most $v-1$.
+For $x_i=0$ the mean in \eqref{zero} is $uD(w)$. For $x_i=1$ the
+total weight becomes $w+1$ and the query changes sign. The mean is
+\[
+ -u\big[D_A(w+1)+(n-j-w-1)D_B(w+1)\big]
+ =-u\big[D(w+1)+mD_B(w+1)\big].
+\]
+The right endpoint again holds directly. These slices differ by a
+polynomial of degree at most $v-2$, since taking the difference in
+$x_i$ removes one variable from the same polynomial of degree at most
+$v-1$. For $v=1$ the difference is zero. Comparing coefficients gives
+\[
+ 0=2[w^{v-1}]D+m
+   =2\left(-\sum_{a\in A}a+\sum_{b\in B}b+j\right)+m.
+\]
+Since $m+2j=n$, the difference of the two sums is $n/2$. The outer
+pairs cancel in centered coordinates and $|A|=|B|+1$. This proves \eqref{moment}.
+\end{proof}
+\newpage
+
+\section{Attaining the minimum}
+
+Lemma~\ref{degree} rules out $2r+2$ nonconstant promised layers
+with $r$ queries. After labeling the larger class zero, write its
+size as $r+d$ and the other size as $r+2-d$. This contradicts the
+lemma. A larger domain can be restricted to this size. Thus
+$C(n,N)\ge\lfloor N/2\rfloor$, and Theorem~\ref{main} raises the
+bound by one if $n$ and $N$ are both odd.
+
+Let $t$ be the claimed minimum and let $p$ be the least even integer
+at least $n$. Then $1\le t\le p/2$. Use the generalized Deutsch--Jozsa
+construction \cite{QZ} on $p$ bits to distinguish weight $p/2$ from
+$0,\ldots,t-1$ and $p-t+1,\ldots,p$. On $\ell$ remaining bits, query
+uniformly in phase, giving $a_i=(-1)^{x_i}/\sqrt\ell$. The identity
+\[
+ \left|\sum_i a_i\right|^2+\sum_{i<j}|a_i-a_j|^2
+      =\ell\sum_i |a_i|^2
+\]
+implements an isometry to a sum outcome and pair differences, scaled
+by $1/\sqrt\ell$. A sum outcome excludes balance. A pair outcome
+identifies unequal bits whose deletion preserves balance. After
+$t$ pairs the extreme weights are impossible. If $p=n+1$, append
+a known zero, losing only weight $p$. Keeping the center and any
+$N-1$ remaining outer weights proves Corollary~\ref{min}.
+
+\paragraph{Why the converse matters.}
+
+The moment condition is necessary. For example, take $n=8$ and
+promise weights $0,1,4,7,8$ with answer one on $1,7$ only.
+Both label sets are reflection invariant. Nevertheless two queries
+cannot suffice. Indeed, the mean final vector is in the zero-answer
+space, since its one-answer part would have three roots. Its values
+at $1,7$ are zero and its value at zero has norm one. Thus the mean
+equals the final state at weight zero times $(w-1)(w-7)/7$.
+At $w=4$ this factor has magnitude $9/7$, impossible for an average
+of unit vectors. A complete classification must impose more than
+the moment condition.
+
+
+
+\paragraph{Verification and disclosure.}
+The proofs above require no numerical computation. The accompanying
+checks exercise finite cases of the identities. OpenAI Codex
+developed the arguments, software and text. The draft has not had
+independent human review. Priority has not been established.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+CCC 2016. \arx{1601.02311}.
+\bibitem{QZ} D.~Qiu and S.~Zheng.
+Generalized Deutsch--Jozsa problem and the optimal quantum algorithm.
+\emph{Physical Review A} 97, 062331 (2018).
+\href{https://doi.org/10.1103/PhysRevA.97.062331}{doi:10.1103/PhysRevA.97.062331}.
+\bibitem{Xu} G.~Xu, S.~Xue, H.~Zhang and M.~Wu.
+Estimating exact quantum query complexity: Bounds and NP-hardness.
+\arx{2612.09507}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric
+Boolean functions. \arx{2612.12924}.
+\end{thebibliography}
+\end{document}

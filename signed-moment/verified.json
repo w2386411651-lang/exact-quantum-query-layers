@@ -1,0 +1,31 @@
+{
+  "coefficients": {
+    "construction": {
+      "all_outer_and_central_layers": 179250,
+      "both_odd": 1225,
+      "parameter_pairs": 5050
+    },
+    "finite_differences": {
+      "boundary": 637,
+      "odd_tables": 79086,
+      "odd_zero": 0,
+      "tables": 106470,
+      "zero_difference": 1268
+    }
+  },
+  "parity_check": {
+    "checks": {
+      "degree_orbits": 620,
+      "derivative_entries": 778664,
+      "double_root_blocks": 94,
+      "harmonic_blocks": 94,
+      "monomial_projections": 2218,
+      "pair_vectors": 3734,
+      "slice_blocks": 800,
+      "slice_entries": 529042
+    },
+    "max_n": 8,
+    "min_n": 1,
+    "verified": true
+  }
+}
