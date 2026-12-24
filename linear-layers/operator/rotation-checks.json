@@ -1,0 +1,13 @@
+{
+  "address_phase_pairs": 198,
+  "gram_pairs": 4014,
+  "interpolation_nodes": 2160,
+  "known_examples": 44,
+  "pass_both": 425,
+  "pass_both_and_grid": 329,
+  "pass_edge": 425,
+  "pass_ladder": 1015,
+  "residue_evaluations": 3672,
+  "root_sets": 1076,
+  "saturated_nodes": 1500
+}

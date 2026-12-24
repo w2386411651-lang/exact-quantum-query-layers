@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "v": 5,
+      "p": 0,
+      "cuts": [
+        {
+          "d": 1,
+          "L": 29,
+          "upper_millionths": 992470
+        },
+        {
+          "d": 2,
+          "L": 17,
+          "upper_millionths": 975212
+        },
+        {
+          "d": 5,
+          "L": 10,
+          "upper_millionths": 966965
+        },
+        {
+          "d": 10,
+          "L": 8,
+          "upper_millionths": 943278
+        }
+      ],
+      "small_A": 61,
+      "tail_B": {
+        "pass": 29,
+        "excess": 15
+      },
+      "high": {
+        "templates": 14204,
+        "passes_first": 8,
+        "joint_systems": 1,
+        "last_excluded_d": 19
+      }
+    },
+    {
+      "v": 5,
+      "p": 1,
+      "cuts": [
+        {
+          "d": 1,
+          "L": 50,
+          "upper_millionths": 996912
+        },
+        {
+          "d": 2,
+          "L": 27,
+          "upper_millionths": 992475
+        },
+        {
+          "d": 5,
+          "L": 15,
+          "upper_millionths": 976298
+        },
+        {
+          "d": 10,
+          "L": 12,
+          "upper_millionths": 903930
+        }
+      ],
+      "small_A": 0,
+      "tail_B": {
+        "pass": 242,
+        "excess": 130
+      },
+      "high": {
+        "templates": 45,
+        "passes_first": 1,
+        "last_excluded_d": 6
+      }
+    },
+    {
+      "v": 6,
+      "p": 0,
+      "cuts": [
+        {
+          "d": 1,
+          "L": 42,
+          "upper_millionths": 992865
+        },
+        {
+          "d": 2,
+          "L": 23,
+          "upper_millionths": 993618
+        },
+        {
+          "d": 5,
+          "L": 13,
+          "upper_millionths": 981568
+        },
+        {
+          "d": 10,
+          "L": 10,
+          "upper_millionths": 966639
+        }
+      ],
+      "small_A": 80,
+      "tail_B": {
+        "pass": 167,
+        "excess": 76
+      },
+      "high": {
+        "templates": 896130,
+        "passes_first": 54,
+        "joint_systems": 16,
+        "last_excluded_d": 1362
+      }
+    },
+    {
+      "v": 6,
+      "p": 1,
+      "cuts": [
+        {
+          "d": 1,
+          "L": 72,
+          "upper_millionths": 997767
+        },
+        {
+          "d": 2,
+          "L": 37,
+          "upper_millionths": 996570
+        },
+        {
+          "d": 5,
+          "L": 19,
+          "upper_millionths": 997116
+        },
+        {
+          "d": 10,
+          "L": 14,
+          "upper_millionths": 987563
+        }
+      ],
+      "small_A": 0,
+      "tail_B": {
+        "pass": 1870,
+        "excess": 1242
+      },
+      "high": {
+        "templates": 4884,
+        "passes_first": 3,
+        "last_excluded_d": 34
+      }
+    },
+    {
+      "v": 6,
+      "p": 2,
+      "cuts": [
+        {
+          "d": 1,
+          "L": 101,
+          "upper_millionths": 999941
+        },
+        {
+          "d": 2,
+          "L": 51,
+          "upper_millionths": 995038
+        },
+        {
+          "d": 5,
+          "L": 25,
+          "upper_millionths": 991288
+        },
+        {
+          "d": 10,
+          "L": 18,
+          "upper_millionths": 966264
+        }
+      ],
+      "small_A": 0,
+      "tail_B": {
+        "pass": 6958,
+        "excess": 5196
+      },
+      "high": {}
+    }
+  ],
+  "negative_constants": [
+    {
+      "v": 5,
+      "L": 5,
+      "d": 1,
+      "A": [
+        -5,
+        -3,
+        0,
+        3,
+        5
+      ],
+      "B": [
+        -4,
+        -2,
+        2,
+        4
+      ],
+      "side": "P",
+      "h": 4,
+      "value": "-10509/6400"
+    },
+    {
+      "v": 6,
+      "L": 6,
+      "d": 1,
+      "A": [
+        -6,
+        -4,
+        -2,
+        2,
+        4,
+        6
+      ],
+      "B": [
+        -5,
+        -3,
+        0,
+        3,
+        5
+      ],
+      "side": "R",
+      "h": 5,
+      "value": "-379467/78400"
+    },
+    {
+      "v": 6,
+      "L": 6,
+      "d": 2,
+      "A": [
+        -6,
+        -4,
+        -2,
+        2,
+        4,
+        6
+      ],
+      "B": [
+        -5,
+        -3,
+        0,
+        3,
+        5
+      ],
+      "side": "R",
+      "h": 5,
+      "value": "-2987853/1120000"
+    },
+    {
+      "v": 6,
+      "L": 6,
+      "d": 3,
+      "A": [
+        -6,
+        -4,
+        -2,
+        2,
+        4,
+        6
+      ],
+      "B": [
+        -5,
+        -3,
+        0,
+        3,
+        5
+      ],
+      "side": "R",
+      "h": 5,
+      "value": "-396981/224000"
+    }
+  ],
+  "survivors": 0
+}

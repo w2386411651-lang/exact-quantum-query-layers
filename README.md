@@ -2,7 +2,13 @@
 
 [中文导读](README.zh-CN.md) · [Main paper](pdf/quantum-even-classification.pdf) · [Checks](verify.py)
 
-**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The seven drafts are parts of one project.
+**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The eight drafts are parts of one project.
+
+**Six queries and thirteen weights.** This [draft](linear-layers/thirteen/proof.md) classifies the equality cases for every input length. For more than twelve bits the only possibility, up to exchanging labels, has even length and distinguishes the middle weight from the outermost six weights at each end. Related arguments exclude minority counts 4, 5 and 6 on every incomplete promise with $2T+1$ specified layers at budget $T$.
+
+**Reflection at linear length.** For $n\ge 2^{38}T$, equality forces reflection and alternation after removing the outer runs. In the range $2^{38}T\le n\le2T^q$ with fixed $q\ge1$, only finitely many examples have at least two layers of each label, even as $T$ grows. The constant is large and the old quadratic threshold is smaller for $T<2^{37}$. The unrestricted classification remains open.
+
+[Six-page paper](linear-layers/linear-length.pdf) · [TeX](linear-layers/linear-length.tex) · [中文导读](linear-layers/README.md) · [Checks](linear-layers/verify.py) · [Earlier last-query lemma on a separate tag](https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/signed-moment-20261224/signed-moment/parity.md)
 
 **Finiteness for incomplete promises.** Fix the number of weights carrying the minority answer at any integer of at least two. When one or more weights are omitted, our new draft proves that only finitely many nonconstant tables on $2T+1$ specified weights can be solved exactly with $T$ queries, even allowing both $n$ and $T$ to vary. The draft does not determine all exceptions.
 
@@ -55,6 +61,6 @@ With Python 3.12, from the root of an unmodified checkout, run
 python -I -B -X utf8 verify.py
 ```
 
-The seven replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
+The eight replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
 
 For a concrete attempt to refute the work, give a function outside the displayed family with an exact $T$-query algorithm, a failed construction inside the family, or a missed branch in the [two-gap](quantum_twogap_20261213/interior/coverage.py), [three-gap](quantum_threegap_20261213/central/branches.py) or [four-gap](quantum_fourgap_20261213/central/coverage.py) proofs.

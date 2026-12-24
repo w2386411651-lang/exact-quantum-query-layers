@@ -1,0 +1,426 @@
+\input{preamble}
+\newcommand{\fix}[2]{\href{https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/fixed-minority-20261224/fixed-minority/#1}{#2}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Reflection at linear input length}\\[4pt]
+{\large Exact quantum queries on symmetric promises}\\[6pt]
+{\small Research draft for verification \quad $\cdot$ \quad 24 December 2026}
+\end{center}
+
+\begin{abstract}
+A nonconstant Boolean promise on $2T+1$ whole Hamming layers needs at
+least $T$ exact quantum queries. We study equality. For $n\ge 2^{38}T$
+bits we derive reflection symmetry of each label set. For every fixed
+$q\ge1$, the range $2^{38}T\le n\le 2T^q$ contains only finitely many
+equality cases in which both answers occur at least twice, even as $T$
+varies. The proof uses integer differences of a local inverse phase.
+A root count gives the linear threshold. A compactness argument rules
+out an unbounded sequence of alternating integer extrema. We state
+the inputs from earlier project drafts explicitly.
+\end{abstract}
+
+\section{Which promises can attain the lower bound?}
+
+A layer of weight $w$ consists of all $n$-bit strings with $w$ ones.
+We prescribe an answer on exactly $2T+1$ distinct layers, using both
+labels. All other inputs are unrestricted. In the standard quantum query
+model we require certainty on every promised input. The layer bound
+of Ye et al.~\cite{Ye} gives a lower bound of $T$ queries.
+Write $v$ for the number of layers carrying the less frequent label,
+which we call 1, and put $d=T+1-v$.
+
+\begin{thm}\label{lin}
+Suppose $T$ queries suffice and $n\ge 2^{38}T$. Each label set is
+invariant under $w\mapsto n-w$. In particular $n$ is even.
+The outermost $d$ layers on each side carry label 0. After their
+removal the prescribed labels alternate. For fixed $n,T,v$ there
+is at most one such table up to exchanging labels.
+\end{thm}
+
+\begin{thm}\label{finite}
+Fix a real $q\ge1$. Across all $T$, only finitely many tables with
+$v\ge2$ and $2^{38}T\le n\le2T^q$ admit $T$ exact queries.
+\end{thm}
+
+The earlier sufficient condition $n\ge2T^2$ for reflection
+\cite{long} is better for $T<2^{37}$. The gain in Theorem~\ref{lin}
+is asymptotic. Theorem~\ref{finite} allows $v$ to grow and gives
+no effective last exception. Both the lower and upper length
+restrictions matter to our argument. When $v=1$ the middle weight
+against the outermost $T$ weights on each side gives exceptions at all
+even lengths $n\ge 2T$ \cite{Ye}.
+
+\section{Reduction to a polynomial with many extrema}
+
+Let $P$ be the acceptance probability averaged by weight. The
+symmetrized sum of squares decomposition \cite[Theorem 2.4]{Lee}
+applies to the real and imaginary parts of the final amplitudes.
+\[
+ P=\sum_{j=0}^T w_j P_j,\quad 1-P=\sum_{j=0}^T w_j R_j,\qquad
+ w_j(x)=\prod_{i=0}^{j-1}(x-i)(n-i-x).
+\]
+Here $P_j,R_j$ are sums of squares of real polynomials of degree
+at most $T-j$. The two expansions add to 1 identically since
+$2T\le n$. For $j<d$, each square in $P_j$ has at least
+$T+d-2j>T-j$ roots on $[j,n-j]$, so $P_j=0$. This forces
+$P=0$ on the outer $d$ weights on both sides. All are prescribed,
+since an extra deterministic layer contradicts the layer bound.
+The $v$ accepting weights force $R_d=0$ by the same root count.
+
+We use two earlier estimates. First the initial and terminal runs
+of zeros in the prescribed sequence both have length $d$. The
+bound of Xu et al.~\cite[Theorem 3.8]{Xu} on these lengths $a,b$
+is $T\ge\min(v+\min(a,b)-1+\mathbf1_{a\ne b},\lfloor n/2\rfloor+1)$.
+Second, for any nonzero $P_j$ or $R_j$ with $j>d$, the matrix
+difference bound and its complex variable refinement
+\cite[edge estimates]{prior} give
+\begin{equation}\label{edge}
+ j+1<32eT^2/(n-T+1)<100T^2/n .
+\end{equation}
+The second inequality uses our length hypothesis. For the first,
+write $j=d+h$. Nonvanishing forces $h+1$ accepting weights
+(for $R_j$) or $h$ interior rejecting weights (for $P_j$) outside
+$[j,n-j]$. On one side one obtains $r$ opposite answers within
+$2r-1$ steps of an anchor at least $d-1$, ending by weight $T-1$
+after reflection. Use the last outer zero or the first accepting
+weight as anchor, respectively. Here $h\le2r$. The estimate from
+\cite{prior} is $(n-T+1)(d-1+(r+1)/e)<16T^2$.
+Now $j+1\le2e(d-1+(r+1)/e)$.
+
+If there are no such terms, $P=w_d P_d$. The $v-1$ interior
+rejecting weights force $P_d$ to be a positive multiple of
+the square of their monic root polynomial. On $[d-1,n-d+1]$ both
+probabilities are nonnegative. Between consecutive zeros of $P$,
+$\log P$ is strictly concave. Thus the $v$ unit peaks occur one
+per interval. The squared factor comes from the unique monic
+polynomial of degree $v-1$ minimizing the uniform norm with weight
+$\sqrt{w_d}$. Indeed, subtract any competing monic polynomial
+of no larger norm and interpolate the difference on the $v$
+peaks. All contributions to its leading coefficient have the same
+weak sign by alternation, so all vanish. Reflection preserves this
+extremal problem, proving symmetry and uniqueness. The odd number of
+prescribed layers then forces even $n$.
+
+\section{A root count for the inverse phase}
+
+Suppose instead that a higher term occurs. Denote the largest
+such index by $J$, and set $D=8J$. By \eqref{edge},
+$D/T<800T/n<2^{-28}$ and $T>2^{28}$. On the real interval
+$[J-1,n-J+1]$ all active weights are nonnegative. Map it affinely
+to $[-1,1]$, keeping the name $P$. The set $S$ of prescribed
+points from $[J,n-J]$ has size at least $2T+1-2J$. Each is
+stationary and has value 0 or 1. Cancel common factors in
+\[
+ V=\frac{P'^2}{4P(1-P)},\qquad L=V'/V .
+\]
+Each point of $S$ cancels at least twice. The numerator and
+denominator degrees of $V$ are at most $4J-4$ and $4J-2$.
+Thus the number of finite zeros and poles counted with multiplicity
+is less than $D$. At infinity $V(x)\sim-(\deg P)^2/(4x^2)$.
+
+\paragraph{Blocks of consecutive extrema.}
+Call a gap in $S$ good if its endpoints are simple roots of $P'$
+and there is no other stationary point inside. At most
+$2(2T-1-|S|)\le4J$ gaps fail. On each good closed gap $V$ is
+positive and finite, and $\int\sqrt V\,dx=\pi/2$ by monotonicity.
+The trigonometric Bernstein inequality applied to $2P(\cos u)-1$
+gives angular length at least $1/T$. At most $\pi T/3$ good gaps
+lie wholly outside $[\pi/6,5\pi/6]$ and at most two cross its
+boundary. Thus at least $0.9T$ good gaps are in this central
+region and have length at least $1/(2T)$ in $x$. Group consecutive
+ones in disjoint blocks of twelve, dropping leftovers from each
+of at most $4J+1$ runs. There are more than $T/15$ blocks of
+length at least $6/T$. Discard those longer than $128/T$, losing
+at most $T/64$.
+
+\paragraph{Avoiding the zeros and poles.}
+List the finite zeros and poles of $V$ as $z_\nu$, with repetition.
+Outside a real set of length less than $0.04$ we have
+\begin{equation}\label{avoid}
+ |L(x)|\le1000D,\qquad
+ \min_\nu|x-z_\nu|\ge (100D)^{-1},\qquad
+ \sum_\nu |x-z_\nu|^{-2}\le10^6D^2 .
+\end{equation}
+Indeed, intervals of radius $1/(100D)$ around the real parts
+cost at most $0.02$. The last sum then has integral at most
+$200D^2$, costing another $0.0002$.
+
+For the first bound consider either conjugation-invariant list of
+$N$ zeros or poles. Reflect points above the axis into the lower
+half-plane and shift real points down by $\epsilon>0$, obtaining
+$\zeta_\nu$. Write $F(z)=\sum_\nu (z-\zeta_\nu)^{-1}$. In the upper
+half-plane $\operatorname{Im}F\le0$. For $b>0$ the principal
+logarithm of $1+iF/b$ is analytic there and has expansion
+$iN/(bz)+O(z^{-2})$ at infinity. Integration on an upper semicircle
+and its diameter, taking real parts, yields
+\[
+ \int_{\real}\log|1+iF(x)/b|\,dx=\pi N/b .
+\]
+The integrand is nonnegative and exceeds $(\log 2)/2$ when
+$|\operatorname{Re}F|>b$. Off the finitely many real singularities,
+$\operatorname{Re}F$ converges to the original sum of reciprocals as
+$\epsilon\downarrow0$. Fatou's lemma bounds the exceptional length by
+$2\pi N/(b\log2)$. Take $b=500D$ for each list. Together they
+cost less than $0.019$, proving \eqref{avoid}.
+At most $0.04T/6$ retained blocks lie entirely in the exceptional
+set. More than $T/25$ blocks therefore meet its complement.
+
+\paragraph{Integer differences.}
+In each such block choose a point $\xi$ satisfying \eqref{avoid}.
+Set $r=2^{-14}/D$. The block lies within $r/2$ of $\xi$
+since $128D/T<2^{-21}$. For $|z-\xi|\le r$,
+\[
+ |L(z)-L(\xi)|\le2r\sum_\nu|\xi-z_\nu|^{-2}\le2r\,10^6D^2 .
+\]
+Hence $|L|\le2048D$. Choose the branch $U=\sqrt V$ positive at
+$\xi$. Integrating its logarithmic derivative gives
+$|\log(U(z)/U(\xi))|\le1024Dr\le1/16$ and
+$|U(z)/U(\xi)-1|<1/8$. The primitive $\theta$ of $U$ vanishing
+at $\xi$ is injective on the disk by integration along segments.
+The phase increment $6\pi$ on a block of length at most $128/T$
+gives $U(\xi)\ge 6\pi T/(128\cdot9/8)>T/10$.
+
+For any $x$ on the block, on $|z-x|=r/2$ one has
+$|\theta(z)-\theta(x)|\ge7rU(\xi)/16>rT/40$.
+By Rouch\'e's theorem the inverse $X$ exists within $rT/40$ of
+$\theta(x)$ and $|X-x|\le r/2$ there. Cauchy's estimate gives
+$|X^{(12)}|\le12!\,r(40/(rT))^{12}$ throughout the real phase
+interval. The thirteen boundary points have phases spaced by
+$\pi/2$. In original weight coordinates the twelfth forward
+difference is an integer. Its absolute value is at most
+\[
+ n\,12!\,64^{12}(2^{14}D)^{11}/T^{12}
+ < 2^{365}(T/n)^{10}<1,
+\]
+using $20\pi<64$, $12!<2^{29}$ and $D<2^{10}T^2/n$. Thus the
+difference vanishes. The interpolant has degree at most eleven.
+Rolle's theorem applied to its error forces $X^{(12)}$ to vanish
+inside the block.
+
+\paragraph{One rational function for all blocks.}
+By the chain rule
+\[
+ X^{(k)}(\theta(x))=U(x)^{-k}Q_k(x),\qquad
+ Q_1=1,\qquad Q_{k+1}=Q_k'-\tfrac{k}{2}LQ_k .
+\]
+Write $L=Y/Z$, where $Z$ is monic with the distinct finite zeros
+and poles of $V$ as simple roots and $\deg Y<\deg Z\le D$.
+Then $Q_k$ has denominator $Z^{k-1}$ and numerator degree at most
+$(k-1)D$. Since $L=-2/x+O(x^{-2})$, induction gives
+$Q_k=x^{1-k}+O(x^{-k})$ at infinity. Its numerator is nonzero.
+Every block gives a different interior root of $Q_{12}$, contradicting
+$11D<T/25$. This proves Theorem~\ref{lin}.
+
+\section{Alternating integer extrema at polynomial lengths}
+
+We now prove Theorem~\ref{finite}. Set $m=n/2$ and center the
+weights by subtracting $m$. Theorem~\ref{lin} and its proof give
+\[
+ P(x)=K^{-1}\prod_{h=m-d+1}^m(h^2-x^2)D(x)^2,\qquad K>0 ,
+\]
+where $D$ now denotes a monic polynomial of degree $v-1$.
+Its integer roots strictly alternate with $v$ integer unit peaks
+on $(-m+d-1,m-d+1)$ and $0\le P\le1$ on the closed interval.
+For this section it suffices that $T\le m\le T^q$ and
+$d\le Cv$ with $C\ge1$ fixed. The latter holds with $C=2^{26}$
+by the arithmetic bound of \cite{prior}. We give the argument
+for all $v\ge2$.
+
+Suppose infinitely many such examples exist. We may take a sequence
+with $T\to\infty$, since for fixed $T$ the point sets have finitely
+many choices and one peak fixes $K$. Put $z=x/m$ and retain $P$
+for the rescaled polynomial. Write
+\[
+ h_j=1-(j-1)/m,\quad X_j=h_j^2,\quad
+ w(t)=\prod_{j=1}^d(X_j-t),\qquad
+ \eta=h_d\ge v/T\ge\eta_0=1/(C+1).
+\]
+Let $A,B$ be the monic polynomials with the scaled peaks and
+interior zeros as roots, respectively. By symmetry and stationarity
+\[
+ P(z)=\lambda w(z^2)B(z)^2,\qquad
+ 1-P(z)=A(z)^2 H(z^2),\qquad \deg H=d-1.
+\]
+Here $\lambda>0$ and $H$ interpolates
+$f(t)=1/A(\sqrt t)^2=\prod_{\ell=1}^v(t-\alpha_\ell)^{-1}$
+at the $X_j$, where the $\alpha_\ell$ are squared peak positions
+with repetition. They lie in $[0,X_d)$. The $v-1$ interior
+zeros, $v$ peaks, and the gaps between successive outer roots
+on either side account for all $2T-1$ derivative roots. Thus
+\[
+ P'(z)=c A(z)B(z)R(z^2),\qquad
+ R(t)=\prod_{j=1}^{d-1}(Y_j-t),\qquad X_{j+1}<Y_j<X_j .
+\]
+
+\paragraph{A uniform analytic disk.}
+After cancellation we have
+\[
+ V(z)=\frac{P'(z)^2}{4P(z)(1-P(z))}
+ =\frac{c^2}{4\lambda}\frac{R(z^2)^2}{w(z^2)H(z^2)}.
+\]
+For $|t|<\eta_0^2$ the logarithm of $(R/w)(t)/(R/w)(0)$
+has coefficients at $t^\ell$, $\ell\ge1$, equal to
+$(\sum_jX_j^{-\ell}-\sum_jY_j^{-\ell})/\ell$.
+Interlacing places them in $[0,\eta_0^{-2\ell}/\ell]$.
+For $H$ use Newton interpolation in descending order.
+\[
+ H(t)=\sum_{k=0}^{d-1}c_k\prod_{j=1}^k(X_j-t),\quad
+ c_k=(-1)^k f[X_1,\ldots,X_{k+1}],\quad
+ b_k=c_k\prod_{j=1}^k X_j .
+\]
+We claim $b_k>0$ and, for $1\le k<d$,
+\begin{equation}\label{ratio}
+ b_{k-1}/b_k\le k/(v+k-1)\le 2C/(2C+1)=:\rho<1 .
+\end{equation}
+
+Expand $f(t)=\sum_{p\ge v}e_p t^{-p}$ with nonnegative coefficients,
+absolutely convergent at all nodes. Put $u_j=1/X_j$. For the term
+$t^{-p}$ the corresponding $c_k$ is
+$(\prod_{j=1}^{k+1}u_j) H_{p-1}^{[k+1]}$, where $H_\ell^{[a]}$
+sums all monomials of degree $\ell$ in $u_1,\ldots,u_a$ once.
+This follows by taking the coefficient of $s^{p-1}$ in the
+signed divided difference of $(t-s)^{-1}$. Replacing each factor
+in turn by the largest variable $u_{k+1}$ gives
+$\ell H_\ell^{[k]}\le(k+\ell-1)u_{k+1}H_{\ell-1}^{[k]}$
+after grouping by the remaining monomial. Induction using
+$H_\ell^{[k+1]}=H_\ell^{[k]}+u_{k+1}H_{\ell-1}^{[k+1]}$
+gives $H_\ell^{[k+1]}\ge (k+\ell)H_\ell^{[k]}/k$.
+Thus $c_k/c_{k-1}\ge u_{k+1}(v+k-1)/k$. Multiplying by $X_k$
+and using $v-1\ge v/2$ proves \eqref{ratio}.
+
+Now $(H/w)(t)/(H/w)(0)$ is a convex combination of
+$\prod_{j=k+1}^d(1-t/X_j)^{-1}$ with weights
+$b_k/\sum_i b_i\le\rho^{d-1-k}$. Its distance from 1 is bounded by
+\[
+ \sum_{s\ge1}\rho^{s-1}\big[(1-|t|/\eta_0^2)^{-s}-1\big].
+\]
+This tends to zero at the origin. The two ratio bounds give
+$0<2\delta<\eta_0$ depending only on $C$, such that
+$U(z)=\sqrt{V(z)/V(0)}$ is analytic for $|z|<2\delta$,
+$U(0)=1$ and $|U-1|\le1/4$.
+
+\paragraph{Scaling the inverse.}
+Set $\omega=\sqrt{V(0)}>0$ and $\phi(z)=\omega\int_0^z U(s)\,ds$.
+Then $P=\sin^2\phi$ or $P=\cos^2\phi$. Indeed, at zero one of
+$P,1-P$ has a double zero. Take its local analytic square root
+and then its arcsine. The squared derivative is $V$, proving
+the identity locally and hence throughout the disk.
+By evenness of $U$ write $\phi(iy)=i\omega u(y)$ with
+$3/4\le u'(y)\le5/4$. The $2T$ roots $r_j$ of $P$ counted with
+multiplicity lie in $[-1,1]$. Hence
+\[
+ \frac{2T\delta}{1+\delta^2}
+ \le \left.\frac{d}{dy}\log |P(iy)|\right|_{y=\delta}
+ =\sum_{j=1}^{2T}\frac{\delta}{r_j^2+\delta^2}
+ \le\frac{2T}{\delta}.
+\]
+The derivative equals $2\omega u'(\delta)$ times either
+$\tanh(\omega u(\delta))$ or $\coth(\omega u(\delta))$.
+Using $\coth t\le1+1/t$ first gives a positive lower bound
+on $\omega/T$ for large $T$. Both factors then tend to 1,
+so $0<c_1\le\omega/T\le c_2$ for fixed constants.
+
+Write $\theta=\phi/T$. Its derivative has real part at least
+$3c_1/4$. Integration along segments proves injectivity and
+$|\theta(z)|\ge3c_1|z|/4$. By Rouch\'e's theorem on $|z|=\delta$,
+the inverse $X$ is defined and bounded on a fixed disk around
+zero. Pass to a subsequence on which $\theta$ and $X$ converge
+locally uniformly, along with all fixed derivatives on smaller
+disks, to local inverses $\theta_*,X_*$.
+
+\paragraph{The integer constraint.}
+For real nodes $s_j=j\pi/(2T)$ in a fixed small interval about
+zero, $P(X(s_j))$ equals 0 or 1. All such interior points are among
+the listed roots and peaks, so $mX(s_j)$ is an integer.
+Fix an integer $k>q$. For any $k+1$ consecutive nodes there,
+\[
+ |m\Delta^k X(s_j)|\le m\left(\frac{\pi}{2T}\right)^k
+ \sup|X^{(k)}|=O(T^{q-k})\to0 .
+\]
+Every such difference therefore vanishes eventually. Divide by
+the $k$th power of the step and approach any interior point with
+grid nodes. Local uniform convergence of the derivatives gives
+$X_*^{(k)}=0$, so $X_*$ is a polynomial.
+
+\paragraph{Incompatibility with the real roots.}
+Take a further subsequence along which the probability measures
+assigning mass $1/(2T)$ to each root converge weakly to $\mu$.
+On the upper half of the disk,
+\[
+ \frac{P'(z)}{2TP(z)}
+ =\frac{1}{2T}\sum_{j=1}^{2T}\frac1{z-r_j}
+ \longrightarrow \int_{-1}^1\frac{d\mu(r)}{z-r}.
+\]
+Since $\operatorname{Im}\theta(z)\ge (3c_1/4)\operatorname{Im}z$,
+both $\cot(T\theta)$ and $-\tan(T\theta)$ tend to $-i$ there.
+Consequently $\theta_*'(z)=i\int(z-r)^{-1}d\mu(r)$.
+The right side admits a primitive on the whole upper half-plane,
+giving analytic continuation of $\theta_*$. The identity
+$X_*(\theta_*(z))=z$ continues as well. But
+$|\theta_*'(iy)|\le1/y$, so $|\theta_*(iy)|=O(1+\log y)$
+for $y\ge1$. No fixed polynomial evaluated there can equal $iy$.
+This proves Theorem~\ref{finite}.
+
+\clearpage
+\section{A finite comparison at six queries}
+For a small query budget the threshold in Theorem~\ref{lin} is far
+too large to settle all lengths. A separate computer-assisted argument
+in the \href{https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/linear-layers-20261224/linear-layers/thirteen/proof.md}{thirteen-layer supplement}
+gives the following classification up to exchanging labels.
+
+\begin{itemize}
+\item On twelve bits all weights are specified. The accepting weights
+are $7-v+2j$ for $j=0,\ldots,v-1$, for any $1\le v\le6$.
+\item On more than twelve bits the length must be even. Accept $n/2$
+and reject the weights from 0 to 5 and from $n-5$ to $n$. All other
+weights are outside the promise.
+\end{itemize}
+
+For example, on fourteen bits the second case leaves weights 6 and 8
+unspecified. Moving the accepting weight from 7 to 6 while keeping
+the same twelve rejecting weights requires at least seven queries
+by the single-layer result of \cite{Ye}.
+
+One obstruction for several accepting layers illustrates the finite
+argument. Write $x=w-n/2$. In the $v=2,3$ branches the supplement
+reduces to 5,423 candidates after the symmetry and length reductions.
+Interpolation leaves 60 whose values lie in $[0,1]$ on the whole
+integer grid. Only two also satisfy the required interior stationarity
+conditions. Both have $n=14$. At $x=2$ let $U$ denote the probability
+which vanishes there, and put $W(x)=\prod_{h=2}^7(h^2-x^2)$.
+The final term in the sum of squares expansion of $U$ is
+$\lambda W(x)$ for $\lambda\ge0$. All earlier terms vanish at least
+twice at 2. In the two cases interpolation respectively forces
+\[
+ \lambda W(1)=U'(2)W(1)/W'(2)\in
+ \left\{-\frac{271}{252},-\frac{164}{105}\right\}.
+\]
+Both signs are impossible. The supplement treats the other branches
+and specifies which earlier lemmas enter the reduction.
+
+\section*{Scope and verification}
+The analytic argument uses the linked project lemmas below.
+The accompanying arithmetic checks test constants and finite
+identities. The separate classification of thirteen layers also
+uses finite case exclusions. Neither theorem here requires that
+classification. OpenAI Codex developed the proofs, programs and
+text. Independent human review and priority checks remain outstanding.
+\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{Xu} G.~Xu, S.~Xue, H.~Zhang and M.~Wu.
+Estimating exact quantum query complexity: Bounds and NP-hardness.
+\arx{2612.09507}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\bibitem{long} Project research draft, v0.3.0.
+\href{https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/v0.3.0/quantum_long_20261224/long.md}{Long inputs and reflection}.
+\bibitem{prior} Project research drafts, fixed-minority-20261224.
+\fix{edge/proof.md}{Matrix difference bound},
+\fix{edge/cauchy.md}{complex estimate, Section 4},
+\fix{diophantine/linear.md}{arithmetic bound on $d/v$}.
+\end{thebibliography}
+\end{document}

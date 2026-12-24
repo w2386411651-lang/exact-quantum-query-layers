@@ -1,0 +1,7 @@
+{
+  "reciprocal_powers": 1320,
+  "normalized_ratios": 12528,
+  "barycentric_checks": 2784,
+  "exact_chebyshev_identities": 172,
+  "integer_difference_checks": 629
+}

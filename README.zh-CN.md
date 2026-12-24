@@ -2,6 +2,10 @@
 
 本包研究固定 2T+1 个重量层时，哪些非恒定问题恰好可以用 T 次查询求解。每个重量层包含所有具有相同 1 的个数的输入。前五份研究稿处理相邻的五种长度，第四份也给出按给定输入长度和承诺层数计算最小查询成本的推论。
 
+**六次查询与 13 个指定层。** 超过 12 位时，只有偶数长度可能刚好用六次。此时只能把正中间那层与两端各六层区分开。另给出适用于任意查询次数的反射定理，将充分条件改进到线性增长阶。常数较大，实际使用时可与原来的二次界取较小者。
+
+[三道题的例子](linear-layers/README.md) · [英文短稿](linear-layers/linear-length.pdf) · [13 层证明](linear-layers/thirteen/proof.md) · [一般长度证明](linear-layers/phase/linear.md) · [复核入口](linear-layers/verify.py) · [另一个版本的末次查询引理](https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/signed-moment-20261224/signed-moment/parity.md)
+
 **固定少数层数的有限性定理。** 至少有一个重量免答时，如果较少出现的答案固定占两层或更多层，恰好达到 $T$ 次精确查询下界的例子只有有限多个。这里要求恰好指定 $2T+1$ 个重量，允许长度和查询预算同时变化。一般例外表还未列完。另给出恰好 11 层的全长度分类。
 
 [通俗例子](fixed-minority/README.md) · [中文总证明](fixed-minority/finite.md) · [英文稿](fixed-minority/finiteness.pdf) · [11 层分类](fixed-minority/eleven/proof.md) · [复算](fixed-minority/verify.py)
@@ -22,7 +26,7 @@
 
 前两份稿件采用解析证明。后三份采用计算机辅助证明，分支覆盖和精确有理数证书是证明的一部分。五缺层及以上的一般取等函数分类仍待研究。各篇的结论应在其假设范围内理解。
 
-运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算七组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
+运行 `python -I -B -X utf8 verify.py` 可核对文件摘要并复算八组检查。也可在本目录依次执行下列命令，用 Python 3.12 标准库复核。复算不调用证书搜索程序，不需数值优化软件或量子硬件。
 
 ~~~text
 python -I -B -X utf8 quantum_even_20261213/replay.py
@@ -32,6 +36,7 @@ python -I -B -X utf8 quantum_threegap_20261213/replay.py
 python -I -B -X utf8 quantum_fourgap_20261213/replay.py
 python -I -B -X utf8 quantum_long_20261224/replay.py
 python -I -B -X utf8 fixed-minority/verify.py
+python -I -B -X utf8 linear-layers/verify.py
 ~~~
 
 归档完整性可依据 SHA256SUMS.txt 核对。可选的 interior/search.py 和 central/generate.py 会覆盖相应证书，需要 NumPy 和 SciPy，宜仅在副本中使用。英文证明的 main.tex 位于各自 review 或 supplement 子目录，排版使用 Tectonic 和 Latin Modern 字体。guide.py 用于在原 Windows 工作区中给首篇拼接中文导读。
