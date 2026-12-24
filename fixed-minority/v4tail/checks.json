@@ -1,0 +1,366 @@
+{
+  "complete": true,
+  "totals": {
+    "geometries": 266,
+    "limit": 17,
+    "extra": 21,
+    "grid": 18,
+    "slope": 4,
+    "low": 5,
+    "exact": 6
+  },
+  "by_L": [
+    {
+      "L": 4,
+      "first_over_max": 25,
+      "geometries": 7,
+      "limit": 4,
+      "extra": 10,
+      "grid": 5,
+      "slope": 3,
+      "low": 3,
+      "exact": 1
+    },
+    {
+      "L": 5,
+      "first_over_max": 40,
+      "geometries": 14,
+      "limit": 5,
+      "extra": 5,
+      "grid": 5,
+      "slope": 1,
+      "exact": 2,
+      "low": 1
+    },
+    {
+      "L": 6,
+      "first_over_max": 86,
+      "geometries": 23,
+      "limit": 3,
+      "extra": 2,
+      "grid": 3,
+      "exact": 2,
+      "low": 1
+    },
+    {
+      "L": 7,
+      "first_over_max": 47,
+      "geometries": 34,
+      "limit": 3,
+      "extra": 2,
+      "grid": 2
+    },
+    {
+      "L": 8,
+      "first_over_max": 466,
+      "geometries": 47,
+      "limit": 1,
+      "extra": 1,
+      "grid": 1
+    },
+    {
+      "L": 9,
+      "first_over_max": 88,
+      "geometries": 62,
+      "limit": 1,
+      "extra": 1,
+      "grid": 2,
+      "exact": 1
+    },
+    {
+      "L": 10,
+      "first_over_max": 190,
+      "geometries": 79
+    }
+  ],
+  "candidates": [
+    {
+      "L": 4,
+      "d": 1,
+      "a": 4,
+      "c": 1,
+      "b": 3,
+      "F_at_c": "32/147",
+      "rejected": "grid",
+      "x": 2,
+      "value": "5/3"
+    },
+    {
+      "L": 4,
+      "d": 2,
+      "a": 4,
+      "c": 1,
+      "b": 3,
+      "F_at_c": "8/21",
+      "rejected": "grid",
+      "x": 2,
+      "value": "22/15"
+    },
+    {
+      "L": 4,
+      "d": 3,
+      "a": 4,
+      "c": 1,
+      "b": 3,
+      "F_at_c": "128/231",
+      "rejected": "grid",
+      "x": 2,
+      "value": "29/22"
+    },
+    {
+      "L": 4,
+      "d": 4,
+      "a": 4,
+      "c": 1,
+      "b": 3,
+      "F_at_c": "8/11",
+      "rejected": "grid",
+      "x": 2,
+      "value": "185/154"
+    },
+    {
+      "L": 4,
+      "d": 5,
+      "a": 4,
+      "c": 1,
+      "b": 3,
+      "F_at_c": "128/143",
+      "rejected": "grid",
+      "x": 2,
+      "value": "115/104"
+    },
+    {
+      "L": 4,
+      "d": 1,
+      "a": 4,
+      "c": 2,
+      "b": 3,
+      "F_at_c": "25/84",
+      "rejected": "slope",
+      "value": "-583/5040"
+    },
+    {
+      "L": 4,
+      "d": 2,
+      "a": 4,
+      "c": 2,
+      "b": 3,
+      "F_at_c": "10/21",
+      "rejected": "slope",
+      "value": "-1691/10080"
+    },
+    {
+      "L": 4,
+      "d": 3,
+      "a": 4,
+      "c": 2,
+      "b": 3,
+      "F_at_c": "50/77",
+      "rejected": "slope",
+      "value": "-4661/22176"
+    },
+    {
+      "L": 4,
+      "d": 4,
+      "a": 4,
+      "c": 2,
+      "b": 3,
+      "F_at_c": "125/154",
+      "rejected": "low",
+      "value": "477673/441045"
+    },
+    {
+      "L": 4,
+      "d": 5,
+      "a": 4,
+      "c": 2,
+      "b": 3,
+      "F_at_c": "25/26",
+      "rejected": "low",
+      "value": "1396913/920205"
+    },
+    {
+      "L": 4,
+      "d": 24,
+      "a": 4,
+      "c": 3,
+      "b": 1,
+      "F_at_c": "1",
+      "rejected": "low",
+      "value": "3942887013/51724864"
+    },
+    {
+      "L": 5,
+      "d": 1,
+      "a": 5,
+      "c": 1,
+      "b": 4,
+      "F_at_c": "35/99",
+      "rejected": "grid",
+      "x": 2,
+      "value": "2048/825"
+    },
+    {
+      "L": 5,
+      "d": 2,
+      "a": 5,
+      "c": 1,
+      "b": 4,
+      "F_at_c": "70/99",
+      "rejected": "grid",
+      "x": 2,
+      "value": "124/55"
+    },
+    {
+      "L": 5,
+      "d": 1,
+      "a": 5,
+      "c": 2,
+      "b": 4,
+      "F_at_c": "2048/2475",
+      "rejected": "slope",
+      "value": "4613/79200"
+    },
+    {
+      "L": 5,
+      "d": 1,
+      "a": 5,
+      "c": 3,
+      "b": 4,
+      "F_at_c": "147/275",
+      "rejected": "grid",
+      "x": 2,
+      "value": "2048/1485"
+    },
+    {
+      "L": 5,
+      "d": 2,
+      "a": 5,
+      "c": 3,
+      "b": 4,
+      "F_at_c": "49/55",
+      "rejected": "grid",
+      "x": 2,
+      "value": "56/33"
+    },
+    {
+      "L": 5,
+      "d": 5,
+      "a": 5,
+      "c": 4,
+      "b": 1,
+      "F_at_c": "1",
+      "rejected": "low",
+      "value": "1378361/20449"
+    },
+    {
+      "L": 5,
+      "d": 39,
+      "a": 5,
+      "c": 4,
+      "b": 3,
+      "F_at_c": "1",
+      "rejected": "grid",
+      "x": 1,
+      "value": "5289/4324"
+    },
+    {
+      "L": 6,
+      "d": 1,
+      "a": 6,
+      "c": 1,
+      "b": 5,
+      "F_at_c": "768/1573",
+      "rejected": "grid",
+      "x": 2,
+      "value": "420/143"
+    },
+    {
+      "L": 6,
+      "d": 1,
+      "a": 6,
+      "c": 4,
+      "b": 5,
+      "F_at_c": "108/143",
+      "rejected": "grid",
+      "x": 2,
+      "value": "245/143"
+    },
+    {
+      "L": 6,
+      "d": 15,
+      "a": 6,
+      "c": 5,
+      "b": 4,
+      "F_at_c": "1",
+      "rejected": "grid",
+      "x": 1,
+      "value": "3553/1495"
+    },
+    {
+      "L": 6,
+      "d": 22,
+      "a": 5,
+      "c": 4,
+      "b": 1,
+      "F_at_c": "1",
+      "rejected": "low",
+      "value": "2679942570715/46086853824"
+    },
+    {
+      "L": 7,
+      "d": 1,
+      "a": 7,
+      "c": 1,
+      "b": 6,
+      "F_at_c": "105/169",
+      "rejected": "grid",
+      "x": 2,
+      "value": "2048/637"
+    },
+    {
+      "L": 7,
+      "d": 1,
+      "a": 7,
+      "c": 5,
+      "b": 6,
+      "F_at_c": "605/637",
+      "rejected": "grid",
+      "x": 2,
+      "value": "2048/1001"
+    },
+    {
+      "L": 8,
+      "d": 1,
+      "a": 8,
+      "c": 1,
+      "b": 7,
+      "F_at_c": "64/85",
+      "rejected": "grid",
+      "x": 2,
+      "value": "231/68"
+    },
+    {
+      "L": 9,
+      "d": 1,
+      "a": 9,
+      "c": 1,
+      "b": 8,
+      "F_at_c": "4851/5491",
+      "rejected": "grid",
+      "x": 2,
+      "value": "10240/2907"
+    },
+    {
+      "L": 9,
+      "d": 7,
+      "a": 9,
+      "c": 8,
+      "b": 7,
+      "F_at_c": "1",
+      "rejected": "grid",
+      "x": 1,
+      "value": "31603/4370"
+    }
+  ]
+}

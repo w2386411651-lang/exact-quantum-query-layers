@@ -1,0 +1,351 @@
+\input{preamble}
+\newcommand{\repo}[2]{\href{https://github.com/w2386411651-lang/exact-quantum-query-layers/blob/v0.3.0/#1}{#2}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exact queries on incomplete symmetric promises}\\[5pt]
+{\large Finiteness at fixed minority size}\\[7pt]
+{\small Research draft for verification \quad $\cdot$ \quad 24 December 2026}
+\end{center}
+\begin{abstract}
+Fix $v\ge2$. We give a computer-assisted proof that only finitely
+many symmetric partial Boolean functions can have all three properties:
+they prescribe $2T+1$ weights, omit at least one weight, and admit an
+exact $T$-query algorithm with the less frequent answer on $v$ weights.
+Both the length and $T$ may vary. A derivative identity treats a bounded
+interior grid. On a growing grid we obtain an integer alternation problem.
+Two disjoint intervals of reciprocal integers bound the query budget.
+A finite difference of the extremal norm then excludes unbounded lengths
+at fixed budget. The proof uses earlier research drafts and the accompanying
+arithmetic supplements.
+\end{abstract}
+
+\section{The question}
+On a string of $n$ bits, a promise specifies a Boolean answer for every
+string of each listed Hamming weight. Unlisted weights impose no
+requirement. We count standard worst-case oracle queries, allowing
+superpositions and requiring certainty, without postselection.
+The lower bound for $2T+1$ listed weights and both answers present
+is $T$ \cite{Ye,Xu}. When is this enough?
+
+\begin{thm}\label{thm}
+Fix $v\ge2$. There are only finitely many pairs $(n,T)$ with $n>2T$
+for which a promise as above, having minority size $v$, admits an
+exact $T$-query algorithm. Consequently there are only finitely many
+such weight tables.
+\end{thm}
+
+The restriction $n>2T$ matters. For $n=2T$ the accepting weights
+$T-v+1,T-v+3,\ldots,T+v-1$ give examples for every $T\ge v$
+\cite{old}. For $v=1$, the middle weight versus the first and last
+$T$ weights works at every even $n\ge2T$ \cite{Ye}.
+Even with both restrictions, examples exist. On six bits one can
+accept weights 1 and 5 and reject 0, 3 and 6 in two queries \cite{old}.
+The theorem gives no complete list of exceptions.
+
+\paragraph{Proof strategy.}
+Write $r=v-1$, $d=T-r\ge1$ and $M=n-2d>2r$.
+We remove $d$ weights at either end. If $M$ stays bounded, the
+remaining table stabilizes along a subsequence. Interpolation then
+restricts its shape. If $M$ grows, the probability polynomial reduces
+to a weighted square. Its roots and maxima must lie on the same lattice.
+Sections 4 and 5 rule out unbounded $d$ and fixed $d$, respectively.
+\newpage
+
+\section{The interior grid}
+Let $P$ be the probability of the minority answer, averaged at each
+weight $k$. The symmetric sum-of-squares decomposition \cite{Lee} gives
+\[
+ P=\sum_{j=0}^T w_jP_j,\qquad 1-P=\sum_{j=0}^T w_jR_j,\qquad
+ w_j(k)=\prod_{\ell=0}^{j-1}(k-\ell)(n-k-\ell).
+\]
+Each $P_j,R_j$ is a sum of squares of real polynomials of degree at most
+$T-j$. The identity holds on the real line by the degree bound.
+At integer $k$ each term is nonnegative and $w_j(k)>0$ exactly on
+$[j,n-j]$. Thus a zero there forces a root of every squared component.
+
+Of the $T+d$ majority weights, at least $T+d-2j>T-j$ are in
+$[j,n-j]$ for $j<d$. Hence $P_j=0$ for $j<d$. The first and last $d$
+weights are deterministic majorities. They are prescribed by the
+deterministic-layer bound \cite[Lemma 3.1]{Ye}. For the initial and final
+majority run lengths $p,q\ge d$ in the ordered promise, the endpoint
+bound \cite[Theorem 3.8]{Xu} gives
+\[
+ T\ge\min\{v+\min(p,q)-1+\mathbf1_{p\ne q},\lfloor n/2\rfloor+1\}.
+\]
+So $p=q=d$. In coordinates $x=k-d$, the remaining set $S=A\cup B$
+has $r+1$ minority points $A$ and $r$ majority points $B$, with
+$B\subset(\min A,\max A)$. Put $J=[r,M-r]\cap\mathbb Z$.
+At least one prescribed point lies in $J$. At each such $i$ all weights
+$w_j$ are positive, so $P'(d+i)=0$ by the vanishing output's squares.
+
+Define $\Omega(x)=\prod_{a\in S}(x-a)$ and
+\[
+ Q(x)=\frac{w_d(d)P(d+x)}{w_d(d+x)},\quad
+ u_a=\min(a,M-a),\quad F_u(z)=\prod_{j=1}^u\frac{z+M+1-j}{z+j}.
+\]
+The quotient is a polynomial of degree at most $2r$.
+Factorial cancellation gives $Q(a)=F_{u_a}(d)/\binom Ma$ on $A$,
+and $Q=0$ on $B$. Write $K_a=a!(M-a)!/\Omega'(a)$.
+Differentiating the interpolant for $Q$ and using $P'(d+i)=0$ yields
+$\Phi_i(d)=0$, where $\sigma_i=\operatorname{sgn}(M-2i)$ and
+\begin{align*}
+ \Phi_i(z)={}&\sum_{a\in A\setminus\{i\}}\frac{K_aF_{u_a}(z)}{i-a}\\
+ &+\mathbf1_{i\in A} K_i F_{u_i}(z)
+ \left(\sum_{b\in S\setminus\{i\}}\frac1{i-b}
+ +\sigma_i\sum_{j=u_i+1}^{M-u_i}\left(\frac1j-\frac1{z+j}\right)\right).
+\end{align*}
+Indeed the last sum with its sign is the logarithmic derivative of
+$w_d$ at $d+i$ when $z=d$. The common interpolation multiplier is
+$M!/\Omega'(i)$. We use only rational identities here.
+\newpage
+
+\section{Bounded interior grids}
+Suppose there is a sequence with $n\to\infty$. If $M$ is bounded,
+pass to fixed $M,A,B$ and $d\to\infty$. Then every $\Phi_i$ above
+is identically zero. If $i\in A\cap J$ is off center, the pole at
+$-(M-u_i)$ comes only from the harmonic sum. Its multiplier is nonzero.
+This is impossible.
+
+If $i\in B\cap J$, the $F_u$ are linearly independent by successively
+taking the pole of largest index, then the constant $F_0$. Thus all
+$a\in A$ occur in reflected pairs, with no center. Let $U_A,U_B$ be
+the monic root polynomials. Since $U_A'(M-a)=-U_A'(a)$, cancellation
+of each pair gives
+\[
+ (i-a)U_B(a)=(i-M+a)U_B(M-a).
+\]
+The polynomial $(i-x)U_B(x)$ has even degree $v$. Its difference from
+its reflection has degree at most $v-1$ and vanishes on $A$, so it is
+symmetric. Its unique double root is the center, hence $i=M/2$ and
+$B$ is symmetric too.
+
+Thus $S\cap J$ consists of the center alone, and all $2r$ exterior
+grid positions are prescribed. If the center belongs to $A$, the
+diagonal term in $\Phi_i$ vanishes by symmetry of $S$. Independence
+of the $F_u$ again forces the other members of $A$ to pair up.
+
+Write $n=2m$ and $g=m-T=M/2-r\ge1$. In coordinates centered at $m$,
+the missing weights are exactly $\pm1,\ldots,\pm g$. For $g=1$,
+the two-gap result \cite{old} excludes $v\ge2$ except at $m=3$.
+For fixed $g\ge2$ use the following auxiliary result.
+
+\begin{lem}\label{adj}
+If $g\ge2$ and $m\ge8(g+1)^2$, a symmetric table of this shape
+invariant under reflection and computable with $m-g$ exact queries
+can only distinguish the center from the rest.
+\end{lem}
+
+The proof in the supplement \texttt{strip/proof.md} shows that
+adjacent prescribed weights at distances $a-1,a$ on the same side
+must agree for $1\le a\le2g+2$. It bounds two derivatives by a
+quadratic form using binomial orthogonality. For indices $h<50$,
+1,296 maximum-degree tests reduce to 1,282 scalar inequalities and
+14 positive definite matrices. The remaining indices obey a uniform
+geometric bound. The finite-difference argument in
+\texttt{return/proof.md} then forbids a first change beyond $2g+2$
+on the two outer runs. The proof covers either value of the center
+relative to its nearest prescribed neighbors. This excludes the
+bounded-grid case since $m$ tends to infinity.
+\newpage
+\section{Growing grids and the outermost peak}
+Pass now to $M\to\infty$. Eventually $A\subseteq J$. Otherwise, after
+reflection, some $x\in A$ has $x<r$. Interpolate $Q$ at
+$y_j=\lfloor M/2\rfloor+(j-r)\lfloor M/(4r)\rfloor$, $0\le j\le2r$.
+The sum of absolute basis values at $x$ stays bounded, as the rescaled
+nodes have distinct interior limits. But
+\[
+ \frac{w_d(d+y_j)}{w_d(d+x)}
+ =\prod_{\ell=1}^d\frac{(y_j+\ell)(M-y_j+\ell)}
+                         {(x+\ell)(M-x+\ell)}\longrightarrow\infty.
+\]
+Each factor exceeds one eventually and the first grows linearly in
+$M$. Since $P(d+x)=1$ and $P(d+y_j)\in[0,1]$, this forces all
+$Q(y_j)/Q(x)\to0$, contradicting interpolation.
+
+Now both sets lie in $J$. Root counting kills all terms with $j>d$
+on both sides and $R_d$. Thus $P$ is proportional to $w_d$ times
+the square of the monic polynomial rooted at $d+B$. Both outputs
+are nonnegative throughout $[d-1,n-d+1]$. The $r$ internal roots
+split this interval into $v$ pieces. Strict concavity of $\log P$
+on each open piece gives exactly one unit peak per piece. This is
+weighted monic minimax alternation. Indeed any improvement forces
+the difference of monic polynomials to alternate at $v$ points,
+beyond its degree $v-2$. Uniqueness follows by averaging minimizers,
+as detailed in Section 5. Reflection preserves the weight, so the peaks
+and roots are separately symmetric. Hence $n=2m$.
+
+Put $L=m-d$. In centered coordinates the probability has the form
+\[
+ P(m+x)=W(x)D(x)^2/K,\qquad W(x)=\prod_{h=L+1}^m(h^2-x^2).
+\]
+Write $a>0$ for the largest peak and $b$ for roots of $D$. We show
+$d$ is bounded for fixed $v$. Assume $d\to\infty$. The derivative
+at $a$ gives
+\[
+ \sum_b\frac1{a-b}=a\sum_{h=L+1}^m\frac1{h^2-a^2}.
+\]
+If $a\le L/2$, the left side is at least $1/(2a)$ and the right
+side at most $4a/(3L)$. In all cases $a\ge\sqrt L/2$. Also
+$a/m\to0$. To see this, put $H=\sum h^{-2}$ and $w=\sqrt{v/H}/2$.
+For $d\ge v$, integration gives $H(L+1)^2\ge d(L+1)/(L+d+1)\ge v/2$.
+Thus $W\ge W(0)e^{-v/2}$ on $[-w,w]$. Taking the order $r$ finite
+difference across $r$ equal subintervals gives $\max|D|\ge(w/3)^r$
+there. At $a$, $W(a)\le W(0)e^{-Ha^2}$ and $|D(a)|\le(2a)^r$.
+Comparison bounds $a\sqrt{H/v}<3$, so $a/m<3\sqrt{v/d}$.
+\newpage
+
+\subsection*{Two disjoint intervals}
+Set $t=\min(2a,d)$ and $\Delta=\max(2a,d)$. Partial fractions
+and cancellation of overlapping terms in the derivative equation give
+\[
+ \sum_{x\in I}\frac1x-\sum_{y\in I+\Delta}\frac1y
+ =2\sum_b\frac1{a-b},\qquad I=\{L-a+1,\ldots,L-a+t\}.
+\]
+Write $C_j=\operatorname{lcm}(1,\ldots,j)$, $Q_*=\operatorname{lcm}_b(a-b)$,
+$B=\binom{m+a}t$ and $B_0=\binom{L-a+t}t$. We claim
+\[
+ B\mid C_tQ_*B_0,\qquad B\mid C_tQ_*C_{\lfloor\sqrt{2m}\rfloor}.
+\]
+For a prime $p$, write $q=\nu_p(C_t)$, $s=\nu_p(Q_*)$, and let
+$e$ be the largest valuation in $I+\Delta$. Counting multiples of
+each prime power gives $e-q\le\nu_p(B)\le e$. If $e>\max(q,s)$,
+the highest valuation must also be $e$ in $I$, or the reciprocal
+identity would have a unique term of strictly lowest valuation.
+This gives the first divisibility. The two entries $x,y$ of valuation
+$e$ are unique in their respective intervals. Isolating their difference
+of reciprocals gives $2e-\max(q,s)\le\nu_p(y-x)\le\log_p(2m)$.
+This proves the second divisibility. Smaller $e$ is immediate.
+
+Use $C_j\le4^j$ and $(N/t)^t\le\binom Nt\le(3N/t)^t$.
+When $t=2a$, $Q_*\mid C_t$. The first divisibility gives
+$m\le96L$. Thus $\sqrt{2m}\le14t$ and the second gives
+$m/t\le4^{16}$, contrary to $a/m\to0$. If $t=d$ and $m\le T^2$,
+then eventually $m\le4d^2$ and
+\[
+ (m/d)^d\le4^{4d}(8d^2)^{v-1}.
+\]
+So $m/d$ is bounded, again impossible since $d\le2a$.
+
+For $m\ge T^2$, the reciprocal-sum results of \cite{old} exclude
+$v=2,3$. For $v\ge4$, the two-peak lemma in the supplement
+\texttt{diophantine/proof.md} gives $d<4096v$. Its argument uses
+the common peak height $K$ and the derivative equation at two positive
+peaks $a,c$. For primes with large valuation in $K$, the displacements
+of $2a,2c,a+c,a-c$ from multiples of prime powers are linked by
+the parallelogram identity. Counting this shared divisibility with
+quadratic weights gives the stated bound. This separate lemma is
+needed here only for $m\ge T^2$. Thus $d$ cannot diverge.
+
+For $d=1$ the weighted minimizer is a scaled Chebyshev polynomial
+of the second kind. Its outer peak divided by $m$ is
+$\cos(\pi/(2v))$. Twice this number is an algebraic integer strictly
+between 1 and 2, contradicting rationality. It remains to exclude
+fixed $d\ge2$.
+\newpage
+
+\section{A discrete invariant of a continuous minimizer}
+Fix $d,v\ge2$, let $k=d-1$ and now let $t=m-d+1$ vary over
+positive reals. Put $W_t(x)=\prod_{j=0}^k((t+j)^2-x^2)$.
+Write $D_t$ for the monic polynomial of degree $v-1$ minimizing
+$\|\sqrt{W_t}D_t\|_{\infty,[-t,t]}$, $N_t$ for this norm, and $A_t$
+for the monic polynomial rooted at the $v$ peaks. Define
+\[
+ S(t)=N_t\sum_{j=0}^k(-1)^j\binom kj\frac1{A_t(t+j)}.
+\]
+For integer $t$ with integral roots of $D_t,A_t$, the number $C=N_t^2$
+is a positive integer by evaluation at a peak. The polynomial
+$C-W_tD_t^2$ is divisible by $A_t^2$ since the peaks are stationary.
+Monic division gives an integer quotient. Thus $A_t(t+j)^2\mid C$
+for every $j$. Factoring $C$ as a squarefree integer times $q^2$
+shows that every $A_t(t+j)$ divides $q$. Hence $S(t)^2$ is an integer.
+
+Scale $x=tz$ and write
+\[
+ w_t(z)=(1-z^2)\prod_{j=1}^k\left(1-\frac{t^2z^2}{(t+j)^2}\right).
+\]
+Let $p_t,\rho_t,a_t$ be the monic minimizer, weighted norm and monic
+peak polynomial for this weight on $[-1,1]$. Then
+\[
+ D_t(tz)=t^{v-1}p_t(z),\quad A_t(tz)=t^v a_t(z),\quad
+ N_t=t^v\rho_t\prod_{j=1}^k(t+j).
+\]
+
+\paragraph{Analytic dependence.}
+The argument includes the limiting weights $1-z^2$ and $(1-z^2)^d$.
+Existence follows by bounding the lower coefficients by interpolation
+at $v-1$ interior points. There are finitely many absolute maxima, all
+interior. If their signs have fewer than $v$ runs, place a simple root
+in each gap between runs. Subtracting a small multiple of this sign-matching
+polynomial lowers the norm near every maximum, and compactness controls
+the remainder. Thus there are $v$ alternating peaks separated by all
+$v-1$ roots. Strict log concavity between roots gives exactly these peaks,
+each with negative second derivative of $w_tp_t^2$. The average of two
+minimizers is also minimizing, and at its $v$ peaks both must coincide.
+This proves uniqueness.
+
+For the $v-1$ lower coefficients, positive norm $\rho$ and $v$ ordered
+peak positions $z_i$, use the $2v$ equations
+\[
+ (w_t p^2)(z_i)=\rho^2,\qquad (w_t p^2)'(z_i)=0.
+\]
+In the kernel of their Jacobian,
+$w_t(z_i)p(z_i)\delta p(z_i)=\rho\,\delta\rho$. A nonzero $\delta\rho$
+would force $v$ alternating signs of $\delta p$, of degree at most $v-2$.
+Thus both variations vanish, and negative second derivatives force
+$\delta z_i=0$ for all $i$.
+\newpage
+
+The analytic implicit function theorem applies also at zero and
+at infinity in the variable $s=1/t$. The local solutions retain
+interior alternation on the admissible side. Strict log concavity
+and alternation identify them with the unique minimizer.
+
+\paragraph{The two limits.}
+Write $\widehat a_s=a_{1/s}$ and $\widehat\rho_s=\rho_{1/s}$. Then
+\[
+ S(1/s)=s^{-k}\widehat\rho_s\prod_{j=1}^k(1+js)
+ \sum_{j=0}^k(-1)^j\binom kj\frac1{\widehat a_s(1+js)} .
+\]
+Since $\widehat a_0(1)>0$, the coefficient of $s^\ell$ in the reciprocal
+is a polynomial in $j$ of degree at most $\ell$. The $k$th difference
+kills every term with $\ell<k$, making the singularity removable.
+
+At $t=0$ the normalized weight has zero first variation, and so do
+$\rho_t$ and $a_t$ by the nonsingular Jacobian. Put
+$c=\rho_0/a_0(1)>0$. The term $j=0$ contributes
+$(c+O(t^2))\prod_{j=1}^k(t+j)$. Every other term is $O(t^v)$,
+as $A_t(t+j)\to j^v$. Thus
+\[
+ S(t)=c\,k!\left(1+t\sum_{j=1}^k j^{-1}+O(t^2)\right).
+\]
+In particular $S^2$ is nonconstant. Infinitely many admissible integers
+$t\to\infty$ would give a convergent sequence of integers $S(t)^2$,
+eventually constant. Analyticity at $s=0$ and the identity theorem
+would then force constancy everywhere on the positive axis.
+This contradiction proves Theorem~\ref{thm}.
+
+\section*{Scope and verification}
+The proof depends on the accompanying notes, in particular the two
+lemmas identified in Sections 3 and 4 and the earlier results below.
+The repository contains their proofs and exact arithmetic tests.
+These tests do not certify the analytic reasoning. OpenAI Codex
+developed the arguments, code and text. Independent human review
+and priority checks remain outstanding.
+
+\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{Lee} T.~Lee, A.~Prakash, R.~de Wolf and H.~Yuen.
+On the sum-of-squares degree of symmetric quadratic functions.
+\arx{1601.02311}.
+\bibitem{Xu} G.~Xu, S.~Xue, H.~Zhang and M.~Wu.
+Estimating exact quantum query complexity: Bounds and NP-hardness.
+\arx{2612.09507}.
+\bibitem{Ye} Z.~Ye, Y.~Huang, L.~Li and S.~Zheng.
+A tight lower bound on exact quantum query complexity for symmetric Boolean functions.
+\arx{2612.12924}.
+\bibitem{old} Project research drafts, v0.3.0.
+\repo{pdf/quantum-even-classification.pdf}{Full domain},
+\repo{pdf/quantum-two-missing-weights.pdf}{two missing weights},
+\repo{quantum_long_20261224/long.md}{long inputs and arithmetic appendices}.
+\end{thebibliography}
+\end{document}

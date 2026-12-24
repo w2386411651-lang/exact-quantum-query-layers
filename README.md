@@ -2,7 +2,13 @@
 
 [中文导读](README.zh-CN.md) · [Main paper](pdf/quantum-even-classification.pdf) · [Checks](verify.py)
 
-**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The six drafts are parts of one project.
+**Research drafts for scrutiny, updated 24 December 2026.** OpenAI Codex developed the arguments, programs, checks and text. These claims have not had independent human review. Priority has not been established. The seven drafts are parts of one project.
+
+**Finiteness for incomplete promises.** Fix the number of weights carrying the minority answer at any integer of at least two. When one or more weights are omitted, our new draft proves that only finitely many nonconstant tables on $2T+1$ specified weights can be solved exactly with $T$ queries, even allowing both $n$ and $T$ to vary. The draft does not determine all exceptions.
+
+[Seven-page argument](fixed-minority/finiteness.pdf) · [TeX](fixed-minority/finiteness.tex) · [Proof and supporting lemmas](fixed-minority/finite.md) · [Arithmetic checks](fixed-minority/verify.py)
+
+**Eleven weights.** For $n>10$, five exact queries suffice only on even lengths and only for the middle weight against the outermost five weights at each end, up to exchanging answers. The [case analysis](fixed-minority/eleven/proof.md) groups 290,792,922,251 candidate tables for lengths 11 through 49, and the long-input lemmas cover all larger lengths. Some steps depend on the earlier drafts in this repository.
 
 **Long inputs (v0.3.0).** On 200 bits, a nonconstant symmetric promise with 21 specified weights can take as few as ten exact queries. On 201 bits, every such promise needs at least eleven, and eleven suffice for some promises.
 
@@ -49,6 +55,6 @@ With Python 3.12, from the root of an unmodified checkout, run
 python -I -B -X utf8 verify.py
 ```
 
-The six replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
+The seven replays use the Python standard library and the supplied certificates. They check the file manifest, recompute the saved arithmetic tests, recheck the finite branches and test the exceptional six-bit algorithm. They do not formally verify the analytic arguments. The optional certificate search programs are separate and can overwrite files. The [Chinese guide](README.zh-CN.md) lists individual commands.
 
 For a concrete attempt to refute the work, give a function outside the displayed family with an exact $T$-query algorithm, a failed construction inside the family, or a missed branch in the [two-gap](quantum_twogap_20261213/interior/coverage.py), [three-gap](quantum_threegap_20261213/central/branches.py) or [four-gap](quantum_fourgap_20261213/central/coverage.py) proofs.

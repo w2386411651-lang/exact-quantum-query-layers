@@ -1,0 +1,8 @@
+{
+  "coprime_tests": 32637,
+  "candidate_peaks": 32131,
+  "even_slope_passes": 18642,
+  "odd_slope_passes": 26412,
+  "square_weights": 8,
+  "square_and_slope": 0
+}

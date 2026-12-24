@@ -1,0 +1,7 @@
+{
+  "phase_circuits": 126,
+  "finite_difference_entries": 195582,
+  "normalization_tests": 182,
+  "barycentric_identities": 7236,
+  "strip_subsets": 668
+}
